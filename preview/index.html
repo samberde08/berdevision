@@ -20,6 +20,13 @@
 <meta name="twitter:title" content="Berdevision — Vision, Elevated.">
 <meta name="twitter:description" content="Video, VFX, and post-production studio.">
 <meta name="twitter:image" content="https://berdevision.com/preview/og-image-v2.jpg">
+<script>/* Phones fire "resize" each time the address bar slides in or out during a scroll. Nothing here depends on that small height change,
+   and re-running the layout code for it made the page flicker, so those events stop here. A real change (rotation, a new width) passes. */
+(function(){ var w = window.innerWidth, h = window.innerHeight;
+  window.addEventListener('resize', function(e){ var nw = window.innerWidth, nh = window.innerHeight;
+    if (nw === w && Math.abs(nh - h) < h * 0.25 && window.matchMedia && matchMedia('(pointer: coarse)').matches) { e.stopImmediatePropagation(); return; }
+    w = nw; h = nh; });
+})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -2227,6 +2234,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
   var shineTargets = document.querySelectorAll('.glass-shine, nav');
 
   function updateGloss() {
+    if (window.innerWidth <= 768) return;   // phones: no moving gloss, it repainted every glass panel on each scroll frame
     var scrollProgress = window.scrollY / Math.max(document.body.scrollHeight - window.innerHeight, 1);
     var gx = 10 + gMouseX * 0.8 + scrollProgress * 20;
     var gy = -20 + gMouseY * 0.5 + scrollProgress * 60;
@@ -2681,5 +2689,5 @@ footer p { color: rgba(236,234,228,0.5); }
 })();
 </script>
 
-<link rel="stylesheet" href="mock.css?v=col59"><script src="ideas.js?v=9"></script><script src="mock.js?v=26"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=28"></script><script src="colour.js?v=21"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
+<link rel="stylesheet" href="mock.css?v=col60"><script src="ideas.js?v=9"></script><script src="mock.js?v=26"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=28"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
 </html>

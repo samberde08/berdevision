@@ -681,3 +681,12 @@ footer.m-footer::after { content:''; position:absolute; left:-20%; right:-20%; b
 .m-reach-copy.m-done em { opacity:1; }
 .m-reach-ig { color:rgba(241,238,232,.7) !important; font-size:.95rem; text-decoration:none; padding:.6rem 1rem; }
 .m-reach-ig:hover { color:#fff !important; }
+
+/* (Nov 28, Sam: flicker while scrolling on phone) phones: no live blur layers. The frost strip under the nav was three stacked blurs and the
+   glass panels blurred a background that is already a soft glow, so the blur cost a repaint per scroll frame and showed nothing. */
+@media (max-width:768px){
+  .top-frost { display:none !important; }
+  .contact-form-glass, .gloss, .glass-shine { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  .m-obj3 .m-obj { will-change:auto; }
+}
+@media (max-width:768px){ .m-card-im.m-obj3 { aspect-ratio:2 / 1; margin-bottom:.9rem; } }

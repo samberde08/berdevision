@@ -86,7 +86,9 @@
   // (As four page-sized layers they had to be repainted at full size on every colour change, which stalled the page.)
   var lastVarT = 0, lastDrawT = 0, ac = document.createElement('canvas'), actx = ac.getContext('2d');
   ac.className = 'm-amb-cv'; amb.appendChild(ac);
-  function sizeAmb(){ ac.width = 128; ac.height = Math.max(40, Math.round(128 * window.innerHeight / Math.max(1, window.innerWidth))); }
+  function sizeAmb(){ var h = Math.max(40, Math.round(128 * window.innerHeight / Math.max(1, window.innerWidth)));
+    if (ac.width === 128 && Math.abs(ac.height - h) < Math.max(2, ac.height * 0.2)) return;   // setting a canvas size wipes it: the page went blank until the next repaint (a phone's address bar did this on every scroll)
+    ac.width = 128; ac.height = h; lastDrawT = 0; }
   sizeAmb(); window.addEventListener('resize', sizeAmb);
   function pool(cx0, cy0, rx, ry, rgb, al){
     actx.save(); actx.translate(cx0, cy0); actx.scale(rx, ry);
