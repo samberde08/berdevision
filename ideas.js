@@ -7,7 +7,7 @@
   // (Nov 26) Sam: no "Selected" on the wheel; it opens on All. window.__SEL is left unset, so wheel.js adds no Selected chip.
 
   // ---- hire link (always on) ----
-  var hire = document.createElement('a'); hire.className = 'm-hire'; hire.href = 'mailto:samberde@gmail.com?subject=Project%20enquiry';
+  var hire = document.createElement('a'); hire.className = 'm-hire'; hire.href = 'mailto:samberde@gmail.com?subject=Project%20Inquiry';
   hire.innerHTML = '<i aria-hidden="true"></i><span>Start a project</span>';
   hire.setAttribute('aria-label', 'Start a project');
   document.body.appendChild(hire);
