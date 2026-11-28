@@ -176,6 +176,21 @@
       else location.href = 'mailto:' + t;
     });
   });
+  // ---- work with us: shown only with ?join=1 for now; sends without leaving the page ----
+  (function(){
+    var sec = document.getElementById('join'), f = document.getElementById('joinForm'); if (!sec || !f) return;
+    if (/[?&]join=1/.test(location.search)) sec.hidden = false;
+    var msg = f.querySelector('.m-join-msg'), btn = f.querySelector('.form-submit'), busy = false;
+    f.addEventListener('submit', function(e){
+      e.preventDefault(); if (busy) return;
+      var bad = null; Array.prototype.forEach.call(f.querySelectorAll('[required]'), function(el){ var ok = el.checkValidity(); el.classList.toggle('m-bad', !ok); if (!ok && !bad) bad = el; });
+      if (bad) { msg.textContent = bad.type === 'email' ? 'Please enter a valid email.' : bad.type === 'url' ? 'Please add a link to your work, starting with https://' : 'Please fill in the highlighted fields.'; bad.focus(); return; }
+      busy = true; btn.disabled = true; msg.textContent = 'Sending...';
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } }).then(function(r){
+        if (!r.ok) throw new Error('send'); f.classList.add('m-sent'); msg.textContent = 'Thanks. We have your details and will be in touch when a project fits.';
+      }).catch(function(){ busy = false; btn.disabled = false; msg.innerHTML = 'That did not send. Email us instead: <a href="mailto:samberde@gmail.com?subject=Work%20with%20us">samberde@gmail.com</a>'; });
+    });
+  })();
   // ---- footer + contact block ----
   var ft = document.querySelector('footer');
   if (ft) { ft.classList.add('m-footer');

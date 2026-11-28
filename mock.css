@@ -690,3 +690,22 @@ footer.m-footer::after { content:''; position:absolute; left:-20%; right:-20%; b
   .m-obj3 .m-obj { will-change:auto; }
 }
 @media (max-width:768px){ .m-card-im.m-obj3 { aspect-ratio:2 / 1; margin-bottom:.9rem; } }
+
+/* (Nov 28, Sam) Work with us: a short form for people who want to work with the studio. Preview only for now (?join=1). */
+.m-join[hidden] { display:none !important; }
+.m-join { position:relative; z-index:1; padding:1rem 1.5rem 3.5rem; }
+.m-join-in { max-width:860px; margin:0 auto; text-align:center; }
+.m-join-sub { max-width:620px; margin:.2rem auto 1.8rem; color:rgba(241,238,232,.8); font-size:1rem; line-height:1.6; }
+.m-join-form { text-align:left; }
+.m-join-grid { display:grid; grid-template-columns:1fr 1fr; gap:.4rem 1.6rem; }
+.m-join-wide { grid-column:1 / -1; }
+.m-join-form .form-input, .m-join-form .form-select, .m-join-form .form-textarea { font-size:16px; cursor:auto; }     /* 16px: phones do not zoom the page when a field is tapped */
+.m-join-form .form-select { cursor:pointer; }
+.m-join-form .form-submit { margin-top:.8rem; cursor:pointer; min-height:52px; }
+.m-join-hp { position:absolute !important; left:-9999px; width:1px; height:1px; opacity:0; }
+.m-join-msg { min-height:1.4em; margin-top:.9rem; font-size:.95rem; color:#f1eee8; text-align:center; }
+.m-join-msg a { color:#fff; }
+.m-join-form.m-sent .m-join-grid, .m-join-form.m-sent .form-submit { display:none; }
+.m-join-form.m-sent .m-join-msg { font-size:1.15rem; padding:1.6rem 0; }
+.m-join-form .m-bad { border-bottom-color:#ff8a7a !important; }
+@media (max-width:640px){ .m-join-grid { grid-template-columns:1fr; } .m-join { padding:1rem 1.2rem 3rem; } }
