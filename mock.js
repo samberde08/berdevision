@@ -9,7 +9,7 @@
     var v = document.createElement('video');
     v.className = 'm-loop'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.disableRemotePlayback = true;   // iPhone only autoplays inline when these are attributes
-    v.src = 'loops/' + lid + '.mp4';
+    v.src = 'loops/' + lid + '.mp4' + (lid === 'netflix-hillman' ? '?v=3' : '');
     t.insertBefore(v, t.querySelector('.work-overlay'));
     function on(){ t.classList.add('m-playing'); var p = v.play(); if (p && p.catch) p.catch(function(){}); }
     function off(){ t.classList.remove('m-playing'); v.pause(); }
