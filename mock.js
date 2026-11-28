@@ -189,7 +189,7 @@
       busy = true; btn.disabled = true; msg.textContent = 'Sending...';
       fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } }).then(function(r){
         if (!r.ok) throw new Error('send'); f.classList.add('m-sent'); msg.textContent = 'Thanks. We have your details and will be in touch when a project fits.';
-      }).catch(function(){ busy = false; btn.disabled = false; msg.innerHTML = 'That did not send. Email us instead: <a href="mailto:samberde@gmail.com?subject=Work%20with%20us">samberde@gmail.com</a>'; });
+      }).catch(function(){ busy = false; btn.disabled = false; msg.innerHTML = 'That did not send. Email us instead: <a href="mailto:samberde@gmail.com?subject=Join%20us">samberde@gmail.com</a>'; });
     });
   })();
   // ---- footer + contact block ----
