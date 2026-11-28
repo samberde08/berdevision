@@ -716,3 +716,7 @@ body{visibility:visible}
 
 /* Nov 28 (Sam): no bubble round the selected nav link; both links get the same larger tap area without moving */
 nav .nav-links a, nav .nav-links a.nav-active { border:0 !important; border-radius:0 !important; padding:.7rem .6rem !important; margin:-.7rem -.6rem !important; }
+
+/* Nov 28 (Sam): the current page is marked by weight only */
+nav .nav-links a { font-weight:400 !important; }
+nav .nav-links a.nav-active { font-weight:700 !important; }
