@@ -167,6 +167,15 @@
   if (tr && reel) { var blk = tr.parentElement.parentElement; blk.classList.add('m-clients'); blk.removeAttribute('style');
     var l = blk.querySelector('.work-label'); if (l) l.textContent = 'Trusted by';
     reel.insertAdjacentElement('afterend', blk); }
+  // ---- contact: copy the address with one tap (for people whose device has no mail app set up) ----
+  Array.prototype.forEach.call(document.querySelectorAll('.m-reach-copy'), function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-copy'), em = b.querySelector('em');
+      function ok(){ b.classList.add('m-done'); em.textContent = 'Copied'; setTimeout(function(){ b.classList.remove('m-done'); em.textContent = 'Copy'; }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function(){ location.href = 'mailto:' + t; });
+      else location.href = 'mailto:' + t;
+    });
+  });
   // ---- footer + contact block ----
   var ft = document.querySelector('footer');
   if (ft) { ft.classList.add('m-footer');
