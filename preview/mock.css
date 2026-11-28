@@ -656,3 +656,15 @@ footer.m-footer::after { content:''; position:absolute; left:-20%; right:-20%; b
 /* (Nov 27, Sam) 3D object on a service card: a transparent video sitting straight on the card, no frame behind it */
 .m-card-im.m-card-obj { background:none; border-radius:0; overflow:visible; }
 .m-card-obj video { width:100%; height:100%; object-fit:cover; display:block; background:none; }
+
+/* (Nov 28, Sam) service objects: black-and-white stills that float; their glow takes the page's colour */
+.m-card-obj.m-obj3 { position:relative; }
+.m-obj3 .m-obj { position:absolute; inset:2% 4%; animation:m-obj-float 7s ease-in-out infinite; will-change:transform; }
+.m-card:nth-child(2) .m-obj { animation-delay:-2.3s; }
+.m-card:nth-child(3) .m-obj { animation-delay:-4.6s; }
+.m-obj3 .m-obj img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; }
+.m-obj-glow { position:absolute; inset:0; background:rgb(var(--amb2, var(--amb))); -webkit-mask:var(--gm) center / contain no-repeat; mask:var(--gm) center / contain no-repeat;
+  filter:brightness(1.75) saturate(1.7); animation:m-obj-pulse 3.5s ease-in-out infinite; transition:background-color .6s linear; }
+@keyframes m-obj-float { 0%,100% { transform:translateY(-2.5%) rotate(-1.2deg); } 50% { transform:translateY(2.5%) rotate(1.2deg); } }
+@keyframes m-obj-pulse { 0%,100% { opacity:.72; } 50% { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .m-obj3 .m-obj, .m-obj-glow { animation:none; } }
