@@ -713,3 +713,6 @@ footer.m-footer::after { content:''; position:absolute; left:-20%; right:-20%; b
 /* Nov 28: nothing shows until this sheet is in (bootHide in the head), and the film tiles wait for the wheel */
 body{visibility:visible}
 .work-strip:not(.m-wheel){visibility:hidden}
+
+/* Nov 28 (Sam): no bubble round the selected nav link; both links get the same larger tap area without moving */
+nav .nav-links a, nav .nav-links a.nav-active { border:0 !important; border-radius:0 !important; padding:.7rem .6rem !important; margin:-.7rem -.6rem !important; }
