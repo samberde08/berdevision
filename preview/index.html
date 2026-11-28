@@ -27,6 +27,9 @@
     if (nw === w && Math.abs(nh - h) < h * 0.25 && window.matchMedia && matchMedia('(pointer: coarse)').matches) { e.stopImmediatePropagation(); return; }
     w = nw; h = nh; });
 })();</script>
+<script>/* The host now and then answers one picture with a 503 when many are asked for at once. A picture that fails is asked for once more. */
+document.addEventListener('error', function(e){ var t = e.target; if (!t || t.tagName !== 'IMG' || t.dataset.mRetry) return; var u = t.getAttribute('src'); if (!u) return;
+  t.dataset.mRetry = '1'; setTimeout(function(){ t.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=1'; }, 1200); }, true);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
