@@ -1498,7 +1498,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 
 
 </style>
-<link rel="preload" as="style" href="mock.css?v=col66">
+<link rel="preload" as="style" href="mock.css?v=col67">
 <style id="bootHide">html{background:#0f0f11}body{visibility:hidden}html.m-late body,html.m-late .work-strip{visibility:visible!important}</style>
 <script>setTimeout(function(){document.documentElement.classList.add("m-late")},6000)</script>
 <noscript><style>.work-strip{visibility:visible!important}</style></noscript>
@@ -1864,17 +1864,37 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
       <input type="hidden" name="_subject" value="Join us: new submission">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="m-join-hp" aria-hidden="true">
       <div class="m-join-grid">
-        <div class="form-group"><label class="form-label" for="jn">Name</label><input id="jn" type="text" name="name" class="form-input" placeholder="Your name" autocomplete="name" required></div>
-        <div class="form-group"><label class="form-label" for="je">Email</label><input id="je" type="email" name="email" class="form-input" placeholder="your@email.com" autocomplete="email" required></div>
-        <div class="form-group"><label class="form-label" for="jr">What you do</label>
-          <select id="jr" class="form-select" name="role" required>
-            <option value="">Choose one...</option><option>Editor</option><option>VFX / Compositing</option><option>3D / Animation</option><option>Motion design</option>
-            <option>Director / DP</option><option>Colorist</option><option>Producer</option><option>Other</option>
-          </select></div>
-        <div class="form-group"><label class="form-label" for="jl">Based in</label><input id="jl" type="text" name="location" class="form-input" placeholder="City" autocomplete="address-level2"></div>
-        <div class="form-group m-join-wide"><label class="form-label" for="jp">Portfolio or reel link</label><input id="jp" type="url" name="portfolio" class="form-input" placeholder="https://" inputmode="url" required></div>
-        <div class="form-group m-join-wide"><label class="form-label" for="jm">Anything else</label><textarea id="jm" class="form-textarea" name="message" placeholder="Software, rates, availability"></textarea></div>
+        <h2 class="m-join-h m-join-wide">About you</h2>
+        <div class="form-group"><label class="form-label" for="jn">Name</label><input id="jn" type="text" name="name" class="form-input" placeholder="Your name" required autocomplete="name"></div>
+        <div class="form-group"><label class="form-label" for="je">Email</label><input id="je" type="email" name="email" class="form-input" placeholder="your@email.com" required autocomplete="email"></div>
+        <div class="form-group"><label class="form-label" for="jph">Phone (optional)</label><input id="jph" type="tel" name="phone" class="form-input" placeholder="Number" autocomplete="tel" inputmode="tel"></div>
+        <div class="form-group"><label class="form-label" for="jl">Based in</label><input id="jl" type="text" name="location" class="form-input" placeholder="City, country" required autocomplete="address-level2"></div>
+        <div class="form-group"><label class="form-label" for="jtr">Open to travel</label><select id="jtr" class="form-select" name="travel"><option value="">Choose one...</option><option>Yes, anywhere</option><option>Yes, within my country</option><option>Local only</option><option>Remote only</option></select></div>
+        <div class="form-group"><label class="form-label" for="jig">Instagram (optional)</label><input id="jig" type="text" name="instagram" class="form-input" placeholder="@handle"></div>
+        <h2 class="m-join-h m-join-wide">What you do</h2>
+        <div class="form-group"><label class="form-label" for="jr">Main role</label><select id="jr" class="form-select" name="role" required><option value="">Choose one...</option><option>Editor</option><option>VFX / Compositing</option><option>3D / Animation</option><option>Motion design</option><option>Director</option><option>DP / Shooter</option><option>Colorist</option><option>Producer</option><option>Sound</option><option>Photographer</option><option>Other</option></select></div>
+        <div class="form-group"><label class="form-label" for="jy">Years doing it professionally</label><select id="jy" class="form-select" name="years" required><option value="">Choose one...</option><option>Under 1</option><option>1 to 3</option><option>3 to 5</option><option>5 to 10</option><option>10+</option></select></div>
+        <fieldset class="m-join-wide m-chips" data-name="other_skills"><legend class="form-label">Everything else you can do</legend><label class="m-chip"><input type="checkbox" value="Editing"><span>Editing</span></label><label class="m-chip"><input type="checkbox" value="Color"><span>Color</span></label><label class="m-chip"><input type="checkbox" value="VFX / Compositing"><span>VFX / Compositing</span></label><label class="m-chip"><input type="checkbox" value="Roto / Cleanup"><span>Roto / Cleanup</span></label><label class="m-chip"><input type="checkbox" value="3D"><span>3D</span></label><label class="m-chip"><input type="checkbox" value="Motion graphics"><span>Motion graphics</span></label><label class="m-chip"><input type="checkbox" value="Shooting"><span>Shooting</span></label><label class="m-chip"><input type="checkbox" value="Directing"><span>Directing</span></label><label class="m-chip"><input type="checkbox" value="Producing"><span>Producing</span></label><label class="m-chip"><input type="checkbox" value="Sound design"><span>Sound design</span></label><label class="m-chip"><input type="checkbox" value="Photography"><span>Photography</span></label><label class="m-chip"><input type="checkbox" value="AI workflows"><span>AI workflows</span></label></fieldset>
+        <fieldset class="m-join-wide m-chips" data-name="software"><legend class="form-label">Software you work in</legend><label class="m-chip"><input type="checkbox" value="Premiere"><span>Premiere</span></label><label class="m-chip"><input type="checkbox" value="After Effects"><span>After Effects</span></label><label class="m-chip"><input type="checkbox" value="DaVinci Resolve"><span>DaVinci Resolve</span></label><label class="m-chip"><input type="checkbox" value="Final Cut"><span>Final Cut</span></label><label class="m-chip"><input type="checkbox" value="Blender"><span>Blender</span></label><label class="m-chip"><input type="checkbox" value="Cinema 4D"><span>Cinema 4D</span></label><label class="m-chip"><input type="checkbox" value="Houdini"><span>Houdini</span></label><label class="m-chip"><input type="checkbox" value="Nuke"><span>Nuke</span></label><label class="m-chip"><input type="checkbox" value="Unreal"><span>Unreal</span></label><label class="m-chip"><input type="checkbox" value="Photoshop"><span>Photoshop</span></label><label class="m-chip"><input type="checkbox" value="TouchDesigner"><span>TouchDesigner</span></label></fieldset>
+        <div class="form-group m-join-wide"><label class="form-label" for="jso">Other software or tools</label><input id="jso" type="text" name="software_other" class="form-input" placeholder="Anything not listed"></div>
+        <div class="form-group m-join-wide"><label class="form-label" for="jg">Gear you own (shooters)</label><input id="jg" type="text" name="gear" class="form-input" placeholder="Cameras, lenses, lighting, drone"></div>
+        <h2 class="m-join-h m-join-wide">Your work</h2>
+        <div class="form-group m-join-wide"><label class="form-label" for="jp">Portfolio or reel link</label><input id="jp" type="url" name="portfolio" class="form-input" placeholder="https://" required inputmode="url"></div>
+        <div class="form-group m-join-wide"><label class="form-label" for="jb">Your best single piece (link)</label><input id="jb" type="url" name="best_piece" class="form-input" placeholder="https://" inputmode="url"></div>
+        <div class="form-group m-join-wide"><label class="form-label" for="jbw">What exactly did you do on it</label><textarea id="jbw" class="form-textarea m-join-short" name="best_piece_role" placeholder="Your part, what others did, how long it took"></textarea></div>
+        <div class="form-group m-join-wide"><label class="form-label" for="jc">Clients or credits</label><textarea id="jc" class="form-textarea m-join-short" name="credits" placeholder="Brands, artists, teams, productions"></textarea></div>
+        <h2 class="m-join-h m-join-wide">Rates and availability</h2>
+        <div class="form-group"><label class="form-label" for="jd">Day rate (USD)</label><input id="jd" type="text" name="day_rate" class="form-input" placeholder="e.g. 400" required inputmode="numeric"></div>
+        <div class="form-group"><label class="form-label" for="jh">Hourly rate (USD, optional)</label><input id="jh" type="text" name="hourly_rate" class="form-input" placeholder="e.g. 50" inputmode="numeric"></div>
+        <div class="form-group"><label class="form-label" for="jpm">Smallest project you take (USD, optional)</label><input id="jpm" type="text" name="project_minimum" class="form-input" placeholder="e.g. 300" inputmode="numeric"></div>
+        <div class="form-group"><label class="form-label" for="ja">Looking for</label><select id="ja" class="form-select" name="looking_for" required><option value="">Choose one...</option><option>Freelance, per project</option><option>Part-time</option><option>Full-time</option><option>Open to any</option></select></div>
+        <div class="form-group"><label class="form-label" for="jhw">Hours a week you can give</label><select id="jhw" class="form-select" name="hours_per_week"><option value="">Choose one...</option><option>Under 10</option><option>10 to 20</option><option>20 to 40</option><option>40+</option></select></div>
+        <div class="form-group"><label class="form-label" for="jru">Rush jobs (24 to 48 hours)</label><select id="jru" class="form-select" name="rush_jobs"><option value="">Choose one...</option><option>Yes</option><option>Sometimes</option><option>No</option></select></div>
+        <div class="form-group"><label class="form-label" for="jst">When can you start</label><input id="jst" type="text" name="start" class="form-input" placeholder="Now, or a date"></div>
+        <div class="form-group"><label class="form-label" for="jhe">How did you hear about us</label><input id="jhe" type="text" name="heard_from" class="form-input" placeholder="Instagram, a friend, a project"></div>
+        <div class="form-group m-join-wide"><label class="form-label" for="jm">Anything else</label><textarea id="jm" class="form-textarea m-join-short" name="message" placeholder="Anything we should know"></textarea></div>
       </div>
+      <input type="hidden" name="other_skills"><input type="hidden" name="software">
       <button type="submit" class="form-submit"><span>Send →</span></button>
       <p class="m-join-msg" role="status" aria-live="polite"></p>
     </form>
@@ -2734,5 +2754,5 @@ footer p { color: rgba(236,234,228,0.5); }
 })();
 </script>
 
-<link rel="stylesheet" href="mock.css?v=col66"><script src="ideas.js?v=10"></script><script src="mock.js?v=31"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=29"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
+<link rel="stylesheet" href="mock.css?v=col67"><script src="ideas.js?v=10"></script><script src="mock.js?v=32"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=29"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
 </html>

@@ -734,3 +734,16 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 .m-join-tease { display:none; }
 #page-about.active ~ .m-join-tease { display:block; }
 #page-join.active ~ #contact-about { display:none; }
+
+/* Nov 28 (Sam): fuller Join us form, in four parts */
+.m-join-h { font-family:'Manrope', sans-serif; font-weight:800; font-size:1.15rem; letter-spacing:.01em; color:#fff; margin:1.6rem 0 .5rem; padding-top:1.3rem; border-top:1px solid rgba(255,255,255,.14); }
+.m-join-grid > .m-join-h:first-child { margin-top:0; padding-top:0; border-top:0; }
+.m-chips { border:0; padding:0; margin:.5rem 0 .9rem; min-width:0; }
+.m-chips legend { padding:0; margin-bottom:.7rem; }
+.m-chip { display:inline-block; margin:0 .45rem .55rem 0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.m-chip input { position:absolute; opacity:0; width:1px; height:1px; }
+.m-chip span { display:inline-flex; align-items:center; min-height:40px; padding:0 1rem; border-radius:999px; border:1px solid rgba(255,255,255,.3); color:rgba(241,238,232,.85); font-size:.92rem; transition:background .15s ease, color .15s ease, border-color .15s ease; }
+.m-chip input:checked + span { background:#f1eee8; color:#0c0c0c; border-color:#f1eee8; font-weight:600; }
+.m-chip input:focus-visible + span { outline:2px solid #fff; outline-offset:2px; }
+.m-join-form .m-join-short { min-height:84px; }
+.m-join-hint { display:block; margin-top:.3rem; font-size:.8rem; color:rgba(241,238,232,.55); }
