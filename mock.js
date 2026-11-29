@@ -185,14 +185,14 @@
     f.addEventListener('submit', function(e){
       e.preventDefault(); if (busy) return;
       var bad = null; Array.prototype.forEach.call(f.querySelectorAll('[required]'), function(el){ var ok = el.checkValidity(); el.classList.toggle('m-bad', !ok); if (!ok && !bad) bad = el; });
-      if (bad) { msg.textContent = bad.type === 'email' ? 'Please enter a valid email.' : bad.type === 'url' ? 'Please add a link to your work, starting with https://' : 'Please fill in the highlighted fields.'; bad.focus(); return; }
+      if (bad) { msg.textContent = bad.type === 'email' ? 'Please enter a valid email.' : bad.type === 'url' ? 'Please add a link to your work, starting with https://' : 'Just a few more: the highlighted ones are needed.'; bad.focus(); return; }
       Array.prototype.forEach.call(f.querySelectorAll('.m-chips'), function(fs){ var v = Array.prototype.map.call(fs.querySelectorAll('input:checked'), function(c){ return c.value; }).join(', '); var hid = f.querySelector('input[type=hidden][name="' + fs.getAttribute('data-name') + '"]'); if (hid) hid.value = v; });
       if (Date.now() - born < 5000) { msg.textContent = 'Please take a moment to fill this in.'; return; }      /* forms filled in under 5 seconds are bots */
       busy = true; btn.disabled = true; msg.textContent = 'Sending...';
       fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)) }).then(function(r){ if (!r.ok) throw new Error('send'); return r.json(); }).then(function(d){
         if (!d || !d.ok) throw new Error('send'); f.classList.add('m-sent'); msg.textContent = '';
         var t = sec.querySelector('.m-join-title'), s = sec.querySelector('.m-join-sub'); sec.classList.add('m-done');
-        if (t) t.textContent = "You're in"; if (s) s.textContent = "Thanks for sharing your work. You're part of our network now, and we'll reach out when a project matches what you do.";
+        if (t) t.textContent = "Welcome in"; if (s) s.textContent = "Thanks for sharing your work with us. You're part of the Berdevision community now, and we'll reach out when a project fits what you do.";
         var act = document.createElement('div'); act.className = 'm-join-after'; act.innerHTML = '<a href="#" class="m-join-btn" data-go="home">See our work</a><a class="m-join-ig" href="https://www.instagram.com/berdevision/" target="_blank" rel="noopener">Follow @berdevision</a>';
         s.parentNode.insertBefore(act, s.nextSibling); act.querySelector('[data-go]').addEventListener('click', function(e){ e.preventDefault(); var n = document.querySelector('nav a[data-page="home"]'); if (n) n.click(); });
         window.scrollTo(0, 0);
