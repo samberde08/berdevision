@@ -761,3 +761,8 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 /* Nov 28 (Sam): welcoming, not a screening form. Required answers carry a star; everything else is optional */
 .m-join-req { margin:0 0 1.2rem; font-size:.9rem; color:rgba(241,238,232,.7); }
 .m-join-form .form-group:has([required]) > .form-label::after { content:" *"; color:#fff; }
+
+/* Nov 28 (Sam): full crew slate, grouped by department */
+.m-chip-g { display:block; margin:.9rem 0 .5rem; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(241,238,232,.5); }
+.m-chips legend + .m-chip-g { margin-top:.2rem; }
+.m-join-form optgroup { color:#1a1a1e; font-style:normal; }
