@@ -766,3 +766,16 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 .m-chip-g { display:block; margin:.9rem 0 .5rem; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(241,238,232,.5); }
 .m-chips legend + .m-chip-g { margin-top:.2rem; }
 .m-join-form optgroup { color:#1a1a1e; font-style:normal; }
+
+/* Nov 28 (Sam): short by default. Six answers to join; the rest folds away until tapped */
+.m-join-form .form-group:has([required]) > .form-label::after { content:none; }
+.m-join-req { font-size:1rem; color:#f1eee8; }
+.m-join-morehead { margin:1.6rem 0 .6rem; padding-top:1.3rem; border-top:1px solid rgba(255,255,255,.14); font-size:.92rem; color:rgba(241,238,232,.7); }
+.m-join-more { border-bottom:1px solid rgba(255,255,255,.14); }
+.m-join-more summary { list-style:none; display:flex; align-items:center; justify-content:space-between; min-height:56px; cursor:pointer; font-family:'Manrope', sans-serif; font-weight:700; font-size:1.02rem; color:#fff; -webkit-tap-highlight-color:transparent; }
+.m-join-more summary::-webkit-details-marker { display:none; }
+.m-join-more summary::after { content:"+"; font-weight:400; font-size:1.5rem; line-height:1; color:rgba(241,238,232,.8); transition:transform .2s ease; }
+.m-join-more[open] summary::after { transform:rotate(45deg); }
+.m-join-more[open] { padding-bottom:1.2rem; }
+.m-join-more .m-join-grid { padding-top:.4rem; }
+.m-join-form .form-submit { margin-top:1.8rem; }
