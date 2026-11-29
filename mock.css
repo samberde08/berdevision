@@ -779,3 +779,12 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 .m-join-more[open] { padding-bottom:1.2rem; }
 .m-join-more .m-join-grid { padding-top:.4rem; }
 .m-join-form .form-submit { margin-top:1.8rem; }
+
+/* Nov 28 (Sam): more of the basics are required and always visible; the role list opens one department at a time */
+.m-chip-d { border-bottom:1px solid rgba(255,255,255,.12); }
+.m-chip-d summary { list-style:none; display:flex; align-items:center; justify-content:space-between; min-height:46px; cursor:pointer; font-size:.95rem; color:rgba(241,238,232,.9); -webkit-tap-highlight-color:transparent; }
+.m-chip-d summary::-webkit-details-marker { display:none; }
+.m-chip-d summary::after { content:"+"; font-size:1.3rem; line-height:1; color:rgba(241,238,232,.7); transition:transform .2s ease; }
+.m-chip-d[open] summary::after { transform:rotate(45deg); }
+.m-chip-d > div { padding:.2rem 0 .6rem; }
+.m-chips.m-bad legend { color:#ff8a7a; }

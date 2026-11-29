@@ -185,6 +185,8 @@
     f.addEventListener('submit', function(e){
       e.preventDefault(); if (busy) return;
       var bad = null; Array.prototype.forEach.call(f.querySelectorAll('[required]'), function(el){ var ok = el.checkValidity(); el.classList.toggle('m-bad', !ok); if (!ok && !bad) bad = el; });
+      if (!bad) { Array.prototype.forEach.call(f.querySelectorAll('.m-chips[data-min]'), function(fs){ var ok = fs.querySelectorAll('input:checked').length >= +fs.getAttribute('data-min'); fs.classList.toggle('m-bad', !ok);
+        if (!ok && !bad) { bad = fs; } }); if (bad) { msg.textContent = 'Pick at least one kind of project.'; bad.scrollIntoView({ block: 'center' }); return; } }
       if (bad) { msg.textContent = bad.type === 'email' ? 'Please enter a valid email.' : bad.type === 'url' ? 'Please add a link to your work, starting with https://' : 'Just a few more: the highlighted ones are needed.'; bad.focus(); return; }
       Array.prototype.forEach.call(f.querySelectorAll('.m-chips'), function(fs){ var v = Array.prototype.map.call(fs.querySelectorAll('input:checked'), function(c){ return c.value; }).join(', '); var hid = f.querySelector('input[type=hidden][name="' + fs.getAttribute('data-name') + '"]'); if (hid) hid.value = v; });
       if (Date.now() - born < 5000) { msg.textContent = 'Please take a moment to fill this in.'; return; }      /* forms filled in under 5 seconds are bots */
