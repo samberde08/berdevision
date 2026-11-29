@@ -181,7 +181,7 @@
   (function(){
     var sec = document.getElementById('join'), f = document.getElementById('joinForm'); if (!sec || !f) return;
     if (/[?&]join=1/.test(location.search)) { var go = document.querySelector('nav a[data-page="join"]'); if (go) { go.click(); window.scrollTo(0, 0); } }
-    var msg = f.querySelector('.m-join-msg'), btn = f.querySelector('.form-submit'), busy = false; var born = Date.now(); f.addEventListener('focusin', function once(){ born = Date.now(); f.removeEventListener('focusin', once); });
+    var msg = f.querySelector('.m-join-msg'), btn = f.querySelector('.form-submit'), busy = false; var born = Date.now(); function stamp(){ f.querySelector('[name=_t]').value = born; f.querySelector('[name=_k]').value = (born * 7 + 20261128) % 999983; } stamp(); f.addEventListener('focusin', function once(){ born = Date.now(); stamp(); f.removeEventListener('focusin', once); });
     f.addEventListener('submit', function(e){
       e.preventDefault(); if (busy) return;
       var bad = null; Array.prototype.forEach.call(f.querySelectorAll('[required]'), function(el){ var ok = el.checkValidity(); el.classList.toggle('m-bad', !ok); if (!ok && !bad) bad = el; });
@@ -189,8 +189,8 @@
       Array.prototype.forEach.call(f.querySelectorAll('.m-chips'), function(fs){ var v = Array.prototype.map.call(fs.querySelectorAll('input:checked'), function(c){ return c.value; }).join(', '); var hid = f.querySelector('input[type=hidden][name="' + fs.getAttribute('data-name') + '"]'); if (hid) hid.value = v; });
       if (Date.now() - born < 5000) { msg.textContent = 'Please take a moment to fill this in.'; return; }      /* forms filled in under 5 seconds are bots */
       busy = true; btn.disabled = true; msg.textContent = 'Sending...';
-      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } }).then(function(r){
-        if (!r.ok) throw new Error('send'); f.classList.add('m-sent'); msg.textContent = 'Thanks. We have your details and will be in touch when a project fits.';
+      fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)) }).then(function(r){ if (!r.ok) throw new Error('send'); return r.json(); }).then(function(d){
+        if (!d || !d.ok) throw new Error('send'); f.classList.add('m-sent'); msg.textContent = 'Thanks. We have your details and will be in touch when a project fits.';
       }).catch(function(){ busy = false; btn.disabled = false; msg.innerHTML = 'That did not send. Email us instead: <a href="mailto:samberde@gmail.com?subject=Join%20us">samberde@gmail.com</a>'; });
     });
   })();
