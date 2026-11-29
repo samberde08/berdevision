@@ -190,7 +190,7 @@
       if (Date.now() - born < 5000) { msg.textContent = 'Please take a moment to fill this in.'; return; }      /* forms filled in under 5 seconds are bots */
       busy = true; btn.disabled = true; msg.textContent = 'Sending...';
       fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)) }).then(function(r){ if (!r.ok) throw new Error('send'); return r.json(); }).then(function(d){
-        if (!d || !d.ok) throw new Error('send'); f.classList.add('m-sent'); msg.textContent = 'Thanks. We have your details and will be in touch when a project fits.';
+        if (!d || !d.ok) throw new Error('send'); f.classList.add('m-sent'); msg.textContent = 'Thanks, you are in our network. We will reach out when a project matches what you do.';
       }).catch(function(){ busy = false; btn.disabled = false; msg.innerHTML = 'That did not send. Email us instead: <a href="mailto:samberde@gmail.com?subject=Join%20us">samberde@gmail.com</a>'; });
     });
   })();

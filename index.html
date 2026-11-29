@@ -1859,8 +1859,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 <section id="join" class="m-join">
   <div class="m-join-in">
     <h1 class="m-join-title">Join us</h1>
-    <p class="m-join-sub">We're putting together a collective of creatives to pull from for future projects. Editors, VFX artists, 3D artists, shooters and producers: tell us what you do and send us your work.</p>
-    <p class="m-join-note">This isn't a job opening. When a project fits what you do, we'll reach out.</p>
+    <p class="m-join-sub">We're building out our network of creatives. Tell us what you do and share your work, and we'll match you to projects as they come in.</p>
     <form class="contact-form-glass gloss glass-shine m-join-form" id="joinForm" action="https://script.google.com/macros/s/AKfycbyxUZBRCXoGoN5qZ701won3myhEoBVgSOJr2OtZBJNOE2er02pAIz16FagACIx2I2Mx/exec" method="POST" novalidate>
       <input type="hidden" name="_subject" value="Join us: new submission">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="m-join-hp" aria-hidden="true">
@@ -1874,7 +1873,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
         <div class="form-group"><label class="form-label" for="jig">Instagram (optional)</label><input id="jig" type="text" name="instagram" class="form-input" placeholder="@handle"></div>
         <h2 class="m-join-h m-join-wide">What you do</h2>
         <div class="form-group"><label class="form-label" for="jr">Main role</label><select id="jr" class="form-select" name="role" required><option value="">Choose one...</option><option>Editor</option><option>VFX / Compositing</option><option>3D / Animation</option><option>Motion design</option><option>Director</option><option>DP / Shooter</option><option>Colorist</option><option>Producer</option><option>Sound</option><option>Photographer</option><option>Other</option></select></div>
-        <div class="form-group"><label class="form-label" for="jy">Years doing it professionally</label><select id="jy" class="form-select" name="years" required><option value="">Choose one...</option><option>Under 1</option><option>1 to 3</option><option>3 to 5</option><option>5 to 10</option><option>10+</option></select></div>
+        <div class="form-group"><label class="form-label" for="jy">Experience (years)</label><select id="jy" class="form-select" name="years"><option value="">Choose one...</option><option>Under 1</option><option>1 to 3</option><option>3 to 5</option><option>5 to 10</option><option>10+</option></select></div>
         <fieldset class="m-join-wide m-chips" data-name="other_skills"><legend class="form-label">Everything else you can do</legend><label class="m-chip"><input type="checkbox" value="Editing"><span>Editing</span></label><label class="m-chip"><input type="checkbox" value="Color"><span>Color</span></label><label class="m-chip"><input type="checkbox" value="VFX / Compositing"><span>VFX / Compositing</span></label><label class="m-chip"><input type="checkbox" value="Roto / Cleanup"><span>Roto / Cleanup</span></label><label class="m-chip"><input type="checkbox" value="3D"><span>3D</span></label><label class="m-chip"><input type="checkbox" value="Motion graphics"><span>Motion graphics</span></label><label class="m-chip"><input type="checkbox" value="Shooting"><span>Shooting</span></label><label class="m-chip"><input type="checkbox" value="Directing"><span>Directing</span></label><label class="m-chip"><input type="checkbox" value="Producing"><span>Producing</span></label><label class="m-chip"><input type="checkbox" value="Sound design"><span>Sound design</span></label><label class="m-chip"><input type="checkbox" value="Photography"><span>Photography</span></label><label class="m-chip"><input type="checkbox" value="AI workflows"><span>AI workflows</span></label></fieldset>
         <fieldset class="m-join-wide m-chips" data-name="software"><legend class="form-label">Software you work in</legend><label class="m-chip"><input type="checkbox" value="Premiere"><span>Premiere</span></label><label class="m-chip"><input type="checkbox" value="After Effects"><span>After Effects</span></label><label class="m-chip"><input type="checkbox" value="DaVinci Resolve"><span>DaVinci Resolve</span></label><label class="m-chip"><input type="checkbox" value="Final Cut"><span>Final Cut</span></label><label class="m-chip"><input type="checkbox" value="Blender"><span>Blender</span></label><label class="m-chip"><input type="checkbox" value="Cinema 4D"><span>Cinema 4D</span></label><label class="m-chip"><input type="checkbox" value="Houdini"><span>Houdini</span></label><label class="m-chip"><input type="checkbox" value="Nuke"><span>Nuke</span></label><label class="m-chip"><input type="checkbox" value="Unreal"><span>Unreal</span></label><label class="m-chip"><input type="checkbox" value="Photoshop"><span>Photoshop</span></label><label class="m-chip"><input type="checkbox" value="TouchDesigner"><span>TouchDesigner</span></label></fieldset>
         <div class="form-group m-join-wide"><label class="form-label" for="jso">Other software or tools</label><input id="jso" type="text" name="software_other" class="form-input" placeholder="Anything not listed"></div>
@@ -1882,16 +1881,16 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
         <h2 class="m-join-h m-join-wide">Your work</h2>
         <div class="form-group m-join-wide"><label class="form-label" for="jp">Portfolio or reel link</label><input id="jp" type="url" name="portfolio" class="form-input" placeholder="https://" required inputmode="url"></div>
         <div class="form-group m-join-wide"><label class="form-label" for="jb">Your best single piece (link)</label><input id="jb" type="url" name="best_piece" class="form-input" placeholder="https://" inputmode="url"></div>
-        <div class="form-group m-join-wide"><label class="form-label" for="jbw">What exactly did you do on it</label><textarea id="jbw" class="form-textarea m-join-short" name="best_piece_role" placeholder="Your part, what others did, how long it took"></textarea></div>
+        <div class="form-group m-join-wide"><label class="form-label" for="jbw">Your part in it</label><textarea id="jbw" class="form-textarea m-join-short" name="best_piece_role" placeholder="What you handled on it"></textarea></div>
         <div class="form-group m-join-wide"><label class="form-label" for="jc">Clients or credits</label><textarea id="jc" class="form-textarea m-join-short" name="credits" placeholder="Brands, artists, teams, productions"></textarea></div>
-        <h2 class="m-join-h m-join-wide">Rates</h2>
-        <div class="form-group"><label class="form-label" for="jd">Day rate (USD)</label><input id="jd" type="text" name="day_rate" class="form-input" placeholder="e.g. 400" required inputmode="numeric"></div>
+        <h2 class="m-join-h m-join-wide">Rates and anything else</h2>
+        <div class="form-group"><label class="form-label" for="jd">Usual day rate (USD)</label><input id="jd" type="text" name="day_rate" class="form-input" placeholder="A rough number is fine" required inputmode="numeric"></div>
         <div class="form-group"><label class="form-label" for="jh">Hourly rate (USD, optional)</label><input id="jh" type="text" name="hourly_rate" class="form-input" placeholder="e.g. 50" inputmode="numeric"></div>
         <div class="form-group"><label class="form-label" for="jhe">How did you hear about us</label><input id="jhe" type="text" name="heard_from" class="form-input" placeholder="Instagram, a friend, a project"></div>
         <div class="form-group m-join-wide"><label class="form-label" for="jm">Anything else</label><textarea id="jm" class="form-textarea m-join-short" name="message" placeholder="Anything we should know"></textarea></div>
       </div>
       <input type="hidden" name="other_skills"><input type="hidden" name="software"><input type="hidden" name="_t"><input type="hidden" name="_k">
-      <button type="submit" class="form-submit"><span>Send →</span></button>
+      <button type="submit" class="form-submit"><span>Join the network →</span></button>
       <p class="m-join-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -1901,7 +1900,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 <!-- JOIN US teaser (Nov 28) -->
 <section class="m-join-tease">
   <p class="work-label">Join us</p>
-  <p class="m-join-tease-line">We're building a collective of creatives.</p>
+  <p class="m-join-tease-line">We're building out our network of creatives.</p>
   <a href="#" class="m-join-btn" data-page="join">Join us</a>
 </section>
 
@@ -2750,5 +2749,5 @@ footer p { color: rgba(236,234,228,0.5); }
 })();
 </script>
 
-<link rel="stylesheet" href="mock.css?v=col68"><script src="ideas.js?v=10"></script><script src="mock.js?v=34"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=29"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
+<link rel="stylesheet" href="mock.css?v=col68"><script src="ideas.js?v=10"></script><script src="mock.js?v=35"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=29"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
 </html>
