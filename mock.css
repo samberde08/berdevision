@@ -720,3 +720,12 @@ nav .nav-links a, nav .nav-links a.nav-active { border:0 !important; border-radi
 /* Nov 28 (Sam): the current page is marked by weight only */
 nav .nav-links a { font-weight:400 !important; }
 nav .nav-links a.nav-active { font-weight:700 !important; }
+
+/* Nov 28 (Sam): Join us is published. Its own page, a line on About, a footer link */
+#page-join .m-join { padding-top: 9.5rem; min-height: 86vh; }
+.m-join-title { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; color: #fff; margin: 0 0 1rem; }
+.m-join-tease { position: relative; z-index: 1; text-align: center; padding: 3.2rem 1.5rem 3.6rem; }
+.m-join-tease-line { color: #fff; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4.2vw, 2.6rem); line-height: 1.1; letter-spacing: -.01em; margin: .5rem 0 1.5rem; }
+.m-join-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 2.2rem; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.75); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: .02em; transition: background .2s ease, color .2s ease, transform .2s ease; -webkit-tap-highlight-color: transparent; }
+.m-join-btn:hover { background: #f1eee8; color: #0c0c0c !important; transform: translateY(-2px); }
+@media (max-width:640px){ #page-join .m-join { padding-top: 7rem; } .m-join-tease { padding: 2.4rem 1.2rem 2.8rem; } }

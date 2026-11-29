@@ -177,10 +177,10 @@
       else location.href = 'mailto:' + t;
     });
   });
-  // ---- work with us: shown only with ?join=1 for now; sends without leaving the page ----
+  // ---- join us: its own page (berdevision.com/join lands on ?join=1); sends without leaving the page ----
   (function(){
     var sec = document.getElementById('join'), f = document.getElementById('joinForm'); if (!sec || !f) return;
-    if (/[?&]join=1/.test(location.search)) sec.hidden = false;
+    if (/[?&]join=1/.test(location.search)) { var go = document.querySelector('nav a[data-page="join"]'); if (go) { go.click(); window.scrollTo(0, 0); } }
     var msg = f.querySelector('.m-join-msg'), btn = f.querySelector('.form-submit'), busy = false;
     f.addEventListener('submit', function(e){
       e.preventDefault(); if (busy) return;
@@ -199,7 +199,7 @@
     ft.innerHTML = '<div class="m-f-top"><div class="m-f-left"><div class="m-f-mark"></div>' +
         '<div class="m-f-loc"><span>Video · VFX · Post-production</span><span>Based in <b>Dallas</b></span><span>Available worldwide</span></div></div>' +
       '<div class="m-f-cols">' +
-        '<div><div class="m-f-h">Site</div><a href="#" data-page="home">Work</a><a href="#" data-page="about">About</a></div>' +
+        '<div><div class="m-f-h">Site</div><a href="#" data-page="home">Work</a><a href="#" data-page="about">About</a><a href="#" data-page="join">Join us</a></div>' +
         '<div><div class="m-f-h">Contact</div><a href="mailto:samberde@gmail.com">samberde@gmail.com</a><a href="https://www.instagram.com/berdevision/" target="_blank" rel="noopener">Instagram · @berdevision</a></div>' +
       '</div></div><div class="m-f-base">© 2026 Berdevision. All rights reserved.</div>';
     lockup(ft.querySelector('.m-f-mark'), ['BERDE','VISION'], function(){ return Math.min(ft.clientWidth - 48, 300); });
