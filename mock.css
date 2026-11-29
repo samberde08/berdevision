@@ -747,3 +747,7 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 .m-chip input:focus-visible + span { outline:2px solid #fff; outline-offset:2px; }
 .m-join-form .m-join-short { min-height:84px; }
 .m-join-hint { display:block; margin-top:.3rem; font-size:.8rem; color:rgba(241,238,232,.55); }
+
+/* Nov 28 (Sam): a collective to pull from, not a job opening */
+.m-join-sub { margin-bottom:.6rem; }
+.m-join-note { max-width:620px; margin:0 auto 1.8rem; color:rgba(241,238,232,.6); font-size:.92rem; line-height:1.5; }
