@@ -1498,7 +1498,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 
 
 </style>
-<link rel="preload" as="style" href="mock.css?v=col65">
+<link rel="preload" as="style" href="mock.css?v=col66">
 <style id="bootHide">html{background:#0f0f11}body{visibility:hidden}html.m-late body,html.m-late .work-strip{visibility:visible!important}</style>
 <script>setTimeout(function(){document.documentElement.classList.add("m-late")},6000)</script>
 <noscript><style>.work-strip{visibility:visible!important}</style></noscript>
@@ -1854,6 +1854,34 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 
 
 
+<!-- JOIN US page (Nov 28): berdevision.com/join -->
+<div id="page-join" class="page">
+<section id="join" class="m-join">
+  <div class="m-join-in">
+    <h1 class="m-join-title">Join us</h1>
+    <p class="m-join-sub">We're building the team. Editors, VFX artists, 3D artists, shooters and producers: tell us what you do and send us your work.</p>
+    <form class="contact-form-glass gloss glass-shine m-join-form" id="joinForm" action="https://formspree.io/f/xgojwqjg" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Join us: new submission">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="m-join-hp" aria-hidden="true">
+      <div class="m-join-grid">
+        <div class="form-group"><label class="form-label" for="jn">Name</label><input id="jn" type="text" name="name" class="form-input" placeholder="Your name" autocomplete="name" required></div>
+        <div class="form-group"><label class="form-label" for="je">Email</label><input id="je" type="email" name="email" class="form-input" placeholder="your@email.com" autocomplete="email" required></div>
+        <div class="form-group"><label class="form-label" for="jr">What you do</label>
+          <select id="jr" class="form-select" name="role" required>
+            <option value="">Choose one...</option><option>Editor</option><option>VFX / Compositing</option><option>3D / Animation</option><option>Motion design</option>
+            <option>Director / DP</option><option>Colorist</option><option>Producer</option><option>Other</option>
+          </select></div>
+        <div class="form-group"><label class="form-label" for="jl">Based in</label><input id="jl" type="text" name="location" class="form-input" placeholder="City" autocomplete="address-level2"></div>
+        <div class="form-group m-join-wide"><label class="form-label" for="jp">Portfolio or reel link</label><input id="jp" type="url" name="portfolio" class="form-input" placeholder="https://" inputmode="url" required></div>
+        <div class="form-group m-join-wide"><label class="form-label" for="jm">Anything else</label><textarea id="jm" class="form-textarea" name="message" placeholder="Software, rates, availability"></textarea></div>
+      </div>
+      <button type="submit" class="form-submit"><span>Send →</span></button>
+      <p class="m-join-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</div><!-- end #page-join -->
+
 <!-- JOIN US teaser (Nov 28) -->
 <section class="m-join-tease">
   <p class="work-label">Join us</p>
@@ -1894,34 +1922,6 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 
 
 </div><!-- end #page-about -->
-
-<!-- JOIN US page (Nov 28): berdevision.com/join -->
-<div id="page-join" class="page">
-<section id="join" class="m-join">
-  <div class="m-join-in">
-    <h1 class="m-join-title">Join us</h1>
-    <p class="m-join-sub">We're building the team. Editors, VFX artists, 3D artists, shooters and producers: tell us what you do and send us your work.</p>
-    <form class="contact-form-glass gloss glass-shine m-join-form" id="joinForm" action="https://formspree.io/f/xgojwqjg" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="Join us: new submission">
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="m-join-hp" aria-hidden="true">
-      <div class="m-join-grid">
-        <div class="form-group"><label class="form-label" for="jn">Name</label><input id="jn" type="text" name="name" class="form-input" placeholder="Your name" autocomplete="name" required></div>
-        <div class="form-group"><label class="form-label" for="je">Email</label><input id="je" type="email" name="email" class="form-input" placeholder="your@email.com" autocomplete="email" required></div>
-        <div class="form-group"><label class="form-label" for="jr">What you do</label>
-          <select id="jr" class="form-select" name="role" required>
-            <option value="">Choose one...</option><option>Editor</option><option>VFX / Compositing</option><option>3D / Animation</option><option>Motion design</option>
-            <option>Director / DP</option><option>Colorist</option><option>Producer</option><option>Other</option>
-          </select></div>
-        <div class="form-group"><label class="form-label" for="jl">Based in</label><input id="jl" type="text" name="location" class="form-input" placeholder="City" autocomplete="address-level2"></div>
-        <div class="form-group m-join-wide"><label class="form-label" for="jp">Portfolio or reel link</label><input id="jp" type="url" name="portfolio" class="form-input" placeholder="https://" inputmode="url" required></div>
-        <div class="form-group m-join-wide"><label class="form-label" for="jm">Anything else</label><textarea id="jm" class="form-textarea" name="message" placeholder="Software, rates, availability"></textarea></div>
-      </div>
-      <button type="submit" class="form-submit"><span>Send →</span></button>
-      <p class="m-join-msg" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
-</div><!-- end #page-join -->
 
 <!-- VIMEO LIGHTBOX -->
 <div class="lightbox" id="lightbox">
@@ -2734,5 +2734,5 @@ footer p { color: rgba(236,234,228,0.5); }
 })();
 </script>
 
-<link rel="stylesheet" href="mock.css?v=col65"><script src="ideas.js?v=10"></script><script src="mock.js?v=31"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=29"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
+<link rel="stylesheet" href="mock.css?v=col66"><script src="ideas.js?v=10"></script><script src="mock.js?v=31"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=29"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
 </html>

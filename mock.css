@@ -729,3 +729,8 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 .m-join-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 2.2rem; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.75); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: .02em; transition: background .2s ease, color .2s ease, transform .2s ease; -webkit-tap-highlight-color: transparent; }
 .m-join-btn:hover { background: #f1eee8; color: #0c0c0c !important; transform: translateY(-2px); }
 @media (max-width:640px){ #page-join .m-join { padding-top: 7rem; } .m-join-tease { padding: 2.4rem 1.2rem 2.8rem; } }
+
+/* the Join us line shows on About only; the Join us page has no client contact block under it */
+.m-join-tease { display:none; }
+#page-about.active ~ .m-join-tease { display:block; }
+#page-join.active ~ #contact-about { display:none; }
