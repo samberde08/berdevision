@@ -190,7 +190,12 @@
       if (Date.now() - born < 5000) { msg.textContent = 'Please take a moment to fill this in.'; return; }      /* forms filled in under 5 seconds are bots */
       busy = true; btn.disabled = true; msg.textContent = 'Sending...';
       fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)) }).then(function(r){ if (!r.ok) throw new Error('send'); return r.json(); }).then(function(d){
-        if (!d || !d.ok) throw new Error('send'); f.classList.add('m-sent'); msg.textContent = 'Thanks, you are in our network. We will reach out when a project matches what you do.';
+        if (!d || !d.ok) throw new Error('send'); f.classList.add('m-sent'); msg.textContent = '';
+        var t = sec.querySelector('.m-join-title'), s = sec.querySelector('.m-join-sub'); sec.classList.add('m-done');
+        if (t) t.textContent = "You're in"; if (s) s.textContent = "Thanks for sharing your work. You're part of our network now, and we'll reach out when a project matches what you do.";
+        var act = document.createElement('div'); act.className = 'm-join-after'; act.innerHTML = '<a href="#" class="m-join-btn" data-go="home">See our work</a><a class="m-join-ig" href="https://www.instagram.com/berdevision/" target="_blank" rel="noopener">Follow @berdevision</a>';
+        s.parentNode.insertBefore(act, s.nextSibling); act.querySelector('[data-go]').addEventListener('click', function(e){ e.preventDefault(); var n = document.querySelector('nav a[data-page="home"]'); if (n) n.click(); });
+        window.scrollTo(0, 0);
       }).catch(function(){ busy = false; btn.disabled = false; msg.innerHTML = 'That did not send. Email us instead: <a href="mailto:samberde@gmail.com?subject=Join%20us">samberde@gmail.com</a>'; });
     });
   })();

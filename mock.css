@@ -751,3 +751,9 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 /* Nov 28 (Sam): a collective to pull from, not a job opening */
 .m-join-sub { margin-bottom:.6rem; }
 .m-join-note { max-width:620px; margin:0 auto 1.8rem; color:rgba(241,238,232,.6); font-size:.92rem; line-height:1.5; }
+
+/* Nov 28 (Sam): confirmation after joining is its own moment, not a line inside the form box */
+.m-join.m-done .m-join-form { display:none; }
+.m-join.m-done .m-join-sub { font-size:1.15rem; color:#f1eee8; max-width:520px; margin-bottom:2rem; }
+.m-join-after { display:flex; flex-direction:column; align-items:center; gap:1.1rem; }
+.m-join-ig { color:rgba(241,238,232,.75) !important; font-size:.95rem; text-decoration:underline; text-underline-offset:4px; }
