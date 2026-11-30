@@ -20,6 +20,7 @@
 <meta name="twitter:title" content="Berdevision — Vision, Elevated.">
 <meta name="twitter:description" content="Video, VFX, and post-production studio.">
 <meta name="twitter:image" content="https://berdevision.com/og-image-v2.jpg">
+<script>/* (Nov 29) The opening clip of the reel is asked for first, at high priority, before the 100 or so images on the page: on phone connections it used to queue behind them, start five seconds late and stall. */(function(){try{var tall=innerWidth<=768&&innerHeight>innerWidth;window.__introP=fetch("hero/intro_clean_"+(tall?"45":"wide")+".mp4?v=1",{priority:"high"}).then(function(r){if(!r.ok)throw 0;return r.blob();});window.__introP.catch(function(){});}catch(e){}})();</script>
 <script>/* Phones fire "resize" each time the address bar slides in or out during a scroll. Nothing here depends on that small height change,
    and re-running the layout code for it made the page flicker, so those events stop here. A real change (rotation, a new width) passes. */
 (function(){ var w = window.innerWidth, h = window.innerHeight;
@@ -1621,8 +1622,9 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
   v.poster="hero/poster_clean_"+kind+".jpg?v=1";
   var iv=document.createElement("video");iv.id="reelIntro";iv.className="reel-video reel-intro";iv.muted=true;iv.defaultMuted=true;iv.playsInline=true;iv.autoplay=true;iv.loop=true;iv.preload="auto";
   iv.setAttribute("muted","");iv.setAttribute("playsinline","");iv.setAttribute("webkit-playsinline","");iv.setAttribute("disableremoteplayback","");iv.setAttribute("aria-hidden","true");
-  iv.poster=v.poster;iv.src="hero/intro_clean_"+kind+".mp4?v=1";v.insertAdjacentElement("afterend",iv);window.__reelLive=iv;
-  var p=iv.play();if(p&&p.catch)p.catch(function(){});
+  iv.poster=v.poster;v.insertAdjacentElement("afterend",iv);window.__reelLive=iv;
+  var go=function(){var p=iv.play();if(p&&p.catch)p.catch(function(){});},direct=function(){iv.src="hero/intro_clean_"+kind+".mp4?v=1";go();};
+  if(window.__introP)window.__introP.then(function(b){iv.src=URL.createObjectURL(b);go();},direct);else direct();
   // (Nov 29) The full reel used to start downloading at the same moment and starved the opening clip, which then stalled for seconds on phone connections.
   // Now the opening clip gets the line to itself: the full reel only starts once the clip has fully arrived (or after 6 s at the latest). The clip loops, so it never freezes on its last frame.
   var started=false,startFull=function(){if(started)return;started=true;v.preload="auto";v.src=full;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){});};
@@ -2767,5 +2769,5 @@ footer p { color: rgba(236,234,228,0.5); }
 })();
 </script>
 
-<link rel="stylesheet" href="mock.css?v=col73"><script src="ideas.js?v=10"></script><script src="mock.js?v=44"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=29"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
+<link rel="stylesheet" href="mock.css?v=col73"><script src="ideas.js?v=10"></script><script src="mock.js?v=45"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=29"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
 </html>
