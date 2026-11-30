@@ -788,3 +788,6 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 .m-chip-d[open] summary::after { transform:rotate(45deg); }
 .m-chip-d > div { padding:.2rem 0 .6rem; }
 .m-chips.m-bad legend { color:#ff8a7a; }
+
+/* Nov 30 (Sam): the Join us line is present across the site, on the Work page too */
+#page-home.active ~ .m-join-tease { display:block; }
