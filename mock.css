@@ -794,3 +794,7 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 
 /* Nov 30 (Sam): the Join us line is present across the site, on the Work page too */
 #page-home.active ~ .m-join-tease { display:block; }
+
+/* Records: link to the 3D record store, beside Work */
+nav .nav-links a.nav-rec { margin-left:1.7rem !important; }
+@media (max-width:768px){ nav .nav-links a.nav-rec { margin-left:.7rem !important; } }
