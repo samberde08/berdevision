@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Berdevision: Album dives</title>
-<meta name="description" content="Album dives by Berdevision: a 3D record store with six Bad Bunny albums. Flip through the crate and put one on.">
+<meta name="description" content="Album dives by Berdevision: a 3D record store with animated covers for Yeat, Don Toliver, Drake, J. Cole and more. Pick an artist, flip through the crate and put a record on.">
 <link rel="icon" type="image/png" href="../favicon-v2.png">
 <link rel="canonical" href="https://berdevision.com/records/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--s:min(43vw,100dvh - 372px,600px);--t:min(47vw,(100dvh - 290px)*1.2,700px);--peek:24px;--ease:cubic-bezier(.3,.9,.3,1)}
+:root{color-scheme:dark;--s:min(43vw,100dvh - 484px,600px);--t:min(47vw,(100dvh - 400px)*1.2,700px);--peek:24px;--ease:cubic-bezier(.3,.9,.3,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;min-height:100dvh;background:#0b0b0b;color:#fff;font:16px/1.4 Archivo,Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
@@ -55,15 +55,17 @@ h1{font-size:clamp(24px,2.8vw,38px);line-height:1.05;font-weight:800;margin:0;le
 .btns .sq{width:46px;padding:0}.btns .sq svg{width:18px;fill:none;stroke:#fff;stroke-width:2.5;display:block;margin:auto}
 .btns #go{background:#fff;color:#0b0b0b}
 label{display:flex;align-items:center;gap:8px;font-size:15px}input{width:96px;height:44px;accent-color:#fff}
-#songs{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:0 16px;border-top:1px solid #fff5}
-#songs button{background:none;border:0;border-top:3px solid #0000;margin-top:-2px;color:#ccc;font:500 16px/1.25 Archivo,Arial,sans-serif;text-align:left;padding:12px 0;min-height:46px;cursor:pointer}
+#songs{grid-column:1/-1;display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #fff5}
+#songs button{flex:none;background:none;border:0;border-top:3px solid #0000;margin-top:-2px;color:#ccc;font:500 16px/1.25 Archivo,Arial,sans-serif;text-align:left;padding:12px 0;min-height:46px;cursor:pointer}
 #songs button[aria-current=true]{color:#fff;font-weight:800;border-color:#fff}
 #songs button:hover{color:#fff}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:760px){:root{--s:min(100vw - 72px,40dvh);--t:min(100vw - 32px,360px);--peek:13px}
 header{padding:14px 16px;font-size:18px}main{padding:4px 16px 24px;grid-template-columns:minmax(0,1fr);gap:26px;align-content:start}
-#info{grid-template-columns:minmax(0,1fr)}#songs{grid-template-columns:repeat(2,1fr)}.btns button{padding:0 16px}.vol{display:none}}
+#info{grid-template-columns:minmax(0,1fr)}.btns button{padding:0 16px}.vol{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:1ms!important}#spin{animation:none}}
+#arts{grid-column:1/-1;position:relative;z-index:6;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:4px 0}
+#arts button{flex:none;min-height:44px;padding:0 18px;border:1.5px solid #fff9;border-radius:99px;background:#0005;color:#fff;font:500 16px Archivo,Arial,sans-serif;cursor:pointer}#arts button:hover{border-color:#fff}#arts button[aria-pressed=true]{background:#fff;color:#0b0b0b;border-color:#fff;font-weight:700}#arts button:focus-visible,#songs button:focus-visible{outline-offset:-3px}
 /* same menu as the rest of the site */
 header.nv{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0;height:100px;padding:0 3rem;font-weight:400;font-size:.85rem;z-index:8}
 header.nv a{color:#fff;text-decoration:none;pointer-events:auto;padding:.7rem .6rem;margin:-.7rem -.6rem}header.nv nav{display:flex;gap:2.3rem}header.nv a:hover{opacity:.65}
@@ -76,43 +78,46 @@ header.nv a[aria-current]{font-weight:700}header.nv>a:last-child{justify-self:en
 <div id="glow"></div>
 <header class="nv"><nav aria-label="Main"><a href="../">Work</a><a href="./" aria-current="page">Records</a></nav><a class="lg" href="../" aria-label="Berdevision home"><svg viewBox="0 0 664 334" aria-hidden="true"><use href="#bird"/></svg></a><a href="../?page=about">About</a></header>
 <main id="main">
+<div id="arts" role="group" aria-label="Artists"></div>
 <div id="crate"><div id="lip" aria-hidden="true"><svg viewBox="0 0 664 334"><use href="#bird"/></svg>Album dives</div></div>
 <div id="deck"><div id="plinth"><svg viewBox="0 0 664 334" aria-hidden="true"><use href="#bird"/></svg></div>
 <div id="disc"><div id="spin"><i></i></div></div><div id="arm"><b></b><u></u></div>
 <button id="pp" aria-label="Pause" disabled></button></div>
-<div id="info"><div aria-live="polite"><p id="kick">Album dives: Bad Bunny</p><h1 id="title"></h1><p id="sub"></p></div>
+<div id="info"><div aria-live="polite"><p id="kick">Album dives</p><h1 id="title"></h1><p id="sub"></p></div>
 <div class="btns"><button id="prev" class="sq" aria-label="Previous album"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button><button id="next" class="sq" aria-label="Next album"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button><button id="shuf">Shuffle</button><button id="go">Pull it out</button><label class="vol">Volume<input id="vol" type="range" min="0" max="1" step=".05" value=".8"></label></div>
-<div id="songs"></div></div>
+<div id="songs" role="group" aria-label="Albums"></div></div>
 </main>
-<script>
+<script type="module">
+import {SHELVES,firstShelf,line} from './albums.js';
 {
-const A=[
- {k:'dtmf',t:'DeBÍ TiRAR MáS FOToS',s:'DtMF',v:1},
- {k:'yhl',t:'YHLQMDLG',s:'La Santa',v:1},
- {k:'ult',t:'El Último Tour Del Mundo',s:'DÁKITI',v:1,n:'Early version of this dive, no sound yet'},
- {k:'ver',t:'Un Verano Sin Ti',s:'Tití Me Preguntó',n:'This dive video still needs to be added'},
- {k:'x100',t:'X 100PRE',s:'MIA',v:1},
- {k:'nadie',t:'Nadie Sabe Lo Que Va a Pasar Mañana',s:'PERRO NEGRO',v:1}],N=A.length;
+let shelf=firstShelf(),A=shelf.a,N=A.length;
 const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,calm?1:ms));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const crate=$('crate'),arm=$('arm'),disc=$('disc'),spin=$('spin'),pp=$('pp');
 let cur=0,pos=0,goal=0,out=false,busy=false,raf=0;
 const v=document.createElement('video');v.loop=true;v.playsInline=true;v.preload='auto';v.volume=.8;
-const sl=A.map((a,i)=>{const b=document.createElement('button');b.className='sleeve';b.style.backgroundImage=`url(${a.k}.jpg)`;b.setAttribute('aria-label',`${a.t}, ${a.s}`);
- b.onclick=()=>{if(moved)return;if(out)toggle();else pick(i)};crate.prepend(b);return b});
-const gl=A.map(a=>{const i=document.createElement('i');i.style.backgroundImage=`url(g-${a.k}.jpg)`;$('glow').append(i);return i});
-const so=A.map((a,i)=>{const b=document.createElement('button');b.textContent=a.s;b.setAttribute('aria-label',`Play ${a.s}`);b.onclick=()=>pick(i);$('songs').append(b);return b});
+let sl=[],gl=[],so=[];
+const mid=(row,b)=>row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'});
+function stock(){for(const e of [...sl,...gl,...so])e.remove();A=shelf.a;N=A.length;cur=pos=goal=0;$('kick').textContent='Album dives: '+shelf.name;
+ sl=A.map((a,i)=>{const b=document.createElement('button');b.className='sleeve';b.style.backgroundImage=`url(${a.k}.jpg)`;b.setAttribute('aria-label',`${a.t}, ${a.by||shelf.name}`);
+  b.onclick=()=>{if(moved)return;if(out)toggle();else pick(i)};crate.prepend(b);return b});
+ gl=A.map(a=>{const i=document.createElement('i');i.style.backgroundImage=`url(g-${a.k}.jpg)`;$('glow').append(i);return i});
+ so=A.map((a,i)=>{const b=document.createElement('button');b.textContent=a.t;b.setAttribute('aria-label',`Play ${a.t}`);b.onclick=()=>pick(i);$('songs').append(b);return b});$('songs').scrollLeft=0;
+ ar.forEach((b,i)=>b.setAttribute('aria-pressed',SHELVES[i]===shelf))}
+const ar=SHELVES.map(s=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>run(async()=>{if(s===shelf)return;if(out)await putBack();cancelAnimationFrame(tick);tick=0;
+  await crate.animate([{opacity:1},{opacity:0,transform:'translateY(-24px)'}],{duration:calm?1:220,fill:'forwards'}).finished;crate.getAnimations().forEach(a=>a.cancel());shelf=s;stock();pose();draw();try{history.replaceState(null,'','#'+s.id)}catch{};mid($('arts'),b);
+  crate.animate([{opacity:0,transform:'translateY(-24px)'},{opacity:1,transform:'none'}],{duration:calm?1:320,easing:'ease-out'})});$('arts').append(b);return b});
 const ic={play:'<svg viewBox="0 0 20 20"><path d="M4 1v18l15-9z"/></svg>',pause:'<svg viewBox="0 0 20 20"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg>'};
 const mod=(a,n)=>((a%n)+n)%n,clamp=x=>Math.min(1,Math.max(0,x));
 function pose(){ // pos can sit between two records, so the crate follows the scroll exactly
  sl.forEach((b,i)=>{let d=mod(i-pos,N),f=0;if(d>N-1){f=N-d;d=0}
   b.style.setProperty('--d',d.toFixed(3));b.style.setProperty('--f',f.toFixed(3));
-  b.style.setProperty('--o',f?clamp((1-f)*2.2).toFixed(2):clamp(N-1-d).toFixed(2));b.style.zIndex=f?11:10-Math.ceil(d)});
+  b.style.setProperty('--o',f?clamp((1-f)*2.2).toFixed(2):clamp(Math.min(N-1,5)-d).toFixed(2));b.style.zIndex=f?11:Math.max(0,10-Math.ceil(d))});
  const c=mod(Math.round(pos),N);if(c!==cur){cur=c;draw()}}
 function draw(){sl.forEach((b,i)=>{b.tabIndex=i===cur?0:-1;b.classList.toggle('out',out&&i===cur)});
  document.body.classList.toggle('playing',out);
- gl.forEach((g,i)=>g.classList.toggle('on',i===cur));so.forEach((b,i)=>b.setAttribute('aria-current',i===cur));
- $('title').textContent=A[cur].t;$('sub').textContent=A[cur].s+(A[cur].n?'. '+A[cur].n+'.':'')+(out?'':(A[cur].n?'':'.')+' Scroll to flip through.');$('go').textContent=out?'Put it back':'Pull it out'}
+ gl.forEach((g,i)=>g.classList.toggle('on',i===cur));so.forEach((b,i)=>b.setAttribute('aria-current',i===cur));mid($('songs'),so[cur]);
+ $('title').textContent=A[cur].t;$('sub').textContent=line(A[cur],out)||'\u00a0';$('go').textContent=out?'Put it back':'Pull it out'}
 function spinning(on){spin.classList.toggle('go',on);pp.innerHTML=on?ic.pause:ic.play;pp.setAttribute('aria-label',on?'Pause':'Play');pp.disabled=!out}
 function aim(d){arm.style.transform=`rotate(${d}deg)`}
 function track(){if(!out)return;if(v.duration&&A[cur].v)aim(28+15*v.currentTime/v.duration);raf=setTimeout(track,250)}
@@ -150,7 +155,7 @@ addEventListener('keydown',e=>{if(e.target.type==='range'||e.metaKey||e.ctrlKey)
 // scroll, trackpad and touch
 let snap=0,put=0;const settle=dir=>{const near=Math.round(goal);goal=dir&&Math.abs(goal-near)>.12?(dir>0?Math.ceil(goal):Math.floor(goal)):near;chase()};
 addEventListener('wheel',e=>{const page=document.documentElement,over=crate.contains(e.target);
- if(e.ctrlKey||!over&&page.scrollHeight>innerHeight+4)return;e.preventDefault();
+ if(e.ctrlKey||e.target.closest?.('#songs,#arts')||!over&&page.scrollHeight>innerHeight+4)return;e.preventDefault();
  let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(e.deltaMode)d*=30;d=Math.max(-160,Math.min(160,d));
  if(busy)return;if(out){put+=d;clearTimeout(snap);snap=setTimeout(()=>put=0,200);if(Math.abs(put)>90){put=0;run(putBack)}return}
  goal+=d/320;chase();clearTimeout(snap);snap=setTimeout(()=>settle(d),130)},{passive:false});
@@ -161,6 +166,6 @@ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=
 const drop=e=>{if(!drag)return;const g=drag;drag=null;if(!moved)return;setTimeout(()=>moved=false,60);if(busy)return;if(out)return void run(putBack);
  const v=e.timeStamp-g.t<80?g.v:0;goal+=Math.max(-3,Math.min(3,v*160));settle(v)};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-pose();draw();spinning(false);
+stock();pose();draw();spinning(false);
 }
 </script></body></html>
