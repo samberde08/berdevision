@@ -74,10 +74,8 @@
 .m-stack { display:flex; flex-direction:column; align-items:center; }
 .m-stack span { display:block; font-family:'Archivo',sans-serif; font-weight:600; line-height:.76; letter-spacing:0; white-space:nowrap; color:#f1eee8; }
 .m-stack span + span { margin-top:.04em; }
-.m-statement { margin:2.6rem auto 2.4rem; width:max-content; max-width:100%; }
-.m-statement.m-stack { align-items:flex-start; }   /* one size for all three lines, lined up on the left */
-.m-statement.m-stack > span { line-height:1.02; letter-spacing:-.03em; }
-.m-statement.m-stack > span + span { margin-top:0; }
+.m-statement { margin:2.6rem auto 2.4rem; }
+.m-statement.m-stack span { font-family:'Manrope',sans-serif; font-weight:800; }   /* (Dec 28, Sam) these three lines keep their original look */
 /* client strip under the hero */
 .m-clients { padding:1.6rem 0 .4rem; position:relative; z-index:2; }
 .m-clients .work-label { font-size:.62rem !important; line-height:1 !important; color:rgba(236,234,228,.5) !important; text-align:center; margin:0 0 1.1rem !important; display:block !important; }
@@ -540,7 +538,7 @@ html.m-allwork-on .m-allwork-bar { margin-top:1.8rem; }
 .m-typebg { position:absolute; z-index:-1; top:-1.5rem; left:50%; width:100vw; height:min(640px, 82vh); transform:translateX(-50%); overflow:hidden; pointer-events:none;
   display:flex; flex-direction:column; justify-content:center; gap:.02em; font-size:clamp(104px, 14.5vw, 220px);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 62%, transparent 100%); }
-.m-typebg-row { display:flex; width:max-content; white-space:nowrap; font-family:'Archivo',sans-serif; font-weight:600; line-height:.86; letter-spacing:-.01em;
+.m-typebg-row { display:flex; width:max-content; white-space:nowrap; font-family:'Manrope',sans-serif; font-weight:800; line-height:.86; letter-spacing:-.01em;
   color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.085); animation: m-typebg-l 120s linear infinite; will-change:transform; }
 .m-typebg-row:nth-child(2n) { animation-name: m-typebg-r; animation-duration:150s; }
 .m-typebg-row:nth-child(3) { animation-duration:170s; animation-delay:-40s; }
