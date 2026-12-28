@@ -127,7 +127,8 @@
     el.textContent = ''; el.classList.add('m-stack');
     var sp = lines.map(function(t){ var d = document.createElement('span'); d.textContent = t; el.appendChild(d); return d; });
     locks.push(function(){ var W = widthFn(); mc2.font = "600 100px Archivo, sans-serif";
-      sp.forEach(function(d, i){ d.style.fontSize = (W / mc2.measureText(lines[i]).width * 100).toFixed(1) + 'px'; }); });
+      var F = Math.min.apply(null, lines.map(function(t){ return W / mc2.measureText(t).width * 100; }));     // every line the same size
+      sp.forEach(function(d){ d.style.fontSize = F.toFixed(1) + 'px'; }); });
   }
   function fitLocks(){ locks.forEach(function(f){ f(); }); }
   // ---- about: stacked statement replaces the small BERDEVISION heading ----

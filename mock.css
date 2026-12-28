@@ -74,7 +74,10 @@
 .m-stack { display:flex; flex-direction:column; align-items:center; }
 .m-stack span { display:block; font-family:'Archivo',sans-serif; font-weight:600; line-height:.76; letter-spacing:0; white-space:nowrap; color:#f1eee8; }
 .m-stack span + span { margin-top:.04em; }
-.m-statement { margin:2.6rem auto 2.4rem; }
+.m-statement { margin:2.6rem auto 2.4rem; width:max-content; max-width:100%; }
+.m-statement.m-stack { align-items:flex-start; }   /* one size for all three lines, lined up on the left */
+.m-statement.m-stack > span { line-height:1.02; letter-spacing:-.03em; }
+.m-statement.m-stack > span + span { margin-top:0; }
 /* client strip under the hero */
 .m-clients { padding:1.6rem 0 .4rem; position:relative; z-index:2; }
 .m-clients .work-label { font-size:.62rem !important; line-height:1 !important; color:rgba(236,234,228,.5) !important; text-align:center; margin:0 0 1.1rem !important; display:block !important; }

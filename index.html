@@ -268,7 +268,13 @@ nav {
   mask-image: linear-gradient(to bottom, transparent 55%, black 74%, rgba(0,0,0,0.4) 88%, transparent 100%);
 }
 /* floating nav in difference mode: always the opposite of what's beneath */
-nav { mix-blend-mode: normal; }   /* the bird and menu stay white over every project */
+nav { mix-blend-mode: normal; }   /* the menu stays white over every project */
+/* the bird alone sits in difference mode, so it takes the opposite color of whatever is behind it */
+.nav-tint { position: fixed; top: 0; left: 0; right: 0; z-index: 101; display: flex; justify-content: center; padding: calc(0.8rem + env(safe-area-inset-top, 0px)) 3rem 0.8rem; mix-blend-mode: difference; pointer-events: none; }
+.nav-tint .nav-logo { pointer-events: auto; }
+.nav-tint .nav-logo-img { filter: invert(1) !important; }
+@media (min-width: 769px) { nav .nav-logo { visibility: hidden; } }
+@media (max-width: 768px) { .nav-tint { display: none; } }
 nav .nav-links a { color: #fff; }
 nav .nav-links a:hover { color: rgba(255,255,255,0.65); }
 nav .nav-links a.nav-active { color: #fff; border-color: rgba(255,255,255,0.85); }
@@ -1487,7 +1493,7 @@ footer p { font-size: 0.65rem; font-family: 'Archivo', sans-serif; font-style: n
 
 
 </style>
-<link rel="preload" as="style" href="mock.css?v=col75">
+<link rel="preload" as="style" href="mock.css?v=col76">
 <style id="bootHide">html{background:#0f0f11}body{visibility:hidden}html.m-late body,html.m-late .work-strip{visibility:visible!important}</style>
 <script>setTimeout(function(){document.documentElement.classList.add("m-late")},6000)</script>
 <noscript><style>.work-strip{visibility:visible!important}</style></noscript>
@@ -1577,6 +1583,7 @@ footer p { font-size: 0.65rem; font-family: 'Archivo', sans-serif; font-style: n
   </ul>
   <a href="#" data-page="join" style="display:none" aria-hidden="true" tabindex="-1"></a>
 </nav>
+<div class="nav-tint"><a href="#" class="nav-logo" aria-label="Berdevision" onclick="event.preventDefault();document.querySelector('nav .nav-logo').click()"><img src="assets/im-02-1f70df57dd.png" alt="" class="nav-logo-img" decoding="async"></a></div>
 
 <!-- HOME PAGE -->
 <div id="page-home" class="page active">
@@ -2757,5 +2764,5 @@ footer p { color: rgba(236,234,228,0.5); }
 })();
 </script>
 
-<link rel="stylesheet" href="mock.css?v=col75"><script src="ideas.js?v=10"></script><script src="mock.js?v=47"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=30"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=10"><script src="collage.js?v=33"></script><script src="ba.js?v=13"></script></body>
+<link rel="stylesheet" href="mock.css?v=col76"><script src="ideas.js?v=10"></script><script src="mock.js?v=48"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=30"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=10"><script src="collage.js?v=33"></script><script src="ba.js?v=13"></script></body>
 </html>
