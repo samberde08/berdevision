@@ -46,7 +46,7 @@
   // above their heads, so no part of it is hidden. Each letter is laid out twice (start, end) and travels between the two.
   function typeLayout(T){
     var boxW=T.x1-T.x0, boxH=T.top-T.bottom, gap=0.02, rows=[], out=[];
-    meas.font="800 100px Manrope, 'DM Sans', sans-serif";
+    meas.font="600 100px Archivo, sans-serif";
     T.lines.forEach(function(line){
       var ch=line.split(''), w100=ch.map(function(c){ return meas.measureText(c).width; });
       var F = boxW / (w100.reduce(function(a,b){return a+b;},0)/100 + gap*(ch.length-1));

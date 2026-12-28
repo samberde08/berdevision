@@ -15,11 +15,11 @@
 <meta property="og:description" content="Video, VFX, and post-production studio. Commercials, live events, and AI-driven creative.">
 <meta property="og:url" content="https://berdevision.com/">
 <link rel="canonical" href="https://berdevision.com/">
-<meta property="og:image" content="https://berdevision.com/og-image-v2.jpg">
+<meta property="og:image" content="https://berdevision.com/og-image-v3.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Berdevision — Vision, Elevated.">
 <meta name="twitter:description" content="Video, VFX, and post-production studio.">
-<meta name="twitter:image" content="https://berdevision.com/og-image-v2.jpg">
+<meta name="twitter:image" content="https://berdevision.com/og-image-v3.jpg">
 <script>/* (Nov 29) The opening clip of the reel is asked for first, at high priority, before the 100 or so images on the page: on phone connections it used to queue behind them, start five seconds late and stall. */(function(){try{var tall=innerWidth<=768&&innerHeight>innerWidth;window.__introP=fetch("hero/intro_clean_"+(tall?"45":"wide")+".mp4?v=1",{priority:"high"}).then(function(r){if(!r.ok)throw 0;return r.blob();});window.__introP.catch(function(){});}catch(e){}
 /* Everything heavy below the reel (thumbnails, logos, preview clips) waits for this, so the opening clip has the connection to itself. */
 var done=function(){return 1;};window.__heroReady=Promise.race([window.__introP?window.__introP.then(done,done):Promise.resolve(1),new Promise(function(r){setTimeout(r,3000);})]);
@@ -36,7 +36,7 @@ document.addEventListener('error', function(e){ var t = e.target; if (!t || t.ta
   t.dataset.mRetry = '1'; setTimeout(function(){ t.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=1'; }, 1200); }, true);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;700&family=Bebas+Neue&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
 a, button, input, select, textarea, label, [role="button"], [tabindex] { cursor: none !important; }
@@ -58,7 +58,7 @@ body { position: relative; }
 body {
   background: transparent;
   color: var(--paper);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 300;
   cursor: none !important;
 }
@@ -268,7 +268,7 @@ nav {
   mask-image: linear-gradient(to bottom, transparent 55%, black 74%, rgba(0,0,0,0.4) 88%, transparent 100%);
 }
 /* floating nav in difference mode: always the opposite of what's beneath */
-nav { mix-blend-mode: difference; }
+nav { mix-blend-mode: normal; }   /* the bird and menu stay white over every project */
 nav .nav-links a { color: #fff; }
 nav .nav-links a:hover { color: rgba(255,255,255,0.65); }
 nav .nav-links a.nav-active { color: #fff; border-color: rgba(255,255,255,0.85); }
@@ -297,10 +297,9 @@ nav .nav-logo-img { filter: invert(1) !important; }
   display: flex; gap: 2.5rem; list-style: none;
 }
 .nav-links a {
-  font-size: 0.85rem;
+  font-size:0.85rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: normal;
   color: rgba(12,12,12,1);
   text-decoration: none;
   transition: color 0.2s;
@@ -357,9 +356,8 @@ nav .nav-logo-img { filter: invert(1) !important; }
   50% { transform: scale(1.06); border-color: rgba(240,237,232,0.5); }
 }
 .reel-hint {
-  font-size: 0.65rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size:0.78rem;
+  letter-spacing: normal;
   color: rgba(240,237,232,0.25);
 }
 .reel-video {
@@ -391,16 +389,15 @@ nav .nav-logo-img { filter: invert(1) !important; }
   z-index: 3;
 }
 .reel-name {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 3rem;
-  letter-spacing: 0.08em;
+  letter-spacing:normal;
   line-height: 1;
   color: #f0ede8;
 }
 .reel-tagline {
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size:0.78rem;
+  letter-spacing: normal;
   color: rgba(240,237,232,0.45);
   margin-top: 0.4rem;
 }
@@ -418,11 +415,10 @@ nav .nav-logo-img { filter: invert(1) !important; }
   padding: 0 1rem;
 }
 .reel-wordmark {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-family: 'Archivo', sans-serif;
+  font-weight:600;
   font-size: clamp(3.2rem, 9.5vw, 8rem);
-  letter-spacing: 0.04em;
+  letter-spacing: -.025em;
   line-height: 1;
   color: #f0ede8;
   text-shadow: 0 2px 32px rgba(0,0,0,0.35);
@@ -430,11 +426,10 @@ nav .nav-logo-img { filter: invert(1) !important; }
   transform-origin: 50% 100%;
 }
 .reel-slogan {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 400;
-  text-transform: uppercase;
   font-size: clamp(1.05rem, 1.9vw, 1.6rem);
-  letter-spacing: 0.3em;
+  letter-spacing: normal;
   line-height: 1;
   color: rgba(244,242,238,0.97);
   text-shadow: 0 1px 3px rgba(0,0,0,0.4);
@@ -451,8 +446,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
 .btn-reel {
   display: inline-block;
   font-size: 1rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: normal;
   color: #f0ede8;
   text-decoration: none;
   border-bottom: 1px solid rgba(240,237,232,0.4);
@@ -465,10 +459,9 @@ nav .nav-logo-img { filter: invert(1) !important; }
   background: transparent;
   border: 1px solid rgba(240,237,232,0.2);
   color: rgba(240,237,232,0.45);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-family: 'DM Sans', sans-serif;
+  font-size:0.78rem;
+  letter-spacing: normal;
+  font-family: 'Archivo', sans-serif;
   padding: 0.4rem 0.9rem;
   cursor: none;
   transition: all 0.2s;
@@ -486,9 +479,8 @@ nav .nav-logo-img { filter: invert(1) !important; }
 }
 .slogan-location {
   margin-top: 1.2rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size:0.78rem;
+  letter-spacing: normal;
   color: rgba(12,12,12,0.35);
   display: flex;
   align-items: center;
@@ -503,9 +495,9 @@ nav .nav-logo-img { filter: invert(1) !important; }
 
 /* LETTER LIFT */
 .slogan-headline {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(3.5rem, 7vw, 6rem);
-  letter-spacing: 0.04em;
+  letter-spacing:normal;
   line-height: 1;
   color: var(--paper);
   margin-bottom: 1.2rem;
@@ -525,10 +517,10 @@ nav .nav-logo-img { filter: invert(1) !important; }
 }
 .slogan-sub {
   font-size: clamp(1.4rem, 2.5vw, 2rem);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 400;
   font-style: normal;
-  letter-spacing: 0.02em;
+  letter-spacing:normal;
   color: rgba(12,12,12,0.5);
   line-height: 1.4;
 }
@@ -567,7 +559,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
 .slogan-word.final {
   font-weight: 500;
   color: var(--paper);
-  letter-spacing: 0.08em;
+  letter-spacing:normal;
 }
 
 /* WORK SLIDER */
@@ -605,9 +597,9 @@ nav .nav-logo-img { filter: invert(1) !important; }
 .work-nav-counter {
   text-align: center;
   margin-top: 1rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 0.62rem;
-  letter-spacing: 0.12em;
+  letter-spacing:normal;
   color: rgba(12,12,12,0.3);
 }
 
@@ -648,9 +640,9 @@ nav .nav-logo-img { filter: invert(1) !important; }
 .work-nav-btn:hover { background: rgba(255,255,255,0.6); color: rgba(12,12,12,0.9); }
 .work-nav-btn:disabled { opacity: 0.2; pointer-events: none; }
 .work-nav-counter {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 0.62rem;
-  letter-spacing: 0.1em;
+  letter-spacing:normal;
   color: rgba(12,12,12,0.35);
   min-width: 2.5rem;
   text-align: center;
@@ -681,9 +673,9 @@ nav .nav-logo-img { filter: invert(1) !important; }
   margin-top: 0.8rem;
   text-align: right;
   padding-right: 0.5rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 0.65rem;
-  letter-spacing: 0.12em;
+  letter-spacing:normal;
   color: rgba(12,12,12,0.35);
 }
 
@@ -700,18 +692,17 @@ nav .nav-logo-img { filter: invert(1) !important; }
   align-items: center;
   justify-content: center;
   gap: 1.2rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 400;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-size: 1.35rem;
+  letter-spacing: normal;
+  font-size:1.35rem;
   color: rgba(12,12,12,0.75);
   margin: 1.8rem 0 2.4rem;
 }
 .about-body p.work-label {
   font-size: 1.35rem !important;
   font-weight: 400 !important;
-  letter-spacing: 0.22em;
+  letter-spacing:normal;
   color: rgba(12,12,12,0.75) !important;
   line-height: 1 !important;
   margin: 1.8rem 0 2.4rem !important;
@@ -725,11 +716,10 @@ nav .nav-logo-img { filter: invert(1) !important; }
 }
 
 .work-title {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 700;
-  text-transform: uppercase;
   font-size: clamp(2rem, 3vw, 2.5rem);
-  letter-spacing: 0.06em;
+  letter-spacing: -.025em;
   color: var(--paper);
   line-height: 1;
 }
@@ -737,11 +727,10 @@ nav .nav-logo-img { filter: invert(1) !important; }
 .work-filter { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; margin-bottom: 0; }
 
 .section-eyebrow {
-  font-size: 0.65rem;
-  font-family: 'DM Sans', sans-serif;
+  font-size:0.78rem;
+  font-family: 'Archivo', sans-serif;
   font-style: normal;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: normal;
   color: rgba(12,12,12,0.35);
   margin-bottom: 0.6rem;
   display: flex; align-items: center; gap: 1rem;
@@ -754,7 +743,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
 }
 
 .section-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 300;
   font-size: clamp(2.8rem, 5vw, 4.5rem);
   line-height: 1.05;
@@ -768,7 +757,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
 
 
 .filter-btn {
-  font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size:0.78rem; letter-spacing: normal;
   padding: 0.45rem 1.2rem;
   border: 1px solid rgba(255,255,255,0.7);
   background: rgba(255,255,255,0.25);
@@ -777,7 +766,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
   color: rgba(12,12,12,0.5);
   cursor: none;
   border-radius: 100px;
-  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s; font-family: 'Archivo', sans-serif;
   box-shadow:
     0 2px 8px rgba(12,12,12,0.06),
     inset 0 1px 0 rgba(255,255,255,0.95),
@@ -908,7 +897,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
 .thumb-e { background: rgba(235,235,235,0.3); }
 
 .thumb-num {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 4rem;
   font-weight: 300;
   color: rgba(12,12,12,0.06);
@@ -932,19 +921,19 @@ nav .nav-logo-img { filter: invert(1) !important; }
 .work-item:hover .work-overlay { opacity: 1; }
 .work-item:hover { z-index: 3; }
 .work-tag {
-  font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size:0.78rem; letter-spacing: normal;
   color: rgba(255,255,255,0.85); margin-bottom: 0.3rem;
   text-shadow: 0 1px 4px rgba(0,0,0,0.5);
 }
 .work-name {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 1.6rem; font-weight: 300;
-  letter-spacing: 0.02em; line-height: 1.1;
+  letter-spacing:normal; line-height: 1.1;
   color: #fff;
   text-shadow: 0 2px 8px rgba(0,0,0,0.6);
 }
 .work-subtitle {
-  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: 0.6rem; letter-spacing: -.025em;
   color: rgba(255,255,255,0.6);
   margin-top: 0.3rem;
   text-shadow: 0 1px 4px rgba(0,0,0,0.5);
@@ -999,7 +988,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
 }
 .portrait-label {
   position: absolute; bottom: 1.2rem; left: 1.2rem;
-  font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
+  font-size:0.78rem; letter-spacing: normal;
   color: rgba(12,12,12,0.3);
 }
 .portrait-corner {
@@ -1012,7 +1001,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
 .about-body { padding-top: 0.5rem; }
 .about-body p {
   font-size: 1rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 300;
   line-height: 1.85;
   color: rgba(12,12,12,0.6);
@@ -1021,7 +1010,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
 .about-body p strong { color: var(--paper); font-weight: 500; }
 
 .about-pull {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Archivo', sans-serif;
   font-style: italic;
   font-size: 1.9rem;
   font-weight: 300;
@@ -1034,7 +1023,7 @@ nav .nav-logo-img { filter: invert(1) !important; }
 
 .skills-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 2rem; }
 .skill-tag {
-  font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-size:0.78rem; letter-spacing: normal;
   padding: 0.35rem 0.9rem;
   border: 1px solid rgba(255,255,255,0.7);
   background: rgba(255,255,255,0.25);
@@ -1103,10 +1092,9 @@ nav .nav-logo-img { filter: invert(1) !important; }
 }
 
 .contact-big {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: -.025em;
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   line-height: 1.15;
   margin-bottom: 1.2rem;
@@ -1114,14 +1102,14 @@ nav .nav-logo-img { filter: invert(1) !important; }
 }
 .contact-big em {
   font-style: italic;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Archivo', sans-serif;
   color: rgba(12,12,12,0.4);
 }
 
 .contact-links { display: flex; flex-direction: column; gap: 0.85rem; }
 .contact-links a {
   font-size: 1rem; color: rgba(12,12,12,0.4); text-decoration: none;
-  letter-spacing: 0.08em;
+  letter-spacing:normal;
   display: flex; align-items: center; gap: 0.75rem;
   transition: color 0.2s; width: fit-content;
   position: relative;
@@ -1138,14 +1126,14 @@ nav .nav-logo-img { filter: invert(1) !important; }
 
 .form-group { margin-bottom: 0.7rem; }
 .form-label {
-  display: block; font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase;
+  display: block; font-size:0.78rem; letter-spacing: normal;
   color: rgba(12,12,12,0.3); margin-bottom: 0.45rem;
 }
 .form-input, .form-textarea, .form-select {
   width: 100%; background: transparent;
   border: none; border-bottom: 1px solid rgba(12,12,12,0.18);
   color: var(--paper); padding: 0.6rem 0;
-  font-size: 0.9rem; font-family: 'DM Sans', sans-serif; font-weight: 300;
+  font-size: 0.9rem; font-family: 'Archivo', sans-serif; font-weight: 300;
   outline: none; transition: border-color 0.25s; appearance: none;
 }
 .form-input:focus, .form-textarea:focus, .form-select:focus {
@@ -1160,8 +1148,8 @@ nav .nav-logo-img { filter: invert(1) !important; }
   border: 1px solid rgba(12,12,12,0.25);
   color: rgba(12,12,12,0.7);
   padding: 0.85rem 2.5rem;
-  font-size: 0.7rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
-  font-family: 'DM Sans', sans-serif; cursor: none;
+  font-size:0.78rem; font-weight: 400; letter-spacing: normal;
+  font-family: 'Archivo', sans-serif; cursor: none;
   transition: all 0.25s;
   position: relative; overflow: hidden;
 }
@@ -1188,11 +1176,11 @@ footer {
   display: flex; justify-content: space-between; align-items: center;
 }
 .footer-logo {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.95rem; letter-spacing: 0.1em;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.95rem; letter-spacing:normal;
   color: rgba(12,12,12,0.25);
 }
-footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: normal; letter-spacing: 0.1em; color: rgba(12,12,12,0.25); }
+footer p { font-size: 0.65rem; font-family: 'Archivo', sans-serif; font-style: normal; letter-spacing:normal; color: rgba(12,12,12,0.25); }
 
 /* LIGHTBOX */
 .lightbox {
@@ -1227,8 +1215,8 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
   font-size: 1.1rem;
   cursor: none;
   transition: color 0.2s;
-  font-family: 'DM Sans', sans-serif;
-  letter-spacing: 0.1em;
+  font-family: 'Archivo', sans-serif;
+  letter-spacing:normal;
 }
 .lightbox-close:hover { color: #f0ede8; }
 .lightbox-frame {
@@ -1268,23 +1256,23 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 .service-item:nth-child(odd) { padding-right: 2rem; border-right: 1px solid rgba(12,12,12,0.08); }
 .service-item:nth-child(even) { padding-left: 2rem; }
 .service-num {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 0.75rem;
   color: rgba(12,12,12,0.25);
-  letter-spacing: 0.1em;
+  letter-spacing:normal;
   padding-top: 3px;
   flex-shrink: 0;
 }
 .service-title {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 0.85rem;
   font-weight: 500;
   color: #1a1a1a;
-  letter-spacing: 0.02em;
+  letter-spacing:normal;
   margin-bottom: 0.3rem;
 }
 .service-desc {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 0.75rem;
   color: rgba(12,12,12,0.45);
   line-height: 1.6;
@@ -1297,9 +1285,8 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
   border-top: 1px solid rgba(12,12,12,0.08);
 }
 .client-logos-label {
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size:0.78rem;
+  letter-spacing: normal;
   color: rgba(12,12,12,0.3);
   margin-bottom: 1.4rem;
 }
@@ -1326,9 +1313,8 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
   border-radius: 4px;
   display: flex;
   align-items: center;
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size:0.78rem;
+  letter-spacing: normal;
   color: rgba(12,12,12,0.25);
 }
 
@@ -1348,9 +1334,8 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
   width: 100%;
 }
 .about-page-eyebrow {
-  font-size: 0.65rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size:0.78rem;
+  letter-spacing: normal;
   color: rgba(12,12,12,0.35);
   margin-bottom: 1.8rem;
   display: block;
@@ -1358,16 +1343,16 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 }
 .about-page-eyebrow::before { display: none; }
 .about-page-title {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: clamp(3rem, 6vw, 5rem);
-  letter-spacing: 0.04em;
+  letter-spacing:normal;
   line-height: 1;
   color: var(--paper);
   margin-bottom: 2.5rem;
 }
 .about-body p {
   font-size: 1rem !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'Archivo', sans-serif !important;
   font-weight: 300 !important;
   line-height: 1.85 !important;
   color: rgba(12,12,12,0.85) !important;
@@ -1458,7 +1443,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
   .reel-wrap { aspect-ratio: auto; min-height: 60vh; }
   .reel-bar { padding: 1.2rem 1.25rem; }
   .reel-name { font-size: 2rem; }
-  .reel-slogan { font-size: 0.8rem; letter-spacing: 0.24em; }
+  .reel-slogan { font-size: 0.8rem; letter-spacing:normal; }
   .reel-wordmark { font-size: 2.8rem; }
   .reel-cta { bottom: 1.2rem; }
 
@@ -1502,7 +1487,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 
 
 </style>
-<link rel="preload" as="style" href="mock.css?v=col74">
+<link rel="preload" as="style" href="mock.css?v=col75">
 <style id="bootHide">html{background:#0f0f11}body{visibility:hidden}html.m-late body,html.m-late .work-strip{visibility:visible!important}</style>
 <script>setTimeout(function(){document.documentElement.classList.add("m-late")},6000)</script>
 <noscript><style>.work-strip{visibility:visible!important}</style></noscript>
@@ -1795,16 +1780,16 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
       <div class="work-label">Berdevision</div>
       <div class="m-about2">
       <h2 class="m-a2-h">About us</h2>
-      <p style="font-size:1rem;line-height:1.85;color:#1a1a1a;margin-bottom:1.2rem;font-family:'DM Sans',sans-serif;font-weight:300;">A creative studio specializing in video, VFX, and post-production. Driven by a passion for world-building, rhythm, and visual storytelling — we bring a distinctive edge to every project large or small. Every cut, every frame, every decision is made with intention.</p>
-      <p style="font-size:1rem;line-height:1.85;color:#1a1a1a;margin-bottom:1.2rem;font-family:'DM Sans',sans-serif;font-weight:300;">From live events to commercial campaigns to VFX-heavy productions, Berdevision operates where traditional filmmaking meets creative technology.</p>
-      <p class="m-a2-loc" style="font-size:0.85rem;line-height:1.85;color:#888;font-family:'DM Sans',sans-serif;"><em>Based in Dallas. Available worldwide.</em></p>
+      <p style="font-size:1rem;line-height:1.85;color:#1a1a1a;margin-bottom:1.2rem;font-family:'Archivo',sans-serif;font-weight:300;">A creative studio specializing in video, VFX, and post-production. Driven by a passion for world-building, rhythm, and visual storytelling — we bring a distinctive edge to every project large or small. Every cut, every frame, every decision is made with intention.</p>
+      <p style="font-size:1rem;line-height:1.85;color:#1a1a1a;margin-bottom:1.2rem;font-family:'Archivo',sans-serif;font-weight:300;">From live events to commercial campaigns to VFX-heavy productions, Berdevision operates where traditional filmmaking meets creative technology.</p>
+      <p class="m-a2-loc" style="font-size:0.85rem;line-height:1.85;color:#888;font-family:'Archivo',sans-serif;"><em>Based in Dallas. Available worldwide.</em></p>
       </div>
       <div style="height:3.5rem;"></div>
       <div style="height:1px;background:rgba(12,12,12,0.08);margin-bottom:3.5rem;"></div>
 
       <div style="margin-bottom:1.2rem;text-align:center;">
         <div class="work-label">Services</div>
-        <p style="font-size:0.75rem;color:rgba(12,12,12,0.35);font-family:'DM Sans',sans-serif;line-height:1.6;font-weight:300;">Berdevision leads creative direction and production, building the right team for every project.</p>
+        <p style="font-size:0.75rem;color:rgba(12,12,12,0.35);font-family:'Archivo',sans-serif;line-height:1.6;font-weight:300;">Berdevision leads creative direction and production, building the right team for every project.</p>
       </div>
 
       <div class="m-cards">
@@ -1935,7 +1920,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
   <div class="contact-grid">
     <div class="reveal">
       <div class="slogan-sub" style="margin-bottom:0.8rem;">
-        <span class="slogan-static">Creative work for every </span><span class="slogan-cycling-wrap"><span class="slogan-word" data-index="0">event</span><span class="slogan-word" data-index="1">show</span><span class="slogan-word" data-index="2">production</span><span class="slogan-word" data-index="3">edit</span><span class="slogan-word final" data-index="4">MOMENT</span></span>
+        <span class="slogan-static">Creative work for every </span><span class="slogan-cycling-wrap"><span class="slogan-word" data-index="0">event</span><span class="slogan-word" data-index="1">show</span><span class="slogan-word" data-index="2">production</span><span class="slogan-word" data-index="3">edit</span><span class="slogan-word final" data-index="4">moment</span></span>
       </div>
       <div class="contact-big">
         Contact
@@ -1973,7 +1958,7 @@ footer p { font-size: 0.65rem; font-family: 'DM Sans', sans-serif; font-style: n
 </div>
 
 <footer>
-  <div class="footer-logo">BERDEVISION</div>
+  <div class="footer-logo">Berdevision</div>
   <p>© 2025 Berdevision. All rights reserved.</p>
   <p>Based in Dallas &mdash; Available worldwide</p>
 </footer>
@@ -2772,5 +2757,5 @@ footer p { color: rgba(236,234,228,0.5); }
 })();
 </script>
 
-<link rel="stylesheet" href="mock.css?v=col74"><script src="ideas.js?v=10"></script><script src="mock.js?v=46"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=30"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=9"><script src="collage.js?v=32"></script><script src="ba.js?v=13"></script></body>
+<link rel="stylesheet" href="mock.css?v=col75"><script src="ideas.js?v=10"></script><script src="mock.js?v=47"></script><script src="scrollfx.js?v=4"></script><script src="wheel.js?v=30"></script><script src="colour.js?v=22"></script><link rel="stylesheet" href="collage.css?v=10"><script src="collage.js?v=33"></script><script src="ba.js?v=13"></script></body>
 </html>

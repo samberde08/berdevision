@@ -63,7 +63,7 @@
       var mc = document.createElement('canvas').getContext('2d');
       var fit = function(){
         var W = Math.min(window.innerWidth*(window.innerWidth<=768?0.8:0.62), window.innerHeight*1.0, 980);
-        mc.font = "800 100px Manrope, 'DM Sans', sans-serif";
+        mc.font = "600 100px Archivo, sans-serif";
         rows.forEach(function(ls){ var w = 0; ls.forEach(function(l){ w += mc.measureText(l.ch).width; });
           var F = W / w * 100; ls.forEach(function(l){ l.el.style.fontSize = F.toFixed(1) + 'px'; }); });
       };
@@ -126,7 +126,7 @@
   function lockup(el, lines, widthFn){
     el.textContent = ''; el.classList.add('m-stack');
     var sp = lines.map(function(t){ var d = document.createElement('span'); d.textContent = t; el.appendChild(d); return d; });
-    locks.push(function(){ var W = widthFn(); mc2.font = "800 100px Manrope, 'DM Sans', sans-serif";
+    locks.push(function(){ var W = widthFn(); mc2.font = "600 100px Archivo, sans-serif";
       sp.forEach(function(d, i){ d.style.fontSize = (W / mc2.measureText(lines[i]).width * 100).toFixed(1) + 'px'; }); });
   }
   function fitLocks(){ locks.forEach(function(f){ f(); }); }
@@ -135,9 +135,9 @@
   if (ab) { var lab = ab.querySelector('.work-label');
     if (lab) { var st = document.createElement('div'); st.className = 'm-statement'; st.setAttribute('aria-label','Every frame, every cut, every vision');
       lab.parentNode.replaceChild(st, lab);
-      lockup(st, ['EVERY FRAME','EVERY CUT','EVERY VISION'], function(){ return Math.min(ab.clientWidth*0.86, 560); });
+      lockup(st, ['Every frame','Every cut','Every vision'], function(){ return Math.min(ab.clientWidth*0.86, 560); });
       /* (Nov 26, Sam) the lines fade in one by one; VISION is singled out: it stays the brightest word and flares as it arrives */
-      st.lastChild.innerHTML = 'EVERY <span class="m-vis">VISION</span>';
+      st.lastChild.innerHTML = 'Every <span class="m-vis">vision</span>';
       if ('IntersectionObserver' in window) new IntersectionObserver(function(en, io){ if (en[0].isIntersecting) { st.classList.add('m-go'); io.disconnect(); } }, { threshold: 0.2 }).observe(st);   /* once it has arrived it stays (Sam: make sure it doesn't disappear) */
       else st.classList.add('m-go');
       /* (Nov 27, Sam) the tagline sequence replays every time About is opened, even if it has been seen; within a visit it still stays put */
@@ -147,7 +147,7 @@
         wasOn = on; }).observe(pa0, { attributes:true, attributeFilter:['class'] });
       /* (Nov 26, Sam) type as the background: huge outlined rows of the tagline drifting slowly behind the top of About; ?typebg=0 hides it */
       if (!/[?&]typebg=0/.test(location.search)) { var tb = document.createElement('div'); tb.className = 'm-typebg'; tb.setAttribute('aria-hidden', 'true');
-        var run = 'EVERY FRAME \u00b7 EVERY CUT \u00b7 EVERY VISION \u00b7 ', h4 = '';
+        var run = 'Every frame \u00b7 Every cut \u00b7 Every vision \u00b7 ', h4 = '';
         for (var ri = 0; ri < 4; ri++) h4 += '<div class="m-typebg-row"><span>' + run + run + '</span><span>' + run + run + '</span></div>';
         tb.innerHTML = h4; ab.insertBefore(tb, ab.firstChild); } } }
   // ---- (Nov 27, Sam) 3D objects on the service cards: a transparent looping video per card, playing only while its card is on screen ----
@@ -211,7 +211,7 @@
         '<div><div class="m-f-h">Site</div><a href="#" data-page="home">Work</a><a href="#" data-page="about">About</a><a href="#" data-page="join">Join us</a></div>' +
         '<div><div class="m-f-h">Contact</div><a href="mailto:samberde@gmail.com">samberde@gmail.com</a><a href="https://www.instagram.com/berdevision/" target="_blank" rel="noopener">Instagram · @berdevision</a></div>' +
       '</div></div><div class="m-f-base">© 2026 Berdevision. All rights reserved.</div>';
-    lockup(ft.querySelector('.m-f-mark'), ['BERDE','VISION'], function(){ return Math.min(ft.clientWidth - 48, 300); });
+    lockup(ft.querySelector('.m-f-mark'), ['Berdevision'], function(){ return Math.min(ft.clientWidth - 48, 300); });
     document.querySelectorAll('.m-wall a').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var n = document.querySelector('nav a[data-page="home"]'); if (n) n.click(); }); });
     ft.querySelectorAll('a[data-page]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault();
       var n = document.querySelector('nav a[data-page="' + a.dataset.page + '"]'); if (n) n.click(); window.scrollTo(0,0); }); });

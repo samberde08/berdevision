@@ -9,9 +9,9 @@
 .bvc .stars { position:absolute; inset:0; pointer-events:none; opacity:.5;
   background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 9%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 41% 26%, #cfe0ff 50%, transparent 51%), radial-gradient(1px 1px at 58% 12%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 73% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 8%, #cfe0ff 50%, transparent 51%), radial-gradient(1px 1px at 6% 41%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 81% 47%, #fff 50%, transparent 51%);
   background-size: 620px 520px, 540px 610px, 700px 480px, 480px 560px, 660px 600px, 590px 470px, 510px 640px, 560px 500px; }
-.bvc .jl { position:absolute; font-family:'Manrope',sans-serif; font-weight:800; line-height:.8; color:#efece6; pointer-events:none; transform-origin:50% 60%; will-change:transform; text-shadow:0 8px 18px rgba(0,0,0,.55); }
+.bvc .jl { position:absolute; font-family:'Archivo',sans-serif; font-weight:600; line-height:.8; color:#efece6; pointer-events:none; transform-origin:50% 60%; will-change:transform; text-shadow:0 8px 18px rgba(0,0,0,.55); }
 .bvc-fade { position:absolute; pointer-events:none; z-index:50; }
-.bvc-hint { position:absolute; left:0; right:0; bottom:10px; text-align:center; font:500 .62rem 'DM Sans',sans-serif; letter-spacing:.3em; text-transform:uppercase; color:rgba(240,237,232,.6); pointer-events:none; transition:opacity .4s; z-index:60; }
+.bvc-hint { position:absolute; left:0; right:0; bottom:10px; text-align:center; font:500 .62rem 'Archivo',sans-serif; letter-spacing: normal; color:rgba(240,237,232,.6); pointer-events:none; transition:opacity .4s; z-index:60; }
 
 /* v3: plates + packed wordmark */
 .bvc .plate { position:absolute; inset:0; will-change:transform; pointer-events:none; }
