@@ -794,17 +794,16 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 #page-home.active ~ .m-join-tease { display:block; }
 
 /* Records: link to the 3D record store, beside Work */
-nav .nav-links a.nav-rec { margin-left:1.7rem !important; }
+nav .nav-links a.nav-rec { margin-left:1.7rem !important; white-space:nowrap; }
 @media (max-width:768px){ nav .nav-links a.nav-rec { margin-left:.7rem !important; } }
 
-/* Album dives: its own section under the projects, opens records/ */
-.m-dives { max-width:1180px; margin:5rem auto 4.5rem; padding:0 3rem; }
-.m-dives a { position:relative; display:block; overflow:hidden; border-radius:3px; color:#fff; text-decoration:none; background:#0b0b0b; }
-.m-dives video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
-.m-dives a::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 45%, rgba(0,0,0,.78)); }
-.m-dives-t { position:absolute; z-index:1; left:2.2rem; right:2.2rem; bottom:2rem; display:grid; grid-template-columns:1fr auto; align-items:end; gap:.5rem 2rem; font-family:'Archivo',sans-serif; }
-.m-dives-t strong { grid-column:1; font-weight:600; font-size:clamp(1.9rem,4vw,3.2rem); line-height:1; letter-spacing:-.025em; }
-.m-dives-t span { grid-column:1; font-size:1rem; line-height:1.35; }
-.m-dives-t em { grid-column:2; grid-row:1 / 3; font-style:normal; font-weight:600; font-size:1rem; padding:.85rem 1.5rem; border-radius:99px; background:#fff; color:#0b0b0b; white-space:nowrap; }
-.m-dives a:focus-visible { outline:3px solid #fff; outline-offset:4px; }
-@media (max-width:768px){ .m-dives { margin:3rem auto; padding:0 1.25rem; } .m-dives video { aspect-ratio:4/5; } .m-dives-t { left:1.25rem; right:1.25rem; bottom:1.4rem; grid-template-columns:1fr; gap:.6rem; } .m-dives-t em { grid-column:1; grid-row:auto; justify-self:start; margin-top:.5rem; } }
+@media (max-width:380px){ nav .nav-links a { font-size:.8rem !important; } nav .nav-links a.nav-rec { margin-left:.35rem !important; } }
+/* Album dives: the record box and projector, edge to edge. Only the button opens records/ */
+.m-dives { position:relative; margin:4rem 0 0; overflow:hidden; aspect-ratio:16/9; max-height:100vh; width:100%; }
+.m-dives img, .m-dives video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 60%; pointer-events:none; }
+.m-dives video { opacity:0; transition:opacity .5s; }
+.m-dives video.on { opacity:1; }
+.m-dives-b { position:absolute; z-index:1; right:7%; top:46%; transform:translateY(-50%); font:600 1.05rem/1 'Archivo',sans-serif; padding:1.1rem 1.9rem; border-radius:99px; background:#fff; color:#0b0b0b; text-decoration:none; white-space:nowrap; transition:transform .25s; }
+.m-dives-b:hover { transform:translateY(-50%) scale(1.04); }
+.m-dives-b:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+@media (max-aspect-ratio:1/1){ .m-dives { aspect-ratio:4/5; margin-top:3rem; } .m-dives img, .m-dives video { object-position:50% 50%; } .m-dives-b { font-size:1rem; padding:.95rem 1.6rem; right:auto; top:auto; left:50%; bottom:6%; transform:translateX(-50%); } .m-dives-b:hover { transform:translateX(-50%) scale(1.04); } }
