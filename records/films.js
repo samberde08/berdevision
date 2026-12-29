@@ -1,8 +1,0 @@
-// what plays in the screening room: Vimeo id, title, line under it, private-link code where one is needed
-export const FILMS=[
- ['1203256076','The Butterfly Effect','Personal project about self reflection and change. 2026'],['1204401806','Underwater','Personal project. 2025'],['1204593129','Dreams','Personal project. 2024'],
- ['1204418162','Like A Bird','Lihtz. Music video, 2026','bd5df28e4e'],['1204589600','Lucid Dreams','DANNA. EP release video, 2026'],['1249151719','Street Fighter x Lids','Campaign VFX, 2026'],['1249151605','Storm x US Open',"Director's cut, 2026"],
- ['1249151789','Ye, AT&T Stadium','Dallas, 2026'],['1249151833','Esdeekid Dallas','Show recap, 2026'],['1249151866','Little Miles and Ice Spice','2026'],['1249151733','Cal WBB','3D VFX intro, 2026'],['1249151670','Arran Studios','Black Friday campaign VFX, 2026'],
- ['1204561560','Bronco x CCF','2026'],['1203337382','For Seattle','Seattle Seahawks Super Bowl hype video, 2026'],['1204409147','Noah Lyles, World Champion','World Championships hype video, 2025'],['1204586020','The Locket Tour','Madison Beer, 2026'],['1204680193','Dallas Wings','Season hype video, 2026'],
- ['1204548410','2Hollis Seoul','2025'],['1203340055','Burn It Down',"Mississippi State Men's Basketball, 2025"],['1204579585','Molly Santa Rolling Loud','2026'],['1203344844','One More Time','Mississippi State Football, 2025'],['1204398806','Embrace the Madness','March Madness hype video, 2025'],
- ['1204416675','Hoka x Miami Marathon','2026'],['1204403981','Blackout','Mississippi State blackout game, 2025'],['1204407984','First Day Back','Mississippi State Football, 2025']].map(([id,t,s,h])=>({id,t,s,h}));

@@ -25,7 +25,7 @@ export function visuals({R,covers,bird,cvs,small}){
  // stills from the personal films, one at a time
  const IM=['p-monarch','p-eye','p-sun','p-cloud'].map(k=>({k})),L=new T.TextureLoader();let im=0;const need=i=>{const m=IM[i];if(m.t)return m;m.t=atlas;L.load(`room/${m.k}.jpg`,x=>{x.colorSpace=T.SRGBColorSpace;x.wrapS=x.wrapT=T.MirroredRepeatWrapping;m.t=x;const c=document.createElement('canvas');c.width=c.height=1;const g=c.getContext('2d');g.drawImage(x.image,0,0,1,1);const d=g.getImageData(0,0,1,1).data;m.c=new T.Color(d[0]/255,d[1]/255,d[2]/255)});return m};need(0);
  const PAL=[[[.95,.42,.12],[.25,.10,.55]],[[.1,.55,.95],[.75,.1,.7]],[[.9,.06,.1],[.25,.02,.4]],[[.85,.25,.45],[.35,.15,.8]],[[.1,.45,.5],[.1,.15,.5]]];
- const ORD=[2,0,1,3],HOLD=15;let s=0,at=0,col=new T.Color(1,1,1),f=0;
+ const ORD=[2,0,1,3],HOLD=14;let s=0,at=0,col=new T.Color(1,1,1),f=0;
  return{tex:rt.texture,set:i=>{s=i;at=-99},get now(){return ORD[s%4]},
   draw(t,beat,k,st,cov){if(at===0)at=t;if(at===-99){at=t}const e=t-at;U.t.value=t;U.b.value=beat;U.k.value=k;const p=PAL[Math.max(0,st)%5];U.c1.value.setRGB(...p[0]);U.c2.value.setRGB(...p[1]);
    if(e>HOLD+1.4){s++;at=t;U.mx.value=0;if(ORD[s%4]===1)im=im;if(ORD[(s+3)%4]===1)im=(im+1)%4}U.A.value=ORD[s%4];U.B.value=ORD[(s+1)%4];U.mx.value=Math.max(0,Math.min(1,(t-at-HOLD)/1.4));U.uImg.value=need(im).t;
