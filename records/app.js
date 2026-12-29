@@ -17,10 +17,10 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=Math.min(
 /* ---------- renderer ---------- */
 let R;try{R=new T.WebGLRenderer({antialias:false,powerPreference:'high-performance'})}catch{location.replace('flat.html'+location.hash);throw 0}
 $('stage').append(R.domElement);R.domElement.tabIndex=0;R.domElement.setAttribute('aria-label','Record store. Scroll or use the arrow keys to flip through records, Enter to play.');
-R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1.12;
+R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1.12;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(44,1,.03,20);S.background=new T.Color(0x050505);
-const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:small?2:4}),fx=new EffectComposer(R,rt);
-fx.addPass(new RenderPass(S,cam));const bloom=new UnrealBloomPass(new T.Vector2(4,4),.13,.35,1.0);fx.addPass(bloom);fx.addPass(new OutputPass());
+const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}),fx=new EffectComposer(R,rt);
+fx.addPass(new RenderPass(S,cam));const bloom=new UnrealBloomPass(new T.Vector2(4,4),.13,.35,1.0);if(small){const z=bloom.setSize.bind(bloom);bloom.setSize=(w,h)=>z(w/2,h/2)}fx.addPass(bloom);fx.addPass(new OutputPass());
 
 /* ---------- loading ---------- */
 let got=0,want=1;const bump=()=>{$('lr').setAttribute('width',664*clamp(++got/want))};
@@ -94,14 +94,17 @@ add(new T.CylinderGeometry(.147,.147,.003,96),std({color:0x151515,roughness:.95}
 const btn=new T.Group();btn.position.set(-.193,TOP,.143);tt.add(btn);add(new T.CylinderGeometry(.0205,.0205,.003,48),std({color:0xbbbbbb,metalness:1,roughness:.3}),0,.001,0,btn);const cap=add(new T.CylinderGeometry(.0165,.0165,.007,48),std({color:0xe6e6e6,metalness:1,roughness:.38}),0,.004,0,btn);
 const led=add(new T.SphereGeometry(.0028,16,10),new T.MeshBasicMaterial({color:0x300000}),-.158,TOP+.001,.158,tt);
 // tonearm: pivot back right, angles worked out from its real length
-const AX=.172,AZ=-.105,AL=.256,adx=PX-AX,adz=-AZ,ad=Math.hypot(adx,adz),a0=Math.atan2(adz,adx),angAt=r=>a0-Math.acos((AL*AL+ad*ad-r*r)/(2*AL*ad)),REST=angAt(.195);
+const AX=.172,AZ=-.105,HX=.238,HY=-.005,HA=.33,TIP={x:HX+.012*Math.cos(HA),y:HY-.0145,z:.012*Math.sin(HA)}; // head position, its inward angle, needle tip
+const AL=Math.hypot(TIP.x,TIP.z),adx=PX-AX,adz=-AZ,ad=Math.hypot(adx,adz),a0=Math.atan2(adz,adx)-Math.atan2(TIP.z,TIP.x),angAt=r=>a0-Math.acos((AL*AL+ad*ad-r*r)/(2*AL*ad)),REST=angAt(.195);
+const ARMY=.036,LP=.0238; // pivot height and the top of a playing record, both above the base
+const DOWN=(()=>{let a=-.2,b=.2;for(let i=0;i<40;i++){const m=(a+b)/2;ARMY+TIP.x*Math.sin(m)+TIP.y*Math.cos(m)<LP?a=m:b=m}return b})();
 add(new T.CylinderGeometry(.036,.038,.007,64),std({color:0xc9c9c9,metalness:1,roughness:.28}),AX,TOP+.0035,AZ,tt);add(new T.CylinderGeometry(.019,.021,.024,48),blk,AX,TOP+.016,AZ,tt);
-const arm=new T.Group(),lift=new T.Group();arm.position.set(AX,TOP+.036,AZ);arm.add(lift);tt.add(arm);
+const arm=new T.Group(),lift=new T.Group();arm.position.set(AX,TOP+ARMY,AZ);arm.add(lift);tt.add(arm);
 add(new T.CylinderGeometry(.0125,.0125,.02,40),metal,0,-.002,0,arm);
-{const c=new T.CatmullRomCurve3([[-.035,0,0],[0,0,0],[.07,0,.001],[.13,0,.009],[.18,-.001,.007],[.225,-.003,0]].map(p=>new T.Vector3(...p)));add(new T.TubeGeometry(c,60,.0042,16),metal,0,0,0,lift);
+{const c=new T.CatmullRomCurve3([[-.035,0,0],[0,0,0],[.06,0,-.001],[.115,0,-.010],[.165,-.001,-.012],[.205,-.003,-.006],[HX-.014,-.0045,-.0045]].map(p=>new T.Vector3(...p)));add(new T.TubeGeometry(c,60,.0042,16),metal,0,0,0,lift);
  const w=add(new T.CylinderGeometry(.0155,.0155,.034,48),std({color:0x9a9a9a,metalness:1,roughness:.3}),-.052,0,0,lift);w.rotation.z=Math.PI/2;const w2=add(new T.CylinderGeometry(.0158,.0158,.006,48),blk,-.032,0,0,lift);w2.rotation.z=Math.PI/2;
- const h=new T.Group();h.position.set(.24,-.005,0);h.rotation.y=.38;lift.add(h);add(new RoundedBoxGeometry(.036,.004,.018,2,.0015),blk,0,0,0,h);add(new RoundedBoxGeometry(.022,.009,.014,2,.0015),wht,.004,-.006,0,h);add(new T.BoxGeometry(.012,.0015,.002),metal,.022,.001,.012,h);add(new T.ConeGeometry(.0009,.004,8),metal,.012,-.012,0,h).rotation.x=Math.PI}
-add(new T.CylinderGeometry(.004,.005,.03,16),blk,AX+Math.cos(REST)*.1,TOP+.015,AZ+Math.sin(REST)*.1,tt);
+ const h=new T.Group();h.position.set(HX,HY,0);h.rotation.y=-HA;lift.add(h);add(new RoundedBoxGeometry(.036,.004,.018,2,.0015),blk,0,0,0,h);add(new RoundedBoxGeometry(.022,.009,.014,2,.0015),wht,.004,-.006,0,h);add(new T.BoxGeometry(.012,.0015,.002),metal,.022,.001,.012,h);add(new T.ConeGeometry(.0009,.004,8),metal,.012,-.0125,0,h).rotation.x=Math.PI}
+add(new T.CylinderGeometry(.004,.005,.03,16),blk,AX+Math.cos(REST)*.1+Math.sin(REST)*.008,TOP+.015,AZ+Math.sin(REST)*.1-Math.cos(REST)*.008,tt);
 {const p=add(new T.BoxGeometry(.012,.0012,.11),blk,.2,TOP+.0004,.03,tt);add(new RoundedBoxGeometry(.018,.009,.009,2,.002),metal,.2,TOP+.004,.03,tt)}
 sh(tt);
 
@@ -141,7 +144,7 @@ const flick=()=>noise(.07,1500+Math.random()*900,.8,.2),slide=()=>noise(.35,3200
 function crackle(s){for(let t=0;t<s;t+=.02+Math.random()*.09)noise(.006,2500+Math.random()*3500,1.5,.05+Math.random()*.12,'bandpass',t)}
 
 /* ---------- state ---------- */
-let pos=0,goal=0,cur=0,mode='browse',play=-1,t0=0,clock=0,spin=0,spinV=0,armA=REST,armL=.09,dim=1,intro=0,used=false,near=false,pushed=false,pushT=-9,queue=null,swipe=null,paused=false,sweep=null,scr=null,kick=0,neon=0;
+let pos=0,goal=0,cur=0,mode='browse',play=-1,t0=0,clock=0,spin=0,spinV=0,armA=REST,armL=.05,dim=1,intro=0,used=false,near=false,pushed=false,pushT=-9,queue=null,swipe=null,paused=false,sweep=null,scr=null,kick=0,neon=0;
 const port=()=>innerWidth/innerHeight<.85;
 // beside the crate on a wide screen, right in front of it on a tall one
 const standPos=()=>port()?new T.Vector3(0,Y0+.104,.18):new T.Vector3(.17,Y0+.09,-.275);
@@ -152,7 +155,7 @@ function layout(){const p=port(),x=p?0:-.27;crate.position.x=rest.position.x=x;f
  L1.target.position.set(x+.06,.95,p?.05:-.05);L2.target.position.set(p?.05:.2,.95,p?.4:-.05);L2.position.z=p?1.1:.55}
 const FLIP=new T.Quaternion(0,1,0,0),q0=new T.Quaternion(),E=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z,'YXZ'));
 const mid=(row,b)=>b&&row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'});
-function label(){const a=ALBUMS[cur],o=mode!=='browse';$('kick').textContent='Album dives: '+shelf.name;$('title').textContent=a.t;$('sub').textContent=line(a,o)||'\u00a0';$('go').textContent=o?'Put it back':'Play it';$('pp').hidden=mode!=='play';$('pp').textContent=paused?'Resume':'Pause';$('zoom').hidden=mode!=='play';$('zoom').textContent=near?'Step back':'Watch up close';
+function label(){stir();$('hud').classList.toggle('on',mode==='play');const a=ALBUMS[cur],o=mode!=='browse';$('kick').textContent='Album dives: '+shelf.name;$('title').textContent=a.t;$('sub').textContent=line(a,o)||'\u00a0';$('go').textContent=o?'Put it back':'Play it';$('pp').hidden=mode!=='play';$('pp').textContent=paused?'Resume':'Pause';$('zoom').hidden=mode!=='play';$('zoom').textContent=near?'Step back':'Watch up close';
  [...$('songs').children].forEach((b,i)=>{const on=i===cur,was=b.getAttribute('aria-current')==='true';b.setAttribute('aria-current',on);if(on&&!was)mid($('songs'),b)})}
 function list(){$('songs').replaceChildren(...ALBUMS.map((a,i)=>{const b=document.createElement('button');b.textContent=a.t;b.setAttribute('aria-label','Play '+a.t);b.onclick=()=>pick(i);return b}));$('songs').scrollLeft=0;
  [...$('arts').children].forEach((b,i)=>{const on=SHELVES[i]===shelf;b.setAttribute('aria-pressed',on);if(on)mid($('arts'),b)})}
@@ -182,7 +185,7 @@ const step=d=>{if(mode==='browse'){used=true;sweep=null;queue=null;goal=clamp(Ma
 /* ---------- camera ---------- */
 const look=new T.Vector3(),cp=new T.Vector3(),C={p:new T.Vector3(.1,1.72,2.6),t:new T.Vector3(0,1.35,-1)};let px=0,py=0,mx=0,my=0;
 function want3(){const P=port(),V=(a,b,c)=>new T.Vector3(a,b,c);
- if(near&&mode==='play'){const s=sleeves[play].g,c=V(0,SZ/2,0).applyMatrix4(s.matrixWorld),n=V(0,0,1).applyQuaternion(s.quaternion),d=P?.98:.56;return[c.clone().addScaledVector(n,d),c]}
+ if(near&&mode==='play'){const s=sleeves[play].g,c=V(0,SZ/2,0).applyMatrix4(s.matrixWorld),n=V(0,0,1).applyQuaternion(s.quaternion),d=P?.98:.56;const q=c.clone().addScaledVector(n,d);return P?[V(.01,1.7,1.68).lerp(q,.66),V(.01,1.06,.2).lerp(c,.6)]:[q,c]} // on a phone, keep the needle in view under the video
  if(mode==='pull'&&clock-t0<1.5&&!P)return[V(0,1.32,1.2),V(0,1.17,-.1)];
  if(mode==='pull'||mode==='play')return P?[V(.01,1.7,1.68),V(.01,1.06,.2)]:[V(.05,1.29,1.05),V(.05,1.165,-.12)];
  if(used||P)return P?[V(.01,1.7,1.7),V(.01,1.05,.2)]:[V(-.06,1.36,1.1),V(-.04,1.175,-.12)];
@@ -190,8 +193,8 @@ function want3(){const P=port(),V=(a,b,c)=>new T.Vector3(a,b,c);
 function frameCam(dt){let[p,t]=want3();const a=innerWidth/innerHeight;if(!port()&&a<1.5){p=t.clone().add(p.sub(t).multiplyScalar(1.5/a))}
  const k=calm?1:1-Math.exp(-dt*(intro<2.2?1.6:near?mix(.05,2.1,ss((clock-pushT)/1.6)):2.5));C.p.lerp(p,k);C.t.lerp(t,k);px+=(mx-px)*Math.min(1,dt*3);py+=(my-py)*Math.min(1,dt*3);
  const s=near?.012:calm?0:.045;cam.position.set(C.p.x+px*s,C.p.y-py*s*.6,C.p.z);cam.lookAt(C.t)}
-let quality=1;
-function size(){layout();const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,small?1.6:2)*quality;R.setPixelRatio(d);R.setSize(w,h,false);fx.setPixelRatio(d);fx.setSize(w,h);cam.aspect=w/h;cam.setViewOffset(w,h,0,Math.round($('hud').offsetHeight*(port()?.36:.17)),w,h);cam.updateProjectionMatrix()}
+let quality=1,act=0;const stir=()=>{act=clock};for(const k of['pointermove','pointerdown','pointerup','wheel','keydown','click','resize'])addEventListener(k,stir,{capture:true,passive:true});
+function size(){layout();const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,small?2.5:2)*quality;R.setPixelRatio(d);R.setSize(w,h,false);fx.setPixelRatio(d);fx.setSize(w,h);cam.aspect=w/h;cam.setViewOffset(w,h,0,Math.round($('hud').offsetHeight*(port()?.36:.17)),w,h);cam.updateProjectionMatrix()}
 
 /* ---------- animation ---------- */
 const tmp=new T.Vector3();
@@ -221,30 +224,30 @@ function step3(dt){clock+=dt;intro+=dt;swapStep();
    const o=seg(t,1.2,1.62),l=seg(t,1.72,2.45);disc.visible=t>1.19;const mid=p.clone().add(new T.Vector3(0,SZ/2,-.002).applyQuaternion(q)),out=show.clone().add(new T.Vector3(0,SZ/2,-.002).applyQuaternion(E(-.12,0,0))).add(new T.Vector3(port()?.26:.31,-.004,0));
    if(l<=0){disc.position.copy(mid).lerp(out,o);disc.quaternion.copy(E(Math.PI/2-.12,0,0))}else{disc.position.copy(bez(out,new T.Vector3(mix(out.x,onP.x,.6),Y0+.38,onP.z+.15),onP,l));disc.quaternion.copy(E(Math.PI/2-.12,0,0)).slerp(q0.identity(),ss(l*1.15))}
    if(t>1.2)once('s',slide);if(t>2.42)once('l',()=>noise(.09,220,1,.5,'lowpass'));
-   armL=mix(.09,.16,seg(t,2.1,2.45))-.16*seg(t,2.95,3.15);armA=mix(REST,angAt(.146),seg(t,2.45,2.97));
+   armL=mix(.05,.12,seg(t,2.1,2.45))-.12*seg(t,2.95,3.15);armA=mix(REST,angAt(.141),seg(t,2.45,2.97));
    if(t>3.1)once('n',()=>{thud();crackle(1.6)});
    if(t>3.2){mode='play';t0=clock;paused=false;if(ALBUMS[play].v){v.dataset.go=1;try{v.currentTime=0}catch{}v.volume=vol();v.play().then(()=>{s.m.material=[edge,edge,edge,edge,vm,s.m.material[5]]}).catch(()=>{paused=true;label()})}label();if(want2){want2=false;back()}}
   }else if(mode==='play'){
    // once the needle is down and the dive is running, the camera moves in by itself
    if(!pushed&&t>.45&&!paused&&ALBUMS[play].v&&!v.paused&&v.readyState>2)zoom(true);
-   s.g.position.copy(stP);s.g.quaternion.copy(stQ);disc.position.copy(onP);disc.quaternion.identity();const u=v.duration&&ALBUMS[play].v?v.currentTime/v.duration:.1;armA+=(angAt(mix(.146,.075,u))-armA)*Math.min(1,dt*4);armL=-.0+Math.sin(spin)*.0012;
+   s.g.position.copy(stP);s.g.quaternion.copy(stQ);disc.position.copy(onP);disc.quaternion.identity();const u=v.duration&&ALBUMS[play].v?v.currentTime/v.duration:.1;armA+=(angAt(mix(.141,.075,u))-armA)*Math.min(1,dt*4);armL=.0004+Math.sin(spin)*.0004;
   }else if(mode==='back'){
    if(s.m.material[4]!==s.front&&t>.25)s.m.material=[edge,edge,edge,edge,s.front,s.m.material[5]];
-   armL=.16*seg(t,0,.2)-.07*seg(t,.6,.8);armA+=(REST-armA)*Math.min(1,dt*7);
+   armL=.12*seg(t,0,.2)-.07*seg(t,.6,.8);armA+=(REST-armA)*Math.min(1,dt*7);
    const c=seg(t,.3,.95),d=seg(t,.95,1.4),l=seg(t,.25,.9);const p=c<1?bez(stP,stP.clone().lerp(top,.5).add(new T.Vector3(0,port()?.12:.32,.1)),top,c):top.clone().lerp(h.p,d),q=stQ.clone().slerp(h.q,c);s.g.position.copy(p);s.g.quaternion.copy(q);
    const mid=p.clone().add(new T.Vector3(0,SZ/2,-.001).applyQuaternion(q));disc.position.copy(bez(onP,mid.clone().add(new T.Vector3(.4,.02,0)),mid,l));disc.quaternion.copy(q0.identity()).slerp(q.clone().multiply(E(Math.PI/2,0,0)),ss(l*1.9));disc.visible=l<.99;if(l>.6)once('s',slide);if(d>.6)once('f',flick);
    if(t>=1.42){mode='browse';play=-1;disc.visible=false;if(queue!==null&&queue<0){sweep={t:clock,a:pos,to:-1-queue};queue=null}else if(queue!==null)goal=queue;label()}}
  }
  // platter
  const run=(mode==='pull'&&t>2.35)||playing&&!scr;spinV+=((run?1:0)*3.49-spinV)*Math.min(1,dt*(run?2.2:3.2));spin-=spinV*dt;plat.rotation.y=spin;spinG.rotation.y=disc.visible&&(mode==='play'||mode==='pull'&&t>2.46)?spin:0;
- arm.rotation.y=-armA;lift.rotation.z=armL-.052;mat.visible=!(mode==='play'||mode==='pull'&&t>2.4);led.material.color.setRGB(spinV>.3?2.2:.25,spinV>.3?.08:.01,.02);cap.position.y=.004-.002*(mode==='play'&&!paused?1:0);
+ arm.rotation.y=-armA;lift.rotation.z=armL+DOWN;mat.visible=!(mode==='play'||mode==='pull'&&t>2.4);led.material.color.setRGB(spinV>.3?2.2:.25,spinV>.3?.08:.01,.02);cap.position.y=.004-.002*(mode==='play'&&!paused?1:0);
  for(const c of cones)c.position.z=.108+kick*.006;
  // the video lights the counter
  const s=sleeves[Math.max(0,play)],gi=mode==='play'?(ALBUMS[play].v&&!paused?1:.25):0;if(mode==='play'){const cs=tr.c,cc=cs[Math.floor(v.currentTime*5)%cs.length]||cs[0];glow.color.lerp(new T.Color(cc[0]/99,cc[1]/99,cc[2]/99),.12)}
  glow.intensity+=(gi*(1.1+kick*1.3)-glow.intensity)*.15;if(play>=0){glow.position.copy(tmp.set(0,.157,.004).applyMatrix4(s.g.matrixWorld));glow.quaternion.copy(s.g.quaternion).multiply(FLIP)}
  roomM.uniforms.tint.value.copy(glow.color);roomM.uniforms.g.value=glow.intensity*.045;vm.color.setScalar(paused?.6:1);
  frameCam(dt)}
-function render(){fx.render()}
+let fr=0;function render(){R.shadowMap.needsUpdate=mode!=='play'||clock-t0<.6||fr++%20===0;fx.render()}
 
 /* ---------- input ---------- */
 const el=R.domElement,ray=new T.Raycaster(),m2=new T.Vector2();
@@ -277,7 +280,7 @@ if(location.hash!=='#still'){let last=performance.now(),slow=0,crawl=0;R.setAnim
  // a computer with no graphics chip gets the simple version instead
  crawl=raw>450?crawl+1:0;if(crawl>7&&mode==='browse')return location.replace('flat.html'+location.hash);
  // drop the resolution a little on machines that can't keep up
- if(raw<250)slow=slow*.97+raw*.03;if(slow>30&&intro>3&&quality>.55){quality-=.15;slow=16;size()}
- step3(dt);render()})}
+ if(raw<250)slow=slow*.97+raw*.03;if(slow>50&&intro>3&&quality>.7){quality-=.15;slow=16;size()}
+ step3(dt);if(mode!=='browse'||swap||want4||sweep||intro<6||clock-act<3)render()})}
 else Object.assign(window,{step3,render,pick,shuffle,browse,back,V:v,put:o=>{if('near'in o)near=o.near},go2:i=>go2(SHELVES[i]),st:()=>({shelf:shelf.id,swap:!!swap,n:N,mode,cur,play,pos,clock,armA,REST})});
 $('load').classList.add('done');window.ready=1;
