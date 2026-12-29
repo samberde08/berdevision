@@ -1774,7 +1774,7 @@ footer p { font-size: 0.65rem; font-family: 'Archivo', sans-serif; font-style: n
 <!-- ALBUM DIVES: the record box and projector, filmed from the 3D scene in records/. The page scrolls past it; only the button goes in -->
 <section class="m-dives" aria-label="Album dives">
   <div class="m-dives-s"><div class="m-dives-i">
-    <picture><source media="(max-aspect-ratio:1/1)" srcset="thumbs/dives-tall.jpg?v=2"><img src="thumbs/dives-wide.jpg?v=2" width="1920" height="1366" alt="A crate of records, a record player and a projector lighting the wall" loading="lazy" decoding="async"></picture>
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="thumbs/dives-tall.jpg?v=3"><img src="thumbs/dives-wide.jpg?v=3" width="1920" height="1366" alt="A crate of records, a record player and a projector showing the Berdevision bird in white on the wall" loading="lazy" decoding="async"></picture>
     <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   </div></div>
   <a class="m-dives-b" href="records/">Album dives</a>
@@ -1782,7 +1782,7 @@ footer p { font-size: 0.65rem; font-family: 'Archivo', sans-serif; font-style: n
 <script>(()=>{const s=document.querySelector('.m-dives'),v=s.querySelector('video'),q=matchMedia('(max-aspect-ratio:1/1)');
 new IntersectionObserver(e=>document.documentElement.classList.toggle('m-room',e[e.length-1].isIntersecting),{rootMargin:'0px 0px -12% 0px'}).observe(s);
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData)return;let on=false;
-const src=()=>{const u='loops/dives-'+(q.matches?'tall':'wide')+'.mp4?v=2';if(v.getAttribute('src')!==u){v.classList.remove('on');v.src=u}};
+const src=()=>{const u='loops/dives-'+(q.matches?'tall':'wide')+'.mp4?v=3';if(v.getAttribute('src')!==u){v.classList.remove('on');v.src=u}};
 v.addEventListener('playing',()=>v.classList.add('on'));q.addEventListener('change',()=>{if(v.src){src();if(on)v.play().catch(()=>{})}});
 new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;if(on){src();v.play().catch(()=>{})}else v.pause()},{rootMargin:'300px 0px'}).observe(s)})()</script>
 
