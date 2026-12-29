@@ -10,6 +10,7 @@ import {light} from './light.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 import {SHELVES,firstShelf,line} from './albums.js';
+import {early,turnTo} from './early.js';
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 // one crate: every artist's records in a row, with a tabbed card behind each artist
 const ALBUMS=SHELVES.flatMap(s=>s.a.map(a=>({...a,sh:s}))),N=ALBUMS.length;let shelf=firstShelf();const HASH=location.hash.slice(1);
@@ -27,12 +28,14 @@ fx.addPass(new RenderPass(S,cam));
 const bloom=new UnrealBloomPass(new T.Vector2(4,4),.13,.35,1.0);{const z=bloom.setSize.bind(bloom);bloom.setSize=(w,h)=>z(w/2,h/2)}fx.addPass(bloom);fx.addPass(new OutputPass());
 
 /* ---------- loading ---------- */
-let got=0,want=1;const bump=()=>{$('lr').setAttribute('width',664*clamp(++got/want))};
-const TL=new T.TextureLoader(),AN=R.capabilities.getMaxAnisotropy();
-const tex=(u,srgb,rep)=>{want++;return new Promise((ok,no)=>TL.load(u,x=>{if(srgb)x.colorSpace=T.SRGBColorSpace;x.anisotropy=Math.min(8,AN);if(rep){x.wrapS=x.wrapT=T.RepeatWrapping;x.repeat.set(...rep)}bump();ok(x)},undefined,no))};
+const TL=new T.TextureLoader(),AN=R.capabilities.getMaxAnisotropy(),nap=()=>new Promise(r=>setTimeout(r));
+// pictures are unpacked away from the main thread, so a new cover never holds up a moving one
+const flips=(async()=>{try{const c=document.createElement('canvas');c.width=1;c.height=2;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,1,1);const b=await createImageBitmap(await new Promise(r=>c.toBlob(r)),{imageOrientation:'flipY'});g.clearRect(0,0,1,2);g.drawImage(b,0,0);return g.getImageData(0,1,1,1).data[0]>200}catch{return false}})();
+const image=async u=>{if(!await flips)return TL.loadAsync(u);const q=await fetch(u);if(!q.ok)throw u;const t=new T.Texture(await createImageBitmap(await q.blob(),{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'}));t.flipY=false;t.needsUpdate=true;return t};
+const tex=async(u,srgb,rep)=>{const x=await image(u);if(srgb)x.colorSpace=T.SRGBColorSpace;x.anisotropy=Math.min(8,AN);if(rep){x.wrapS=x.wrapT=T.RepeatWrapping;x.repeat.set(...rep)}return x};
 const wood=async(n,rep,flat)=>{const [map,normalMap,roughnessMap]=await Promise.all([tex(`t_${n}_Diffuse.jpg`,1,rep),tex(`t_${n}_nor_gl.jpg`,0,rep),flat?null:tex(`t_${n}_Rough.jpg`,0,rep)]);return flat?{map,normalMap}:{map,normalMap,roughnessMap}};
 const covers=[];
-let [,envT,wallT,floorT,ok]=await Promise.all([Promise.all(ALBUMS.map((a,i)=>tex('s-'+a.k+'.jpg',1).then(t=>covers[i]=t))),tex('env.jpg'),wood('wall',[5,2.2],1),wood('floor',[3.6,2]),wood('oak',[1,1]),document.fonts?.load('800 40px Archivo').catch(()=>{})]).catch(()=>{location.replace('flat.html'+location.hash);return new Promise(()=>{})});
+let [,envT,wallT,floorT,ok]=await Promise.all([Promise.all(ALBUMS.map((a,i)=>tex('s-'+a.k+'.jpg',1).then(t=>covers[i]=t))),TL.loadAsync('env.jpg'),wood('wall',[5,2.2],1),wood('floor',[3.6,2]),wood('oak',[1,1]),document.fonts?.load('800 40px Archivo').catch(()=>{})]).catch(()=>{location.replace('flat.html'+location.hash);return new Promise(()=>{})});
 
 // room picture is stored as sqrt(c/(1+c)) so lamps keep their real brightness
 {const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');g.drawImage(envT.image,0,0);const d=g.getImageData(0,0,1024,512).data,f=new Float32Array(1024*512*4);
@@ -203,19 +206,23 @@ const disc=new T.Group();S.add(disc);disc.visible=false;const spinG=new T.Group(
  const face=phy({color:0x060606,roughness:.62,roughnessMap:mk(r),anisotropy:.92,anisotropyMap:mk(d),specularIntensity:1,clearcoat:.25,clearcoatRoughness:.3});
  for(const s of[1,-1]){const f=add(new T.CircleGeometry(.15,128),face,0,s*.0009,0,spinG);f.rotation.x=-s*Math.PI/2}
  add(new T.CylinderGeometry(.15,.15,.0018,128,1,true),blk,0,0,0,spinG)}
-const labM=phy({roughness:.55});for(const s of[1,-1]){const l=add(new T.CircleGeometry(.05,64),labM,0,s*.0011,0,spinG);l.rotation.x=-s*Math.PI/2}add(new T.CircleGeometry(.0036,20),blk,0,.0014,0,spinG).rotation.x=-Math.PI/2;sh(disc);
+const labM=phy({roughness:.55,map:covers[0]});for(const s of[1,-1]){const l=add(new T.CircleGeometry(.05,64),labM,0,s*.0011,0,spinG);l.rotation.x=-s*Math.PI/2}add(new T.CircleGeometry(.0036,20),blk,0,.0014,0,spinG).rotation.x=-Math.PI/2;sh(disc);
 const hot=c=>{const k=tracks[c].c[0];return new T.Color(k[0]/99,k[1]/99,k[2]/99)};
 const SZ=.315,TH=.0036,sg=new T.BoxGeometry(SZ,SZ,TH),edge=std({color:0x948e84,roughness:.9});
 sg.clearGroups();sg.addGroup(0,24,0);sg.addGroup(24,6,1);sg.addGroup(30,6,2);
 const ZF=.05,ZB=-.212,PG=Math.min(.0072,(ZF-ZB-.02)/(N+SHELVES.length)),X0={x:crate.position.x};
-const sleeves=ALBUMS.map((a,i)=>{const c=hot(a.k),front=std({map:covers[i],roughness:.42,envMapIntensity:.7}),bk=std({color:new T.Color(.05+c.r*.08,.05+c.g*.08,.05+c.b*.08),roughness:.5}),g=new T.Group(),m=add(sg,[edge,front,bk],0,SZ/2,0,g);
+const BLANK=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);BLANK.colorSpace=T.SRGBColorSpace;BLANK.needsUpdate=true;
+const sleeves=ALBUMS.map((a,i)=>{const c=hot(a.k),front=std({map:covers[i],roughness:.42,envMapIntensity:.7}),bk=std({map:BLANK,color:new T.Color(.05+c.r*.08,.05+c.g*.08,.05+c.b*.08),roughness:.5}),g=new T.Group(),m=add(sg,[edge,front,bk],0,SZ/2,0,g);
  sh(g);S.add(g);m.userData={act:'sleeve',i};return{g,m,front,bk,i,at:slot(i),end:i,late:0,lift:0,hov:0}});
 // the printed back is only drawn once somebody takes the record out
-function back2(s){if(s.bk.map)return;const a=ALBUMS[s.i],c=hot(a.k),st=`rgb(${[c.r,c.g,c.b].map(v=>Math.round(20+v*34))})`;
- s.bk.map=cvs(1024,1024,g=>{g.fillStyle=st;g.fillRect(0,0,1024,1024);g.fillStyle='#fff';g.font='800 76px Archivo,Arial';let y=140;const ws=a.t.split(' ');let l='';for(const w of ws){if(g.measureText(l+w).width>860){g.fillText(l,76,y);y+=84;l=''}l+=w+' '}g.fillText(l,76,y);g.font='500 46px Archivo,Arial';g.fillText(a.by||a.sh.name,76,y+76);if(a.s)g.fillText(a.s,76,860);g.fillText('Album dive by Berdevision',76,924);bird(g,800,868,150,'#fff')});s.bk.color.set(0xffffff);s.bk.needsUpdate=true}
+function back2(s){if(s.bk.map!==BLANK)return;const a=ALBUMS[s.i],c=hot(a.k),st=`rgb(${[c.r,c.g,c.b].map(v=>Math.round(20+v*34))})`;
+ s.bk.map=cvs(1024,1024,g=>{g.fillStyle=st;g.fillRect(0,0,1024,1024);g.fillStyle='#fff';g.font='800 76px Archivo,Arial';let y=140;const ws=a.t.split(' ');let l='';for(const w of ws){if(g.measureText(l+w).width>860){g.fillText(l,76,y);y+=84;l=''}l+=w+' '}g.fillText(l,76,y);g.font='500 46px Archivo,Arial';g.fillText(a.by||a.sh.name,76,y+76);if(a.s)g.fillText(a.s,76,860);g.fillText('Album dive by Berdevision',76,924);bird(g,800,868,150,'#fff')});s.bk.color.set(0xffffff);R.initTexture(s.bk.map)}
 // full-size covers for the records near the front, small ones for the rest
-let full=new Map();function sharp(){for(let i=Math.max(0,cur-1);i<=Math.min(N-1,cur+2);i++)if(!full.has(i)){full.set(i,null);TL.load(ALBUMS[i].k+'.jpg',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(8,AN);full.set(i,t);sleeves[i].front.map=t;stir()})}
- if(full.size>14)for(const[i,t]of full)if(t&&i!==play&&Math.abs(i-cur)>5){sleeves[i].front.map=covers[i];t.dispose();full.delete(i)}}
+// they are fetched once the crate comes to rest, and go up to the graphics chip one at a time while nothing moves
+let full=new Map(),ups=[],shT=0;function sharp(){clearTimeout(shT);shT=setTimeout(()=>{for(const i of[cur,cur+1,cur-1,cur+2])if(i>=0&&i<N&&!full.has(i)){full.set(i,null);image(ALBUMS[i].k+'.jpg').then(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(8,AN);ups.push([i,t])},()=>full.delete(i))}
+ if(full.size>14)for(const[i,t]of full)if(t&&i!==play&&Math.abs(i-cur)>5){sleeves[i].front.map=covers[i];t.dispose();full.delete(i)}
+ if(mode==='browse'&&pos===goal)back2(sleeves[cur])},220)}
+function upload(){if(!ups.length||!(mode==='browse'&&pos===goal&&!sweep&&queue===null||mode==='play'))return;const[i,t]=ups.shift();R.initTexture(t);full.set(i,t);sleeves[i].front.map=t;stir()}
 // artist cards: the tabs step across the crate so every name can be read at once
 const COL=Math.min(4,Math.max(3,SHELVES.length)),CH=1200/1024;
 const cards=SHELVES.map(s=>{const w=1024/COL,x=(s.j%COL)*w,t=cvs(1024,1200,(g,W,H)=>{g.fillStyle='#f1f1ef';g.fillRect(0,120,W,H);g.beginPath();g.roundRect(x+5,0,w-10,170,18);g.fill();g.fillStyle='#0b0b0b';g.textAlign='center';const fit=L=>{let f=62;do g.font=`800 ${f--}px Archivo,Arial`;while(L.some(z=>g.measureText(z).width>w-34));return f};let L=[s.name],f=fit(L);if(f<46&&s.name.includes(' ')){L=s.name.split(/ (?=\S+$)/);f=Math.min(fit(L),50);g.font=`800 ${f}px Archivo,Arial`}L.forEach((z,i)=>g.fillText(z,x+w/2,62+f*.36+(i-(L.length-1)/2)*f*.98))});
@@ -242,6 +249,8 @@ function layout(){const p=port(),x=p?-.13:-.47;crate.position.x=X0.x=x;
  GEAR[0].set(x,-.07,.185,.24);GEAR[1].set(tt.position.x,tt.position.z,.23,.18);GEAR[2].set(prj.position.x,prj.position.z,PW/2,PD/2);GH.set(.2,TOP,PH+.012);
  glow.position.set(PIC.x,PIC.y,WB+.01);glow.width=glow.height=PIC.z;glow.rotation.set(0,Math.PI,0);wire();aim();
  L1.target.position.set(x+.06,.95,p?.05:-.05);L2.target.position.set(p?.05:.2,.95,p?.4:-.05);L2.position.z=p?1.1:.75}
+// a spring that speeds up and slows down softly and never overshoots: [where, how fast]
+const damp=(x,g,v,w,dt)=>{const d=x-g,j=v+w*d,e=Math.exp(-w*dt);return[g+(d+j*dt)*e,(v-w*j*dt)*e]};let pv=0;
 const FLIP=new T.Quaternion(0,1,0,0),q0=new T.Quaternion(),E=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z,'YXZ'));
 const mid=(row,b)=>b&&row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'});
 function label(){stir();sharp();const a=ALBUMS[cur],o=mode!=='browse',on=mode==='play';if(a.sh!==shelf&&(o||!sweep&&Math.abs(goal-pos)<1.2))list(a.sh);
@@ -249,6 +258,8 @@ function label(){stir();sharp();const a=ALBUMS[cur],o=mode!=='browse',on=mode===
  if(o!==document.body.classList.contains('near'))rowAt=-1;document.body.classList.toggle('near',o);document.body.classList.toggle('playing',on);$('pick').hidden=o&&near;$('now').hidden=!o;if($('out')){$('outT').textContent=o?'Records':'Home page';$('out').setAttribute('aria-label',o?'Back to the records':'Back to the home page')}$('kick').textContent=[a.by||a.sh.name,a.s,a.n].filter(Boolean).join(' · ');$('title').textContent=a.t;if(o&&$('art').dataset.k!==a.k){$('art').dataset.k=a.k;$('art').src='s-'+a.k+'.jpg'}
  for(const b of['prev','next','pp','zoom','seek','shuf2'])$(b).disabled=!on;const say=(b,t)=>{$(b).title=t;$(b).setAttribute('aria-label',t)};say('pp',paused?'Play':'Pause');say('zoom',near?'Step back':'Get closer');for(const[k,h]of[['ipause',paused],['iplay',!paused],['iin',near],['iout',!near]])$(k).toggleAttribute('hidden',h);
  CB.forEach((b,i)=>b.setAttribute('aria-current',i===cur));tall()}
+// another record is in front: only what changes, so flipping stays light
+function front(c){CB[cur].setAttribute('aria-current',false);cur=c;CB[c].setAttribute('aria-current',true);stir();sharp();const a=ALBUMS[c];if(a.sh!==shelf&&!sweep&&Math.abs(goal-pos)<1.2)list(a.sh)}
 const tall=()=>{const h=$('hud').offsetHeight;if(hudH!==h){hudH=h;hudT=1}};
 let hudH=0,hudT=0,hudY=0,hf=.2;
 // point at a record, in the row of covers or in the crate: it rises, and its name comes up
@@ -256,8 +267,8 @@ function point(i){if(tip===i)return;tip=i;stir();sleeves.forEach(s=>s.hov=mode==
 function tag(){if($('tag').hidden||tip<0)return;if(mode!=='browse')return point(-1);sleeves[tip].g.updateMatrixWorld();cam.updateMatrixWorld();const p=new T.Vector3(0,SZ,0).applyMatrix4(sleeves[tip].g.matrixWorld).project(cam),x=(p.x+1)/2*innerWidth,w=$('tag').firstChild.offsetWidth;$('tag').style.left=x+'px';$('tag').style.top=(1-p.y)/2*innerHeight+'px';$('tag').firstChild.style.transform=`translateX(${clamp(x-w/2,16,innerWidth-16-w)-x}px)`}
 const url=h=>{try{history.replaceState(history.state,'','#'+(HASH==='still'||HASH==='sharp'?HASH:h))}catch{}};
 // the artist list: scroll it, drag it, use the up and down keys or press a name. It turns by itself as you go through the albums
-const dial=$('arts'),names=[...SHELVES].map(s=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>{if(!dd?.on)tab(s)};dial.append(b);return b});
-function turn(){const c=SHELVES.indexOf(shelf),h=innerWidth<=768||innerHeight<=500?34:38;names.forEach((b,j)=>{const d=j-c,q=Math.abs(d);b.style.transform=`translateY(${Math.sign(d)*(q>1?h+(q-1)*h*.86:q*h)}px) scale(${[1,.7,.58][Math.min(q,2)]})`;b.style.opacity=[1,.62,.4,0][Math.min(q,3)];b.style.pointerEvents=q>2?'none':'';b.tabIndex=q>2?-1:0;b.setAttribute('aria-current',!d)})}
+const dial=$('arts'),names=[...dial.children];names.forEach((b,j)=>b.onclick=()=>{if(!dd?.on)tab(SHELVES[j])});
+const turn=()=>turnTo(SHELVES.indexOf(shelf));
 function artist(d){const j=clamp(SHELVES.indexOf(shelf)+d,0,SHELVES.length-1);if(SHELVES[j]!==shelf){tab(SHELVES[j]);flick()}}
 let dd=null,dw=0,dt0=0;
 dial.addEventListener('pointerdown',e=>{if(!e.button)dd={y:e.clientY}});
@@ -266,8 +277,8 @@ function list(s){shelf=s;url(s.id);turn()}
 // every album in one row: scroll it and the crate flips along, flip the crate and the row follows.
 // the record in front is the first in the row, under its artist's label; over the last screenful it moves across to the end
 const cv=$('covers');let rowT=-9e9,rowAt=-1,rowDrag=null;const now=()=>performance.now();
-const CB=ALBUMS.map((a,i)=>{const b=document.createElement('button'),m=new Image,t=document.createElement('span');m.src='s-'+a.k+'.jpg';m.alt='';m.width=m.height=104;m.draggable=false;t.textContent=a.t;b.append(m,t);b.setAttribute('aria-label',`Play ${a.t} by ${a.by||a.sh.name}`);if(i&&a.sh.at===i)b.className='first';
- b.onclick=()=>{if(rowDrag?.on)return;rowT=-9e9;pick(i)};b.onpointerenter=e=>{if(e.pointerType!=='touch')point(i)};b.onpointerleave=()=>point(-1);cv.append(b);return b});
+const CB=[...cv.children];CB.forEach((b,i)=>{
+ b.onclick=()=>{if(rowDrag?.on)return;rowT=-9e9;pick(i)};b.onpointerenter=e=>{if(e.pointerType!=='touch')point(i)};b.onpointerleave=()=>point(-1)});
 function ends(){const m=cv.scrollWidth-cv.clientWidth;$('cl').disabled=cv.scrollLeft<4;$('cr').disabled=cv.scrollLeft>m-4}
 function follow(){const i=sweep?sweep.to:mode==='browse'?clamp(Math.round(goal),0,N-1):cur;if(i===rowAt)return;rowAt=i;if(now()-rowT<700)return;if(mode==='browse')cv.scrollTo({left:CB[i].offsetLeft-cv.offsetLeft-pad(),behavior:calm?'auto':'smooth'});else mid(cv,CB[i])}
 const pad=()=>parseFloat(getComputedStyle(cv).paddingLeft);
@@ -283,9 +294,11 @@ function rest(o){if(o&&document.activeElement?.matches?.(':focus-visible')&&docu
 let tabTo=null;function tab(s){used=true;sweep=null;queue=null;stir();rowT=-9e9;if(mode==='browse'){goal=s.at;if(s!==shelf)list(s);label()}else{tabTo=s.at;back()}}
 // videos are fetched ahead when a record is pointed at or up next, and the last few stay in memory
 const kept=new Map();let load=null,ask=0;
-function fetchV(k){if(kept.has(k))return Promise.resolve(kept.get(k));if(load?.k===k)return load.done;load?.ctl.abort();const me=load={k,ctl:new AbortController(),p:0};
- me.done=(async()=>{try{const r=await fetch(k+'.mp4',{signal:me.ctl.signal});if(!r.ok)return null;const all=+r.headers.get('content-length')||0,rd=r.body.getReader(),b=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;me.p=all?n/all:0}
-  const u=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));kept.set(k,u);for(const q of kept.keys()){if(kept.size<=4)break;if(q!==k&&q!==v.dataset.k){URL.revokeObjectURL(kept.get(q));kept.delete(q)}}return u}catch{return null}finally{if(load===me)load=null}})();return me.done}
+const help=(()=>{try{const w=new Worker(URL.createObjectURL(new Blob([`let c;onmessage=async({data:{u,id}})=>{c?.abort();if(!u)return;const me=c=new AbortController();try{const r=await fetch(u,{signal:me.signal});if(!r.ok)throw 0;const all=+r.headers.get('content-length')||0,rd=r.body.getReader(),b=[];let n=0,s=0;for(;;){const{done,value}=await rd.read();if(done)break;b.push(value);n+=value.length;if(all&&n/all-s>.1)postMessage({id,p:s=n/all})}postMessage({id,b:new Blob(b,{type:'video/mp4'})})}catch{postMessage({id,b:null})}}`])));
+ w.onmessage=({data:d})=>{if(load?.id!==d.id)return;if('p'in d)load.p=d.p;else load.end(d.b)};w.onerror=()=>load?.end(null);return w}catch{return null}})();let vid=0;
+function fetchV(k){if(kept.has(k))return Promise.resolve(kept.get(k));if(load?.k===k)return load.done;drop();if(!help)return Promise.resolve(null);const me=load={k,id:++vid,p:0};
+ me.done=new Promise(ok=>{me.end=b=>{if(load===me)load=null;if(!b)return ok(null);const u=URL.createObjectURL(b);kept.set(k,u);for(const q of kept.keys()){if(kept.size<=4)break;if(q!==k&&q!==v.dataset.k){URL.revokeObjectURL(kept.get(q));kept.delete(q)}}ok(u)}});help.postMessage({u:new URL(k+'.mp4',location.href).href,id:me.id});return me.done}
+function drop(){if(!load)return;const l=load;help.postMessage({});l.end(null)}
 const lean=!!navigator.connection?.saveData,whole=()=>v.src.startsWith('blob:')||v.duration&&v.buffered.length&&v.buffered.end(v.buffered.length-1)>v.duration-.6;
 // never compete with the video that is playing
 function soon(i,ms){clearTimeout(ask);if(lean||!ALBUMS[i].v)return;ask=setTimeout(()=>{if(mode==='browse'&&queue===null&&!sweep||mode==='play'&&whole())fetchV(ALBUMS[i].k)},ms)}
@@ -294,7 +307,7 @@ function whenIn(k){fetchV(k).then(u=>{if(v.dataset.k!==k)return;if(!u){if(!v.get
 let failed=false,swapped=false;
 function prime(i){wake();clearTimeout(ask);delete v.dataset.go;const a=ALBUMS[i],k=a.k;if(!a.v){v.removeAttribute('src');delete v.dataset.k;v.load();return}
  // the tap itself has to start playback or phones keep the sound off
- if(v.dataset.k!==k){v.dataset.k=k;failed=swapped=false;if(kept.has(k))v.src=kept.get(k);else if(load?.k===k&&load.p>.4){v.removeAttribute('src');v.load();whenIn(k);return}else{load?.ctl.abort();v.src=k+'.mp4'}}
+ if(v.dataset.k!==k){v.dataset.k=k;failed=swapped=false;if(kept.has(k))v.src=kept.get(k);else if(load?.k===k&&load.p>.4){v.removeAttribute('src');v.load();whenIn(k);return}else{drop();v.src=k+'.mp4'}}
  roll()}
 // some hosts can't send a video in pieces, which stops Safari: take the whole file instead
 function swap(){if(swapped||!v.dataset.k||v.src.startsWith('blob:'))return;swapped=true;whenIn(v.dataset.k)}
@@ -308,7 +321,7 @@ let ours=false;const inRec=()=>!!history.state?.rec;
 function leave(){queue=null;tabTo=null;if(mode==='browse'){sweep=null;home()}else back()}
 function home(){let h=0;try{h=sessionStorage.getItem('dives-home');sessionStorage.setItem('dives-back','1')}catch{}if(h&&history.length>1)history.back();else location.href='../#album-dives'}
 addEventListener('popstate',()=>{if(ours){ours=false;url(shelf.id);return}if(!inRec()){if(mode!=='browse'){queue=null;back()}else sweep=queue=null}else if(mode==='browse'){const i=ALBUMS.findIndex(a=>a.k===location.hash.slice(1));if(i>=0)pick(i)}});
-function start(i){if(!inRec())try{history.pushState({rec:1},'')}catch{}queue=null;pushed=false;play=i;cur=i;PJ.reset();point(-1);mode='pull';t0=clock;labM.map=covers[i];back2(sleeves[i]);labM.needsUpdate=true;sleeves[i].pull=null;slide();label();done={}}
+function start(i){if(!inRec())try{history.pushState({rec:1},'')}catch{}queue=null;pushed=false;play=i;cur=i;PJ.reset();point(-1);mode='pull';t0=clock;labM.map=covers[i];back2(sleeves[i]);sleeves[i].pull=null;slide();label();done={}}
 function back(){if(mode!=='play'&&mode!=='pull')return;if(mode==='pull'&&clock-t0<3.1)return void(want2=true);mode='back';t0=clock;near=false;v.pause();paused=false;done={};label()}
 let done={},want2=false;const once=(k,f)=>{if(!done[k]){done[k]=1;f()}};
 const zoom=o=>{pushed=true;near=o;if(o)pushT=clock;label()};
@@ -319,7 +332,7 @@ v.onended=()=>{if(mode!=='play')return;if(document.hidden){v.currentTime=0;v.pla
 const step=d=>{if(mode==='browse'){used=true;sweep=null;queue=null;goal=clamp(Math.round(goal)+d,0,N-1)}else pick((play+d+N)%N)};
 
 /* ---------- camera ---------- */
-const look=new T.Vector3(),cp=new T.Vector3(),C={p:new T.Vector3(.1,1.72,2.6),t:new T.Vector3(0,1.35,-1)};let px=0,py=0,mx=0,my=0;
+const look=new T.Vector3(),cp=new T.Vector3(),C={p:new T.Vector3(.1,1.72,2.6),t:new T.Vector3(0,1.35,-1),vp:new T.Vector3(),vt:new T.Vector3(),vf:0};let px=0,py=0,mx=0,my=0;
 function want3(){const P=port(),V=(a,b,c)=>new T.Vector3(a,b,c);
  const A=innerWidth/innerHeight;
  if(near&&mode==='play'){const d=PIC.z/(2*Math.tan(T.MathUtils.degToRad(P?25:22))*Math.min(1,A))*(P?1.04:1.07);return[V(PIC.x,PIC.y,WB+d),PIC.clone().setZ(WB),P?50:44]} // the picture, edge to edge
@@ -328,21 +341,25 @@ function want3(){const P=port(),V=(a,b,c)=>new T.Vector3(a,b,c);
  if(used||P)return P?[V(.01,1.72,1.72),V(.01,1.13,.2),55]:[V(-.03,1.42,1.36),V(-.02,1.14,-.06)];
  return[V(0,1.41,1.46),V(-.01,1.14,-.05)]}
 function frameCam(dt){let[p,t,f=44]=want3();const a=innerWidth/innerHeight;if(!port()&&a<1.5&&!(near&&mode==='play')){p=t.clone().add(p.sub(t).multiplyScalar(1.5/a))}
- const k=calm?1:1-Math.exp(-dt*(intro<2.2?1.6:near?mix(.05,2.1,ss((clock-pushT)/1.6)):2.5));{C.p.lerp(p,k);C.t.lerp(t,k);if(Math.abs(cam.fov-f)>.01){cam.fov+=(f-cam.fov)*k;cam.updateProjectionMatrix()}}
- {const g=!port()?.17:mode==='play'&&!near?.16:.36;if(Math.abs(g-hf)>.002){hf+=(g-hf)*k;hudT=1}}
+ const w=near?mix(1.4,4.4,ss((clock-pushT)/1.4)):5,k=calm?1:1-Math.exp(-dt*3);
+ if(calm){C.p.copy(p);C.t.copy(t)}else for(const[a,b,v]of[[C.p,p,C.vp],[C.t,t,C.vt]])for(const q of['x','y','z'])[a[q],v[q]]=damp(a[q],b[q],v[q],w,dt);
+ if(Math.abs(cam.fov-f)>.005||Math.abs(C.vf)>.005){if(calm)cam.fov=f;else[cam.fov,C.vf]=damp(cam.fov,f,C.vf,w,dt);cam.updateProjectionMatrix()}
+ {const g=!port()?.17:mode==='play'&&!near?.16:.25;if(Math.abs(g-hf)>.002){hf+=(g-hf)*k;hudT=1}}
  if(hudT){const h=idle?0:hudH;hudY+=(h-hudY)*(calm?1:Math.min(1,dt*(idle?1.6:5)));if(Math.abs(h-hudY)<.5){hudY=h;hudT=0}offs()}px+=(mx-px)*Math.min(1,dt*3);py+=(my-py)*Math.min(1,dt*3);
  const s=near?.012:calm?0:.045;cam.position.set(C.p.x+px*s,C.p.y-py*s*.6,C.p.z);cam.lookAt(C.t)}
 let quality=1,act=0;const stir=()=>{act=clock};addEventListener('pointerdown',()=>{hold=idle},{capture:true});for(const k of['pointermove','pointerdown','pointerup','wheel','keydown','click','resize'])addEventListener(k,stir,{capture:true,passive:true});
 function size(){layout();turn();ends();rowAt=-1;const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,small?2:1.6)*quality;R.setPixelRatio(d);R.setSize(w,h,false);fx.setPixelRatio(d);fx.setSize(w,h);cam.aspect=w/h;tall();hudY=hudH;offs()}
-function offs(){const w=innerWidth,h=innerHeight;cam.setViewOffset(w,h,0,Math.round(hudY*hf),w,h);cam.updateProjectionMatrix()}
+function offs(){const w=innerWidth,h=innerHeight;cam.setViewOffset(w,h,0,hudY*hf,w,h);cam.updateProjectionMatrix()}
 
 /* ---------- animation ---------- */
+let dOff=0; // where the record was turned to when it touched down
 const tmp=new T.Vector3();
 // d is how many records back from the front one: behind it they stand, in front of it they lie in a pile
-function crateSleeve(s){const f=ss(clamp((pos-s.end-s.late)/(1-s.late))*(1-fold)),sel=mode==='browse'&&!s.card?clamp(1-Math.abs(s.i-pos)*1.6):0;s.lift+=(sel*.022+s.hov*(s.i===cur?.012:.055)-s.lift)*.2;const d=s.at-slot2(pos);
+function crateSleeve(s){const f=ss(clamp((pos-s.end-s.late)/(1-s.late))*(1-fold)),sel=mode==='browse'&&!s.card?clamp(1-Math.abs(s.i-pos)*1.6):0;{const g=sel*.022+s.hov*(s.i===cur?.012:.055)-s.lift;if(Math.abs(g)>1e-5){s.lift+=g*(1-Math.exp(-DT*13));shift=2}}const d=s.at-slot2(pos);
  const ang=mix(-.2,1.06,f)+Math.sin(f*Math.PI)*.05;return{p:tmp.set(X0.x,Y0+.016,d>=0?ZF-d*PG:ZF+Math.min(-d,7)*.0074).add(new T.Vector3(0,s.lift*Math.cos(ang)+Math.sin(f*Math.PI)*.012,s.lift*Math.sin(ang))).clone(),q:E(ang,0,0),on:d>-7}}
 const bez=(a,b,c,t)=>a.clone().multiplyScalar((1-t)**2).addScaledVector(b,2*t*(1-t)).addScaledVector(c,t*t);
-function step3(dt){clock+=dt;intro+=dt;
+let DT=.016,shift=2;
+function step3(dt){DT=dt;clock+=dt;intro+=dt;
  // the lights come on, then give way to the video while a record plays
  const on=calm?1:clamp((intro-.35)*1.1)*(intro<1.25?.55+.45*Math.sign(Math.sin(intro*31)):1),playing=mode==='play'&&!paused,tr=tracks[ALBUMS[Math.max(0,play)].k];
  let e=0;if(playing&&tr.e.length)e=tr.e[Math.floor(v.currentTime*30)%tr.e.length]/99;kick+=(e-kick)*(e>kick?.6:.16);
@@ -350,8 +367,8 @@ function step3(dt){clock+=dt;intro+=dt;
  for(const[l,i]of lamps)l.intensity=i*on*mix(.2,1,(dim-.3)/.7);S.environmentIntensity=.85*on*mix(.34,1,(dim-.3)/.7);cabs.forEach(m=>m.material.uniforms.am.value=on*mix(.45,1,(dim-.3)/.7));
  // crate
  if(sweep){const u=(clock-sweep.t)/2.1,n=N-1;goal=pos=u<.3?mix(sweep.a,n,ss(u/.3)):u<.66?mix(n,0,ss((u-.3)/.36)):mix(0,sweep.to,ss((u-.66)/.3));if(u>=1){goal=pos=sweep.to;const i=sweep.to;sweep=null;start(i)}}
- const was=Math.round(pos-.5),mv=(goal-pos)*(calm?1:1-Math.exp(-dt*11));pos+=calm?mv:clamp(mv,-dt*24,dt*24);if(Math.abs(goal-pos)<.001)pos=goal;if(Math.round(pos-.5)!==was)flick();
- if(mode==='browse'){const c=clamp(Math.round(pos),0,N-1);if(c!==cur){cur=c;label();if(!small)soon(c,900)}if(queue!==null&&queue>=0&&Math.abs(pos-queue)<.02)start(queue)}
+ const was=Math.round(pos-.5),was2=pos;if(calm)pos=goal;else if(!sweep)[pos,pv]=damp(pos,pos+clamp(goal-pos,-3,3),pv,16,dt);if(sweep)pv=0;if(Math.abs(goal-pos)<.002&&Math.abs(pv)<.03){pos=goal;pv=0}if(pos!==was2)shift=2;if(Math.round(pos-.5)!==was)flick();
+ if(mode==='browse'){const c=clamp(Math.round(pos),0,N-1);if(c!==cur){front(c);if(!small)soon(c,900)}if(queue!==null&&queue>=0&&Math.abs(pos-queue)<.02)start(queue)}
  const t=calm&&mode==='pull'?Math.max(clock-t0,2.5):clock-t0;
  fillers();for(const s of cards){const c=crateSleeve(s);s.g.position.copy(c.p);s.g.quaternion.copy(c.q);s.g.visible=c.on}
  for(const s of sleeves){if(s.i===play){s.g.visible=true;continue}const c=crateSleeve(s);s.g.position.copy(c.p);s.g.quaternion.copy(c.q);s.g.visible=c.on}
@@ -359,12 +376,12 @@ function step3(dt){clock+=dt;intro+=dt;
  if(play>=0){const s=sleeves[play],h=crateSleeve(s),top=h.p.clone().add(new T.Vector3(0,.36,-.06)),up=new T.Vector3(0,.035,-.007),show=port()?new T.Vector3(-.09,Y0+.2,.5):new T.Vector3(-.23,Y0+.17,.3);
   if(mode==='pull'){
    const a=seg(t,0,.55),b=seg(t,.42,1.15),c=seg(t,1.6,2.2);let p=h.p.clone().lerp(top,a),q=h.q.clone();
-   if(b>0){p=bez(top,top.clone().lerp(show,.5).add(new T.Vector3(0,.09,.1)),show,b);q=h.q.clone().slerp(E(-.12,0,0),b).premultiply(E(0,b*Math.PI*2,0))}
+   if(b>0){p=bez(p,top.clone().lerp(show,.5).add(new T.Vector3(0,.09,.1)),show,b);q=h.q.clone().slerp(E(-.12,0,0),b).premultiply(E(0,b*Math.PI*2,0))}
    // once the vinyl is out, the sleeve goes back in the crate, a little higher than the rest
    if(c>0){const hi=top.clone().setY(top.y-.03),d=seg(t,2.12,2.6);p=bez(show,show.clone().lerp(hi,.5).add(new T.Vector3(0,.14,.1)),hi,c).lerp(h.p.clone().add(up),d);q=E(-.12,0,0).slerp(h.q,c)}s.g.position.copy(p);s.g.quaternion.copy(q);
    // vinyl slides out of the sleeve, swings flat and lands on the platter
-   const o=seg(t,1.2,1.62),l=seg(t,1.72,2.45);disc.visible=t>1.19;const mid=p.clone().add(new T.Vector3(0,SZ/2,-.002).applyQuaternion(q)),out=show.clone().add(new T.Vector3(0,SZ/2,-.002).applyQuaternion(E(-.12,0,0))).add(new T.Vector3(port()?.26:.31,-.004,0));
-   if(l<=0){disc.position.copy(mid).lerp(out,o);disc.quaternion.copy(E(Math.PI/2-.12,0,0))}else{disc.position.copy(bez(out,new T.Vector3(mix(out.x,onP.x,.6),Y0+.38,onP.z+.15),onP,l));disc.quaternion.copy(E(Math.PI/2-.12,0,0)).slerp(q0.identity(),ss(l*1.15))}
+   const o=seg(t,1.2,1.62),l=seg(t,1.5,2.45);disc.visible=t>1.19;const mid=p.clone().add(new T.Vector3(0,SZ/2,-.002).applyQuaternion(q)),out=show.clone().add(new T.Vector3(0,SZ/2,-.002).applyQuaternion(E(-.12,0,0))).add(new T.Vector3(port()?.26:.31,-.004,0));
+   {const from=mid.clone().lerp(out,o);disc.position.copy(bez(from,new T.Vector3(mix(out.x,onP.x,.6),Y0+.38,onP.z+.15),onP,l));disc.quaternion.copy(E(Math.PI/2-.12,0,0)).slerp(q0.identity(),ss(l*1.15))}
    if(t>1.2)once('s',slide);if(t>2.42)once('l',()=>noise(.09,220,1,.5,'lowpass'));
    armL=mix(.05,.12,seg(t,2.1,2.45))-.12*seg(t,2.95,3.15);armA=mix(REST,angAt(.141),seg(t,2.45,2.97));
    if(t>3.1)once('n',()=>{thud();crackle(1.6)});
@@ -377,9 +394,9 @@ function step3(dt){clock+=dt;intro+=dt;
    const mid=p.clone().add(new T.Vector3(0,SZ/2,-.001).applyQuaternion(q));disc.position.copy(bez(onP,mid.clone().add(new T.Vector3(.4,.02,0)),mid,l));disc.quaternion.copy(q0.identity()).slerp(q.clone().multiply(E(Math.PI/2,0,0)),ss(l*1.9));disc.visible=l<.99;if(l>.6)once('s',slide);if(d>.6)once('f',flick);
    if(t>=1.42){mode='browse';play=-1;disc.visible=false;if(queue===null&&inRec()){ours=true;history.back()}else url(shelf.id);if(queue!==null&&queue<0){sweep={t:clock,a:pos,to:-1-queue};queue=null}else if(queue!==null)goal=queue;else if(tabTo!==null)goal=tabTo;tabTo=null;label()}}
  }
- follow();waiting(dt);
+ upload();follow();waiting(dt);
  // platter
- const run=(mode==='pull'&&t>2.35)||playing&&!scr;spinV+=((run?1:0)*3.49-spinV)*Math.min(1,dt*(run?2.2:3.2));spin-=spinV*dt;plat.rotation.y=spin;spinG.rotation.y=disc.visible&&(mode==='play'||mode==='pull'&&t>2.46)?spin:0;
+ const run=(mode==='pull'&&t>2.35)||playing&&!scr;spinV+=((run?1:0)*3.49-spinV)*Math.min(1,dt*(run?2.2:3.2));spin-=spinV*dt;plat.rotation.y=spin;if(!disc.visible||mode==='pull'&&t<=2.46){dOff=-spin;spinG.rotation.y=0}else if(mode==='play'||mode==='pull')spinG.rotation.y=spin+dOff;
  arm.rotation.y=-armA;lift.rotation.z=armL+DOWN;mat.visible=!(mode==='play'||mode==='pull'&&t>2.4);led.material.color.setRGB(spinV>.3?2.2:.25,spinV>.3?.08:.01,.02);cap.position.y=.004-.002*(mode==='play'&&!paused?1:0);
  wires(dt,playing);
  rest(mode==='play'&&!paused&&!scr&&clock-act>3.2);if(mode==='play'&&v.duration)$('prog').style.transform=`scaleX(${v.currentTime/v.duration})`;tag();if(mode!=='browse')bar();
@@ -393,8 +410,8 @@ const BEAM=1.05;let flow=0;function wires(dt,playing){const live=mode==='play'&&
  EN.eT.value+=dt*(playing?.75+kick*.9:feed?.75:.6)*(paused?0:1);EN.eK.value=paused?0:kick;
  const arrived=EN.eF.value>=1&&EN.eB.value<1&&v.readyState>1,g=live&&arrived?(paused?.55:1):0;wall+=(g-wall)*(calm?1:1-Math.exp(-dt*(g>wall?5:6)));if(wall<.004&&!g)wall=0;const fk=lamp(dt);PJ.draw(live&&v.readyState>1?vt:null,dt,wall*(1+(fk-1)*.22));bn+=((near?0:1)-bn)*(calm?1:Math.min(1,dt*3));BU.bI.value=wall*wall*bn*fk*BEAM;beam.visible=BU.bI.value>.004;
  const a=avg();glow.color.lerp(a,calm?1:Math.min(1,dt*7));glow.intensity=wall*1.5;PU.pA.value.copy(glow.color);lens.material.color.copy(glow.color).multiplyScalar(wall*6).addScalar(.01+wall*.5);lampLed.material.color.setRGB(flow?.1:.35,flow?1.6:.02,flow?.5:.02)}
-// shadows are redrawn while things move. While a video plays they are left alone, so no video frame is late
-function render(){R.shadowMap.needsUpdate=mode!=='play'||clock-t0<.6;fx.render()}
+// shadows are redrawn only while something moves
+function render(){if(mode==='pull'||mode==='back'||fold%1)shift=2;R.shadowMap.needsUpdate=mode==='play'?clock-t0<.6:shift>0;shift--;fx.render()}
 
 /* ---------- input ---------- */
 const el=R.domElement,ray=new T.Raycaster(),m2=new T.Vector2();
@@ -407,7 +424,7 @@ addEventListener('wheel',e=>{if(e.ctrlKey)return;if(e.target.closest?.('#arts'))
 const angle=e=>{const h=ray;m2.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);h.setFromCamera(m2,cam);const p=new T.Vector3();if(!h.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-(Y0+TOP+.02)),p))return 0;return Math.atan2(p.z-tt.position.z,p.x-tt.position.x-PX)};
 el.addEventListener('pointerdown',e=>{if(e.button)return;moved=false;point(-1);const h=hold?null:hit(e);drag={x:e.clientX,y:e.clientY,g:goal,p:0,v:0,t:e.timeStamp,h};if(h?.disc&&mode==='play'&&ALBUMS[play].v)drag.a=angle(e);el.setPointerCapture?.(e.pointerId)});
 el.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;
- if(!drag){const h=hit(e);point(mode==='browse'&&h?.sleeve!==undefined&&e.pointerType!=='touch'?h.sleeve:-1);el.style.cursor=h&&(h.sleeve!==undefined||h.btn||h.disc||h.card||h.pic)?'pointer':mode==='browse'?'grab':'default';return}
+ if(!drag){if(pos!==goal||sweep||mode==='pull'||mode==='back'){point(-1);return}const h=hit(e);point(mode==='browse'&&h?.sleeve!==undefined&&e.pointerType!=='touch'?h.sleeve:-1);el.style.cursor=h&&(h.sleeve!==undefined||h.btn||h.disc||h.card||h.pic)?'pointer':mode==='browse'?'grab':'default';return}
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,m=Math.abs(dx)>Math.abs(dy)?-dx:dy;if(!moved&&Math.abs(m)<7)return;moved=true;
  if(drag.a!==undefined){ // hold the record and turn it, the video follows
   if(!scr){scr={on:!paused};v.pause()}let a=angle(e),d=a-drag.a;d=Math.atan2(Math.sin(d),Math.cos(d));drag.a=a;spin-=d;spinV=0;if(v.duration&&!v.seeking)v.currentTime=((v.currentTime+d/3.49)%v.duration+v.duration)%v.duration;if(Math.abs(d)>.03)noise(.05,700+Math.abs(d)*4000,1.2,.14);return}
@@ -428,15 +445,19 @@ addEventListener('resize',size);document.addEventListener('visibilitychange',()=
 
 /* ---------- go ---------- */
 let fresh=false,drawn=0;const perFrame='requestVideoFrameCallback'in v;if(perFrame){const f=()=>{fresh=true;v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}
-{const i=ALBUMS.findIndex(a=>a.k===HASH);cur=pos=goal=i<0?shelf.at:i}{const s=shelf;shelf=null;list(s)}size();label();bump();if(!small)soon(cur,2500);if(calm||HASH==='still')intro=3;step3(.016);
-if(HASH!=='still'&&HASH!=='sharp'){let last=performance.now(),sum=0,cnt=0,before=0,held=false,crawl=0,half=false;R.setAnimationLoop(n=>{if(n-last<11)return;const raw=n-last,dt=Math.min(.05,raw/1000);last=n;
+{const i=ALBUMS.findIndex(a=>a.k===HASH);cur=pos=goal=i<0?shelf.at:i}{const s=shelf;shelf=null;list(s)}size();label();intro=7;{const[p,t,f=44]=want3(),a=innerWidth/innerHeight;C.p.copy(!port()&&a<1.5?t.clone().add(p.sub(t).multiplyScalar(1.5/a)):p);C.t.copy(t);cam.fov=f;hf=port()?.25:.17;size()}
+// everything that shows up later is drawn once now, behind the picture, so nothing has to be prepared in the middle of a move
+for(const t of covers){R.initTexture(t);await nap()}step3(.016);step3(.5);disc.visible=beam.visible=true;R.shadowMap.needsUpdate=true;fx.render();PJ.draw(covers[cur],.016,1);PU.pK.value=0;PJ.reset();await nap();disc.visible=beam.visible=false;shift=2;render();
+if(document.prerendering)await new Promise(r=>document.addEventListener('prerenderingchange',r,{once:true}));
+if(!small)soon(cur,2500);
+if(HASH!=='still'&&HASH!=='sharp'){let last=performance.now(),cap=0,resize=0,sum=0,cnt=0,before=0,held=false,crawl=0,half=false;R.setAnimationLoop(n=>{if(n-last<cap)return;const raw=n-last,dt=Math.min(.05,raw/1000);last=n;
  // a computer with no graphics chip gets the simple version instead
  crawl=raw>450?crawl+1:0;if(crawl>7&&mode==='browse')return location.replace('flat.html'+location.hash);
  // drop the resolution a little on machines that can't keep up, unless that turns out not to help
- if(raw<250&&intro>3&&!held){sum+=raw;if(++cnt>=90){const m=sum/cnt;sum=cnt=0;if(m>21){if(quality<1&&m>before*.93){quality+=.13;held=true;size()}else if(quality>.6){before=m;quality-=.13;size()}}}}
+ if(raw<60&&!held&&mode!=='play'){sum+=raw;if(++cnt>=90){const m=sum/cnt;sum=cnt=0;if(m>9.5&&m<15)cap=11;if(m>21){if(quality<1&&m>before*.93){quality+=.13;held=true;resize=1}else if(quality>.6){before=m;quality-=.13;resize=1}}}}if(resize&&mode==='browse'&&pos===goal){resize=0;size()}
  step3(dt);
  // once a video is running and nobody is moving, the room is drawn exactly once per video frame, so the two never fight over the graphics chip
  if(perFrame&&mode==='play'&&!paused&&!v.paused&&clock-t0>2.5&&clock-act>1&&clock-pushT>3.5){if(fresh||n-drawn>90){fresh=false;drawn=n;render()}return}
  if(mode!=='browse'||sweep||intro<6||clock-act<3||pos!==goal||(half=!half)){drawn=n;render()}})}
-else Object.assign(window,{kept,step3,render,pick,shuffle,browse,back,V:v,put:o=>{if('near'in o)near=o.near},shot:(p,t,f)=>{cam.position.set(...p);cam.lookAt(...t);cam.fov=f||cam.fov;cam.updateProjectionMatrix();fx.render()},info:()=>R.info.render,tab:i=>tab(SHELVES[i]),go:i=>point(i),st:()=>({eF:EN.eF.value,eB:EN.eB.value,pal:colors(Math.max(0,play)).map(c=>c.getHexString()),idle,tip,wall,beam:BU.bI.value,lit,shelf:shelf.id,n:N,mode,cur,play,pos,clock,armA,REST})});
-$('load').classList.add('done');window.ready=1;
+else Object.assign(window,{kept,step3,render,pick,shuffle,browse,back,V:v,put:o=>{if('near'in o)near=o.near},shot:(p,t,f)=>{cam.clearViewOffset();cam.position.set(...p);cam.lookAt(...t);cam.fov=f||cam.fov;cam.updateProjectionMatrix();fx.render()},info:()=>R.info.render,tab:i=>tab(SHELVES[i]),go:i=>point(i),st:()=>({eF:EN.eF.value,eB:EN.eB.value,pal:colors(Math.max(0,play)).map(c=>c.getHexString()),idle,tip,wall,beam:BU.bI.value,lit,shelf:shelf.id,n:N,mode,cur,play,pos,clock,armA,REST})});
+early.gone=true;$('still').classList.add('done');setTimeout(()=>$('still').remove(),900);if(early.pick>=0)pick(early.pick);window.ready=1;
