@@ -6,6 +6,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import {tracks} from './data.js';
+import {light} from './light.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 import {SHELVES,firstShelf,line} from './albums.js';
@@ -23,7 +24,7 @@ R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFSoft
 const S=new T.Scene(),cam=new T.PerspectiveCamera(44,1,.03,30);S.background=new T.Color(0x0b0b0b);
 const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}),fx=new EffectComposer(R,rt);
 fx.addPass(new RenderPass(S,cam));
-const bloom=new UnrealBloomPass(new T.Vector2(4,4),.13,.35,1.0);if(small){const z=bloom.setSize.bind(bloom);bloom.setSize=(w,h)=>z(w/2,h/2)}fx.addPass(bloom);fx.addPass(new OutputPass());
+const bloom=new UnrealBloomPass(new T.Vector2(4,4),.13,.35,1.0);{const z=bloom.setSize.bind(bloom);bloom.setSize=(w,h)=>z(w/2,h/2)}fx.addPass(bloom);fx.addPass(new OutputPass());
 
 /* ---------- loading ---------- */
 let got=0,want=1;const bump=()=>{$('lr').setAttribute('width',664*clamp(++got/want))};
@@ -245,7 +246,7 @@ const FLIP=new T.Quaternion(0,1,0,0),q0=new T.Quaternion(),E=(x,y,z)=>new T.Quat
 const mid=(row,b)=>b&&row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'});
 function label(){stir();sharp();const a=ALBUMS[cur],o=mode!=='browse',on=mode==='play';if(a.sh!==shelf&&(o||!sweep&&Math.abs(goal-pos)<1.2))list(a.sh);
  document.body.classList.toggle('close',o&&near);
- if(o!==document.body.classList.contains('near'))rowAt=-1;document.body.classList.toggle('near',o);document.body.classList.toggle('playing',on);$('pick').hidden=o&&near;$('now').hidden=!o;$('kick').textContent=[a.by||a.sh.name,a.s,a.n].filter(Boolean).join(' · ');$('title').textContent=a.t;if(o&&$('art').dataset.k!==a.k){$('art').dataset.k=a.k;$('art').src='s-'+a.k+'.jpg'}
+ if(o!==document.body.classList.contains('near'))rowAt=-1;document.body.classList.toggle('near',o);document.body.classList.toggle('playing',on);$('pick').hidden=o&&near;$('now').hidden=!o;if($('out')){$('outT').textContent=o?'Records':'Home page';$('out').setAttribute('aria-label',o?'Back to the records':'Back to the home page')}$('kick').textContent=[a.by||a.sh.name,a.s,a.n].filter(Boolean).join(' · ');$('title').textContent=a.t;if(o&&$('art').dataset.k!==a.k){$('art').dataset.k=a.k;$('art').src='s-'+a.k+'.jpg'}
  for(const b of['prev','next','pp','zoom','seek','shuf2'])$(b).disabled=!on;const say=(b,t)=>{$(b).title=t;$(b).setAttribute('aria-label',t)};say('pp',paused?'Play':'Pause');say('zoom',near?'Step back':'Get closer');for(const[k,h]of[['ipause',paused],['iplay',!paused],['iin',near],['iout',!near]])$(k).toggleAttribute('hidden',h);
  CB.forEach((b,i)=>b.setAttribute('aria-current',i===cur));tall()}
 const tall=()=>{const h=$('hud').offsetHeight;if(hudH!==h){hudH=h;hudT=1}};
@@ -253,7 +254,7 @@ let hudH=0,hudT=0,hudY=0,hf=.2;
 // point at a record, in the row of covers or in the crate: it rises, and its name comes up
 function point(i){if(tip===i)return;tip=i;stir();sleeves.forEach(s=>s.hov=mode==='browse'&&s.i===i?1:0);CB.forEach((b,j)=>b.classList.toggle('h',j===i));if(i>=0)soon(i,220);$('tag').hidden=i<0;if(i>=0)$('tag').firstChild.lastChild.textContent=ALBUMS[i].t}
 function tag(){if($('tag').hidden||tip<0)return;if(mode!=='browse')return point(-1);sleeves[tip].g.updateMatrixWorld();cam.updateMatrixWorld();const p=new T.Vector3(0,SZ,0).applyMatrix4(sleeves[tip].g.matrixWorld).project(cam),x=(p.x+1)/2*innerWidth,w=$('tag').firstChild.offsetWidth;$('tag').style.left=x+'px';$('tag').style.top=(1-p.y)/2*innerHeight+'px';$('tag').firstChild.style.transform=`translateX(${clamp(x-w/2,16,innerWidth-16-w)-x}px)`}
-const url=h=>{try{history.replaceState(null,'','#'+(HASH==='still'||HASH==='sharp'?HASH:h))}catch{}};
+const url=h=>{try{history.replaceState(history.state,'','#'+(HASH==='still'||HASH==='sharp'?HASH:h))}catch{}};
 // the artist list: scroll it, drag it, use the up and down keys or press a name. It turns by itself as you go through the albums
 const dial=$('arts'),names=[...SHELVES].map(s=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>{if(!dd?.on)tab(s)};dial.append(b);return b});
 function turn(){const c=SHELVES.indexOf(shelf),h=innerWidth<=768||innerHeight<=500?34:38;names.forEach((b,j)=>{const d=j-c,q=Math.abs(d);b.style.transform=`translateY(${Math.sign(d)*(q>1?h+(q-1)*h*.86:q*h)}px) scale(${[1,.7,.58][Math.min(q,2)]})`;b.style.opacity=[1,.62,.4,0][Math.min(q,3)];b.style.pointerEvents=q>2?'none':'';b.tabIndex=q>2?-1:0;b.setAttribute('aria-current',!d)})}
@@ -302,7 +303,12 @@ let dry=0;function waiting(dt){const w=mode==='play'&&!paused&&!!ALBUMS[play].v&
  if(o){$('wait').textContent=failed?'This video could not load':'Loading the video';const p=PIC.clone().setZ(WB).project(cam);$('wait').style.left=(p.x+1)*50+'%';$('wait').style.top=(1-p.y)*50+'%'}
  if(mode==='play'&&v.currentTime>4&&whole()&&!ask2){ask2=1;soon((play+1)%N,0)}if(mode!=='play')ask2=0}let ask2=0;
 function pick(i){used=true;if(mode==='browse'){prime(i);sweep=null;goal=i;queue=i}else if(i!==play){prime(i);queue=i;back()}}
-function start(i){queue=null;pushed=false;play=i;cur=i;PJ.reset();point(-1);mode='pull';t0=clock;labM.map=covers[i];back2(sleeves[i]);labM.needsUpdate=true;sleeves[i].pull=null;slide();label();done={}}
+// ways out. A record that comes out gets its own step in the browser's history, so Back puts it away; Back again leaves the page
+let ours=false;const inRec=()=>!!history.state?.rec;
+function leave(){queue=null;tabTo=null;if(mode==='browse'){sweep=null;home()}else back()}
+function home(){let h=0;try{h=sessionStorage.getItem('dives-home');sessionStorage.setItem('dives-back','1')}catch{}if(h&&history.length>1)history.back();else location.href='../#album-dives'}
+addEventListener('popstate',()=>{if(ours){ours=false;url(shelf.id);return}if(!inRec()){if(mode!=='browse'){queue=null;back()}else sweep=queue=null}else if(mode==='browse'){const i=ALBUMS.findIndex(a=>a.k===location.hash.slice(1));if(i>=0)pick(i)}});
+function start(i){if(!inRec())try{history.pushState({rec:1},'')}catch{}queue=null;pushed=false;play=i;cur=i;PJ.reset();point(-1);mode='pull';t0=clock;labM.map=covers[i];back2(sleeves[i]);labM.needsUpdate=true;sleeves[i].pull=null;slide();label();done={}}
 function back(){if(mode!=='play'&&mode!=='pull')return;if(mode==='pull'&&clock-t0<3.1)return void(want2=true);mode='back';t0=clock;near=false;v.pause();paused=false;done={};label()}
 let done={},want2=false;const once=(k,f)=>{if(!done[k]){done[k]=1;f()}};
 const zoom=o=>{pushed=true;near=o;if(o)pushT=clock;label()};
@@ -327,7 +333,7 @@ function frameCam(dt){let[p,t,f=44]=want3();const a=innerWidth/innerHeight;if(!p
  if(hudT){const h=idle?0:hudH;hudY+=(h-hudY)*(calm?1:Math.min(1,dt*(idle?1.6:5)));if(Math.abs(h-hudY)<.5){hudY=h;hudT=0}offs()}px+=(mx-px)*Math.min(1,dt*3);py+=(my-py)*Math.min(1,dt*3);
  const s=near?.012:calm?0:.045;cam.position.set(C.p.x+px*s,C.p.y-py*s*.6,C.p.z);cam.lookAt(C.t)}
 let quality=1,act=0;const stir=()=>{act=clock};addEventListener('pointerdown',()=>{hold=idle},{capture:true});for(const k of['pointermove','pointerdown','pointerup','wheel','keydown','click','resize'])addEventListener(k,stir,{capture:true,passive:true});
-function size(){layout();turn();ends();rowAt=-1;const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,small?2.5:2)*quality;R.setPixelRatio(d);R.setSize(w,h,false);fx.setPixelRatio(d);fx.setSize(w,h);cam.aspect=w/h;tall();hudY=hudH;offs()}
+function size(){layout();turn();ends();rowAt=-1;const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,small?2:1.6)*quality;R.setPixelRatio(d);R.setSize(w,h,false);fx.setPixelRatio(d);fx.setSize(w,h);cam.aspect=w/h;tall();hudY=hudH;offs()}
 function offs(){const w=innerWidth,h=innerHeight;cam.setViewOffset(w,h,0,Math.round(hudY*hf),w,h);cam.updateProjectionMatrix()}
 
 /* ---------- animation ---------- */
@@ -369,7 +375,7 @@ function step3(dt){clock+=dt;intro+=dt;
    armL=.12*seg(t,0,.2)-.07*seg(t,.6,.8);armA+=(REST-armA)*Math.min(1,dt*7);
    const d=seg(t,.95,1.4),l=seg(t,.3,.92),p=t<.95?h.p.clone().add(up).lerp(top,seg(t,0,.5)):top.clone().lerp(h.p,d),q=h.q;s.g.position.copy(p);s.g.quaternion.copy(q);
    const mid=p.clone().add(new T.Vector3(0,SZ/2,-.001).applyQuaternion(q));disc.position.copy(bez(onP,mid.clone().add(new T.Vector3(.4,.02,0)),mid,l));disc.quaternion.copy(q0.identity()).slerp(q.clone().multiply(E(Math.PI/2,0,0)),ss(l*1.9));disc.visible=l<.99;if(l>.6)once('s',slide);if(d>.6)once('f',flick);
-   if(t>=1.42){mode='browse';play=-1;disc.visible=false;url(shelf.id);if(queue!==null&&queue<0){sweep={t:clock,a:pos,to:-1-queue};queue=null}else if(queue!==null)goal=queue;else if(tabTo!==null)goal=tabTo;tabTo=null;label()}}
+   if(t>=1.42){mode='browse';play=-1;disc.visible=false;if(queue===null&&inRec()){ours=true;history.back()}else url(shelf.id);if(queue!==null&&queue<0){sweep={t:clock,a:pos,to:-1-queue};queue=null}else if(queue!==null)goal=queue;else if(tabTo!==null)goal=tabTo;tabTo=null;label()}}
  }
  follow();waiting(dt);
  // platter
@@ -379,14 +385,16 @@ function step3(dt){clock+=dt;intro+=dt;
  rest(mode==='play'&&!paused&&!scr&&clock-act>3.2);if(mode==='play'&&v.duration)$('prog').style.transform=`scaleX(${v.currentTime/v.duration})`;tag();if(mode!=='browse')bar();
  frameCam(dt)}
 // the needle goes down, light runs to the projector, and the picture comes on
-const avg=(()=>{const c=document.createElement('canvas');c.width=c.height=6;const g=c.getContext('2d',{willReadFrequently:true}),o=new T.Color(0);let n=0;return()=>{if(n++%8===0&&v.readyState>1)try{g.drawImage(v,0,0,6,6);const d=g.getImageData(0,0,6,6).data;let r=0,q=0,b=0;for(let i=0;i<144;i+=4){r+=(d[i]/255)**2.2;q+=(d[i+1]/255)**2.2;b+=(d[i+2]/255)**2.2}o.setRGB(r/36,q/36,b/36)}catch{}return o}})();
+// how bright the picture is right now comes from a list made ahead of time: reading it off the video stalls the graphics chip and drops frames
+const avgC=new T.Color(0),avg=()=>{const l=play>=0&&light[ALBUMS[play].k];if(l&&v.readyState>1){const n=l.length/3-1,t=clamp(v.currentTime*5-.5,0,n),i=Math.floor(t),j=Math.min(n,i+1),f=t-i,g=q=>mix((l[i*3+q]/99)**2,(l[j*3+q]/99)**2,f);avgC.setRGB(g(0),g(1),g(2))}return avgC};
 const BEAM=1.05;let flow=0;function wires(dt,playing){const live=mode==='play'&&!!ALBUMS[play].v,feed=live||mode==='pull'&&clock-t0>3.05;
  if(feed&&!flow){flow=1;EN.eF.value=EN.eB.value=0;colors(play).forEach((c,i)=>EN['c'+i].value.copy(c))}if(!feed)flow=0;
  EN.eF.value=calm&&feed?1.2:Math.min(1.2,EN.eF.value+dt*2.1);if(!feed)EN.eB.value=calm?1.3:Math.min(1.3,EN.eB.value+dt*2.4);
  EN.eT.value+=dt*(playing?.75+kick*.9:feed?.75:.6)*(paused?0:1);EN.eK.value=paused?0:kick;
  const arrived=EN.eF.value>=1&&EN.eB.value<1&&v.readyState>1,g=live&&arrived?(paused?.55:1):0;wall+=(g-wall)*(calm?1:1-Math.exp(-dt*(g>wall?5:6)));if(wall<.004&&!g)wall=0;const fk=lamp(dt);PJ.draw(live&&v.readyState>1?vt:null,dt,wall*(1+(fk-1)*.22));bn+=((near?0:1)-bn)*(calm?1:Math.min(1,dt*3));BU.bI.value=wall*wall*bn*fk*BEAM;beam.visible=BU.bI.value>.004;
  const a=avg();glow.color.lerp(a,calm?1:Math.min(1,dt*7));glow.intensity=wall*1.5;PU.pA.value.copy(glow.color);lens.material.color.copy(glow.color).multiplyScalar(wall*6).addScalar(.01+wall*.5);lampLed.material.color.setRGB(flow?.1:.35,flow?1.6:.02,flow?.5:.02)}
-let fr=0;function render(){R.shadowMap.needsUpdate=mode!=='play'||clock-t0<.6||fr++%20===0;fx.render()}
+// shadows are redrawn while things move. While a video plays they are left alone, so no video frame is late
+function render(){R.shadowMap.needsUpdate=mode!=='play'||clock-t0<.6;fx.render()}
 
 /* ---------- input ---------- */
 const el=R.domElement,ray=new T.Raycaster(),m2=new T.Vector2();
@@ -409,22 +417,22 @@ const up=e=>{if(!drag)return;const d=drag;drag=null;if(scr){const o=scr.on;scr=n
  const h=d.h;if(!h)return;if(h.card)return tab(h.card);if(h.sleeve!==undefined)mode==='browse'?pick(h.sleeve):h.sleeve===play&&mode==='play'&&(queue=null,back());else if(h.pic)zoom(!near);else if(h.btn||h.disc)mode==='browse'?pick(cur):toggle()};
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('shuf').onclick=$('shuf2').onclick=shuffle;$('pp').onclick=toggle;$('zoom').onclick=()=>zoom(!near);
-$('go').onclick=()=>{queue=null;back()};$('vol').oninput=()=>{v.volume=vol();$('vol').style.setProperty('--v',vol()*100+'%')};
+$('go').onclick=leave;if($('out'))$('out').onclick=e=>{e.preventDefault();leave()};$('vol').oninput=()=>{v.volume=vol();$('vol').style.setProperty('--v',vol()*100+'%')};
 let sk=false;$('seek').oninput=()=>{sk=true;stir();if(v.duration){skT=Math.min(v.duration-.1,$('seek').value/1000*v.duration);if(can(skT))v.currentTime=skT}bar()};$('seek').onchange=()=>{if(v.duration&&!can(skT))return jump(skT);sk=false};
 // where the host can't jump inside a video, take the whole file first and jump in that
 let skT=0;const can=t=>v.src.startsWith('blob:')||v.seekable.length>0&&v.seekable.end(v.seekable.length-1)>=t-.2;
 function jump(t){const k=v.dataset.k;fetchV(k).then(u=>{if(!u||v.dataset.k!==k||mode!=='play'){sk=false;return}v.src=u;v.addEventListener('loadedmetadata',()=>{v.currentTime=t;sk=false;if(!paused)roll()},{once:true})})}
 function bar(){const d=v.duration||0,t=mode==='play'?v.currentTime:0,m=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`,q=d?t/d:0;if(!sk)$('seek').value=q*1000;$('seek').style.setProperty('--v',(sk?$('seek').value/10:q*100)+'%');const a=m(t),b=m(d);if($('t0').textContent!==a){$('t0').textContent=a;$('seek').setAttribute('aria-valuetext',a+' of '+b)}if($('t1').textContent!==b)$('t1').textContent=b}
-addEventListener('keydown',e=>{if(e.target.type==='range'||e.metaKey||e.ctrlKey||e.target.closest?.('dialog,select'))return;const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];if(d){e.preventDefault();mode==='browse'&&e.key[5]!=='L'&&e.key[5]!=='R'?artist(d):step(d)}else if(e.key==='Escape'){if(near)zoom(false);else{queue=null;back()}}else if(e.key==='Enter'&&e.target===el)pick(cur);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();mode==='play'?toggle():pick(cur)}});
+addEventListener('keydown',e=>{if(e.target.type==='range'||e.metaKey||e.ctrlKey||e.target.closest?.('dialog,select'))return;const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];if(d){e.preventDefault();mode==='browse'&&e.key[5]!=='L'&&e.key[5]!=='R'?artist(d):step(d)}else if(e.key==='Escape'){e.preventDefault();if(mode==='browse')leave();else if(near)zoom(false);else leave()}else if(e.key==='Enter'&&e.target===el)pick(cur);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();mode==='play'?toggle():pick(cur)}});
 addEventListener('resize',size);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play'&&!paused)toggle();}});
 
 /* ---------- go ---------- */
 {const i=ALBUMS.findIndex(a=>a.k===HASH);cur=pos=goal=i<0?shelf.at:i}{const s=shelf;shelf=null;list(s)}size();label();bump();if(!small)soon(cur,2500);if(calm||HASH==='still')intro=3;step3(.016);
-if(HASH!=='still'&&HASH!=='sharp'){let last=performance.now(),slow=0,crawl=0,half=false;R.setAnimationLoop(n=>{const raw=n-last,dt=Math.min(.05,raw/1000);last=n;
+if(HASH!=='still'&&HASH!=='sharp'){let last=performance.now(),sum=0,cnt=0,before=0,held=false,crawl=0,half=false;R.setAnimationLoop(n=>{if(n-last<11)return;const raw=n-last,dt=Math.min(.05,raw/1000);last=n;
  // a computer with no graphics chip gets the simple version instead
  crawl=raw>450?crawl+1:0;if(crawl>7&&mode==='browse')return location.replace('flat.html'+location.hash);
- // drop the resolution a little on machines that can't keep up
- if(raw<250)slow=slow*.97+raw*.03;if(slow>34&&intro>3&&quality>.7){quality-=.15;slow=16;size()}
+ // drop the resolution a little on machines that can't keep up, unless that turns out not to help
+ if(raw<250&&intro>3&&!held){sum+=raw;if(++cnt>=90){const m=sum/cnt;sum=cnt=0;if(m>21){if(quality<1&&m>before*.93){quality+=.13;held=true;size()}else if(quality>.6){before=m;quality-=.13;size()}}}}
  step3(dt);if(mode!=='browse'||sweep||intro<6||clock-act<3||pos!==goal||(half=!half))render()})}
 else Object.assign(window,{kept,step3,render,pick,shuffle,browse,back,V:v,put:o=>{if('near'in o)near=o.near},shot:(p,t,f)=>{cam.position.set(...p);cam.lookAt(...t);cam.fov=f||cam.fov;cam.updateProjectionMatrix();fx.render()},info:()=>R.info.render,tab:i=>tab(SHELVES[i]),go:i=>point(i),st:()=>({eF:EN.eF.value,eB:EN.eB.value,pal:colors(Math.max(0,play)).map(c=>c.getHexString()),idle,tip,wall,beam:BU.bI.value,lit,shelf:shelf.id,n:N,mode,cur,play,pos,clock,armA,REST})});
 $('load').classList.add('done');window.ready=1;

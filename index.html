@@ -1772,7 +1772,7 @@ footer p { font-size: 0.65rem; font-family: 'Archivo', sans-serif; font-style: n
 </section>
 
 <!-- ALBUM DIVES: the record box and projector, filmed from the 3D scene in records/. The page scrolls past it; only the button goes in -->
-<section class="m-dives" aria-label="Album dives">
+<section class="m-dives" id="album-dives" aria-label="Album dives">
   <div class="m-dives-s"><div class="m-dives-i">
     <picture><source media="(max-aspect-ratio:1/1)" srcset="thumbs/dives-tall.jpg?v=4"><img src="thumbs/dives-wide.jpg?v=4" width="1920" height="1366" alt="A crate of records, a record player and a projector showing the Berdevision bird in white on the wall" loading="lazy" decoding="async"></picture>
     <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -1781,6 +1781,10 @@ footer p { font-size: 0.65rem; font-family: 'Archivo', sans-serif; font-style: n
 </section>
 <script>(()=>{const s=document.querySelector('.m-dives'),v=s.querySelector('video'),q=matchMedia('(max-aspect-ratio:1/1)');
 new IntersectionObserver(e=>document.documentElement.classList.toggle('m-room',e[e.length-1].isIntersecting),{rootMargin:'0px 0px -12% 0px'}).observe(s);
+// coming back out of the album dives lands on this spot again, where it was on the screen
+{const S=sessionStorage;s.querySelector('.m-dives-b').addEventListener('click',()=>{try{S.setItem('dives-home',Math.round(s.getBoundingClientRect().top)||1)}catch{}});
+const back=e=>{try{const y0=S.getItem('dives-home');if(!S.getItem('dives-back')&&location.hash!=='#album-dives'&&!(y0!==null&&(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')))return void S.removeItem('dives-home');const y=S.getItem('dives-home');S.removeItem('dives-back');S.removeItem('dives-home');let n=0,stop=false;for(const k of['wheel','touchstart','keydown','mousedown'])addEventListener(k,()=>{stop=true},{once:true,passive:true});
+(function go(){if(stop||n++>24)return;const r=s.getBoundingClientRect(),t=y!==null?+y:(innerHeight-r.height)/2;if(Math.abs(r.top-t)>2)scrollTo({top:scrollY+r.top-t,behavior:'instant'});setTimeout(go,100)})()}catch{}};addEventListener('pageshow',back)}
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData)return;let on=false;
 const src=()=>{const u='loops/dives-'+(q.matches?'tall':'wide')+'.mp4?v=4';if(v.getAttribute('src')!==u){v.classList.remove('on');v.src=u}};
 v.addEventListener('playing',()=>v.classList.add('on'));q.addEventListener('change',()=>{if(v.src){src();if(on)v.play().catch(()=>{})}});
