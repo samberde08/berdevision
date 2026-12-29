@@ -796,3 +796,15 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 /* Records: link to the 3D record store, beside Work */
 nav .nav-links a.nav-rec { margin-left:1.7rem !important; }
 @media (max-width:768px){ nav .nav-links a.nav-rec { margin-left:.7rem !important; } }
+
+/* Album dives: its own section under the projects, opens records/ */
+.m-dives { max-width:1180px; margin:5rem auto 4.5rem; padding:0 3rem; }
+.m-dives a { position:relative; display:block; overflow:hidden; border-radius:3px; color:#fff; text-decoration:none; background:#0b0b0b; }
+.m-dives video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+.m-dives a::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 45%, rgba(0,0,0,.78)); }
+.m-dives-t { position:absolute; z-index:1; left:2.2rem; right:2.2rem; bottom:2rem; display:grid; grid-template-columns:1fr auto; align-items:end; gap:.5rem 2rem; font-family:'Archivo',sans-serif; }
+.m-dives-t strong { grid-column:1; font-weight:600; font-size:clamp(1.9rem,4vw,3.2rem); line-height:1; letter-spacing:-.025em; }
+.m-dives-t span { grid-column:1; font-size:1rem; line-height:1.35; }
+.m-dives-t em { grid-column:2; grid-row:1 / 3; font-style:normal; font-weight:600; font-size:1rem; padding:.85rem 1.5rem; border-radius:99px; background:#fff; color:#0b0b0b; white-space:nowrap; }
+.m-dives a:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+@media (max-width:768px){ .m-dives { margin:3rem auto; padding:0 1.25rem; } .m-dives video { aspect-ratio:4/5; } .m-dives-t { left:1.25rem; right:1.25rem; bottom:1.4rem; grid-template-columns:1fr; gap:.6rem; } .m-dives-t em { grid-column:1; grid-row:auto; justify-self:start; margin-top:.5rem; } }
