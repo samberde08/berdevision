@@ -63,6 +63,6 @@ const all=[
   {k:'tlop',t:'The Life of Pablo'},
   {k:'ksg',t:'KIDS SEE GHOSTS',by:'Kanye West & Kid Cudi'}]}];
 export const SHELVES=all.filter(s=>s.on!==false).map(s=>({...s,a:s.a.filter(a=>a.v)})).filter(s=>s.a.length);
-export const firstShelf=()=>SHELVES.find(s=>s.id===location.hash.slice(1))||SHELVES[0];
+export const firstShelf=()=>SHELVES.find(s=>{const h=location.hash.slice(1);return s.id===h||s.a.some(a=>a.k===h)})||SHELVES[0];
 // the line under the album title
 export const line=(a,open)=>[a.by,a.s&&'Song: '+a.s,a.n,!open&&'Scroll to flip through'].filter(Boolean).join('. ')+(a.by||a.s||a.n||!open?'.':'');

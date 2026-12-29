@@ -43,6 +43,20 @@ h2{font-size:clamp(24px,2.8vw,40px);line-height:1.05;font-weight:800;margin:0;le
 @media(max-width:768px){#top{top:82px;font-size:32px}}@media(max-height:660px){#top{top:84px;font-size:28px}}@media(max-height:500px){#top{display:none}}
 @media(max-width:1000px){#hud.on #prev,#hud.on #next,#hud.on #shuf{display:none}}
 @media(max-width:340px){header.nv nav{gap:.7rem}}
+/* one thin line for each record; the name comes up on a longer line */
+#arts{display:none}
+#strip{grid-column:1/-1;pointer-events:auto;cursor:pointer;touch-action:none;padding-top:34px;user-select:none;-webkit-user-select:none}
+#groups{display:flex;gap:22px}.gp{flex:1 1 0;display:flex;flex-direction:column-reverse}
+.gp button{align-self:flex-start;min-height:40px;padding:0;border:0;background:none;color:#ccc;font:500 16px Archivo,Arial,sans-serif;white-space:nowrap;cursor:pointer}.gp button:hover,.gp button[aria-pressed=true]{color:#fff}.gp button[aria-pressed=true]{font-weight:800}.gp button:hover{box-shadow:inset 0 -2px #fff}
+.ln{display:flex;height:30px;align-items:flex-end}.ln i{flex:1;height:100%;position:relative}
+.ln i:after{content:"";position:absolute;left:50%;bottom:0;width:2px;margin-left:-1px;height:16px;background:#fffa;transition:height .16s,background .16s}.ln i.on:after{height:26px;width:4px;margin-left:-2px;background:#fff}.ln i.h:after{height:100%;background:#fff}
+.nm{position:fixed;z-index:6;width:0;pointer-events:none}#tip b{text-align:center;padding:8px 8px 5px;background:#0b0b0bf2;border-radius:8px}#tip b span{display:block;padding:5px 4px 0}#tip img{display:block;width:112px;height:112px;margin:auto;border-radius:3px}.nm:before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:12px;background:#fff}.nm b{position:absolute;left:0;bottom:15px;font-weight:700;font-size:17px;line-height:1.2;white-space:nowrap;text-shadow:0 1px 10px #000,0 0 3px #000}
+#tag:before{height:20px;animation:gr .18s ease-out;transform-origin:bottom}#tag b{bottom:22px;padding:4px 10px;background:#0b0b0be6;border-radius:5px}@keyframes gr{from{transform:scaleY(0)}}
+#prog{position:fixed;z-index:6;left:0;right:0;bottom:0;height:3px;background:#fff;transform:scaleX(0);transform-origin:left;opacity:0;transition:opacity .5s}.playing #prog{opacity:.9}
+#hud,header.nv{transition:opacity .6s}header.nv:before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;background:linear-gradient(#000b,#0000);opacity:0;transition:opacity .6s}.playing header.nv:before{opacity:1}.idle :is(#hud,header.nv){opacity:0;pointer-events:none}.idle #hud *{pointer-events:none!important}.idle #stage canvas{cursor:none!important}.idle #prog{opacity:.35}
+@media(max-width:768px){#arts{display:flex}.gp button{display:none}#groups{gap:9px}#strip{padding-top:26px;padding-bottom:8px}.ln i:after{width:1.5px}.ln i.on:after{width:3px}}
+@media(max-height:500px){#strip{padding-top:4px}#tip img{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){#tag:before{animation:none}#hud,header.nv,.ln i:after{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 </head><body>
@@ -52,7 +66,8 @@ h2{font-size:clamp(24px,2.8vw,40px);line-height:1.05;font-weight:800;margin:0;le
 <h1 id="top">Album dives</h1>
 <div id="hud"><div aria-live="polite"><p id="kick">&nbsp;</p><h2 id="title">&nbsp;</h2><p id="sub">&nbsp;</p></div>
 <div class="b"><button id="prev" class="sq" aria-label="Previous album"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button><button id="next" class="sq" aria-label="Next album"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button><button id="shuf">Shuffle</button><button id="pp" hidden>Pause</button><button id="zoom" hidden>Watch up close</button><button id="go">Play it</button><label class="vol">Volume<input id="vol" type="range" min="0" max="1" step=".05" value=".8"></label></div>
-<div id="arts" role="group" aria-label="Artists"></div><div id="songs" role="group" aria-label="Albums"></div></div>
+<div id="arts" role="group" aria-label="Artists"></div><div id="strip" role="slider" tabindex="0" aria-label="Records in the crate" aria-valuemin="1"><div id="groups"></div></div></div>
+<div id="tip" class="nm" hidden aria-hidden="true"><b><img id="tipc" alt="" width="112" height="112"><span></span></b></div><div id="tag" class="nm" hidden aria-hidden="true"><b><span></span></b></div><div id="prog"></div>
 <div id="load"><div><svg viewBox="0 0 664 334" aria-hidden="true"><defs><clipPath id="lc"><rect id="lr" width="0" height="334"/></clipPath></defs><use href="#bird" fill="#333"/><use href="#bird" fill="#fff" clip-path="url(#lc)"/></svg><p id="lt">Loading the records</p></div></div>
 <script type="module" src="app.js" onerror="location.replace('flat.html')"></script>
 </body></html>
