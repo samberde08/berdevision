@@ -255,7 +255,7 @@ const FLIP=new T.Quaternion(0,1,0,0),q0=new T.Quaternion(),E=(x,y,z)=>new T.Quat
 const mid=(row,b)=>b&&row.scrollTo({left:b.offsetLeft-row.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'});
 function label(){stir();sharp();const a=ALBUMS[cur],o=mode!=='browse',on=mode==='play';if(a.sh!==shelf&&(o||!sweep&&Math.abs(goal-pos)<1.2))list(a.sh);
  document.body.classList.toggle('close',o&&near);
- if(o!==document.body.classList.contains('near'))rowAt=-1;document.body.classList.toggle('near',o);document.body.classList.toggle('playing',on);$('pick').hidden=o&&near;$('now').hidden=!o;if($('out')){$('outT').textContent=o?'Records':'Home page';$('out').setAttribute('aria-label',o?'Back to the records':'Back to the home page')}$('kick').textContent=[a.by||a.sh.name,a.s,a.n].filter(Boolean).join(' · ');$('title').textContent=a.t;if(o&&$('art').dataset.k!==a.k){$('art').dataset.k=a.k;$('art').src='s-'+a.k+'.jpg'}
+ if(o!==document.body.classList.contains('near'))rowAt=-1;document.body.classList.toggle('near',o);document.body.classList.toggle('playing',on);$('pick').hidden=o&&near;$('now').hidden=!o;$('kick').textContent=[a.by||a.sh.name,a.s,a.n].filter(Boolean).join(' · ');$('title').textContent=a.t;if(o&&$('art').dataset.k!==a.k){$('art').dataset.k=a.k;$('art').src='s-'+a.k+'.jpg'}
  for(const b of['prev','next','pp','zoom','seek','shuf2'])$(b).disabled=!on;const say=(b,t)=>{$(b).title=t;$(b).setAttribute('aria-label',t)};say('pp',paused?'Play':'Pause');say('zoom',near?'Step back':'Get closer');for(const[k,h]of[['ipause',paused],['iplay',!paused],['iin',near],['iout',!near]])$(k).toggleAttribute('hidden',h);
  CB.forEach((b,i)=>b.setAttribute('aria-current',i===cur));tall()}
 // another record is in front: only what changes, so flipping stays light
@@ -434,7 +434,7 @@ const up=e=>{if(!drag)return;const d=drag;drag=null;if(scr){const o=scr.on;scr=n
  const h=d.h;if(!h)return;if(h.card)return tab(h.card);if(h.sleeve!==undefined)mode==='browse'?pick(h.sleeve):h.sleeve===play&&mode==='play'&&(queue=null,back());else if(h.pic)zoom(!near);else if(h.btn||h.disc)mode==='browse'?pick(cur):toggle()};
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('shuf').onclick=$('shuf2').onclick=shuffle;$('pp').onclick=toggle;$('zoom').onclick=()=>zoom(!near);
-$('go').onclick=leave;if($('out'))$('out').onclick=e=>{e.preventDefault();leave()};$('vol').oninput=()=>{v.volume=vol();$('vol').style.setProperty('--v',vol()*100+'%')};
+$('go').onclick=leave;if($('out'))$('out').onclick=e=>{e.preventDefault();if(mode==='browse')leave();else{queue=null;tabTo=null;try{sessionStorage.setItem('dives-back','1')}catch{}location.href='../#album-dives'}};$('vol').oninput=()=>{v.volume=vol();$('vol').style.setProperty('--v',vol()*100+'%')};
 let sk=false;$('seek').oninput=()=>{sk=true;stir();if(v.duration){skT=Math.min(v.duration-.1,$('seek').value/1000*v.duration);if(can(skT))v.currentTime=skT}bar()};$('seek').onchange=()=>{if(v.duration&&!can(skT))return jump(skT);sk=false};
 // where the host can't jump inside a video, take the whole file first and jump in that
 let skT=0;const can=t=>v.src.startsWith('blob:')||v.seekable.length>0&&v.seekable.end(v.seekable.length-1)>=t-.2;
