@@ -15,6 +15,7 @@ const all=[
   {k:'after',t:'AftërLyfe',v:1},
   {k:'y2093',t:'2093',v:1},
   {k:'lyfe',t:'LYFESTYLE',s:'SO WHAT',v:1},
+  {k:'danger',t:'Dangerous Summer',s:'COMË N GO',v:1},
   {k:'adl',t:'ADL',v:1},
   {k:'cocoon',t:'COCOON',v:1}]},
  {id:'don-toliver',name:'Don Toliver',a:[
