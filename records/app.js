@@ -427,12 +427,16 @@ addEventListener('keydown',e=>{if(e.target.type==='range'||e.metaKey||e.ctrlKey|
 addEventListener('resize',size);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play'&&!paused)toggle();}});
 
 /* ---------- go ---------- */
+let fresh=false,drawn=0;const perFrame='requestVideoFrameCallback'in v;if(perFrame){const f=()=>{fresh=true;v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}
 {const i=ALBUMS.findIndex(a=>a.k===HASH);cur=pos=goal=i<0?shelf.at:i}{const s=shelf;shelf=null;list(s)}size();label();bump();if(!small)soon(cur,2500);if(calm||HASH==='still')intro=3;step3(.016);
 if(HASH!=='still'&&HASH!=='sharp'){let last=performance.now(),sum=0,cnt=0,before=0,held=false,crawl=0,half=false;R.setAnimationLoop(n=>{if(n-last<11)return;const raw=n-last,dt=Math.min(.05,raw/1000);last=n;
  // a computer with no graphics chip gets the simple version instead
  crawl=raw>450?crawl+1:0;if(crawl>7&&mode==='browse')return location.replace('flat.html'+location.hash);
  // drop the resolution a little on machines that can't keep up, unless that turns out not to help
  if(raw<250&&intro>3&&!held){sum+=raw;if(++cnt>=90){const m=sum/cnt;sum=cnt=0;if(m>21){if(quality<1&&m>before*.93){quality+=.13;held=true;size()}else if(quality>.6){before=m;quality-=.13;size()}}}}
- step3(dt);if(mode!=='browse'||sweep||intro<6||clock-act<3||pos!==goal||(half=!half))render()})}
+ step3(dt);
+ // once a video is running and nobody is moving, the room is drawn exactly once per video frame, so the two never fight over the graphics chip
+ if(perFrame&&mode==='play'&&!paused&&!v.paused&&clock-t0>2.5&&clock-act>1&&clock-pushT>3.5){if(fresh||n-drawn>90){fresh=false;drawn=n;render()}return}
+ if(mode!=='browse'||sweep||intro<6||clock-act<3||pos!==goal||(half=!half)){drawn=n;render()}})}
 else Object.assign(window,{kept,step3,render,pick,shuffle,browse,back,V:v,put:o=>{if('near'in o)near=o.near},shot:(p,t,f)=>{cam.position.set(...p);cam.lookAt(...t);cam.fov=f||cam.fov;cam.updateProjectionMatrix();fx.render()},info:()=>R.info.render,tab:i=>tab(SHELVES[i]),go:i=>point(i),st:()=>({eF:EN.eF.value,eB:EN.eB.value,pal:colors(Math.max(0,play)).map(c=>c.getHexString()),idle,tip,wall,beam:BU.bI.value,lit,shelf:shelf.id,n:N,mode,cur,play,pos,clock,armA,REST})});
 $('load').classList.add('done');window.ready=1;
