@@ -793,6 +793,10 @@ nav .nav-links a.nav-active { font-weight:700 !important; }
 /* Nov 30 (Sam): the Join us line is present across the site, on the Work page too */
 #page-home.active ~ .m-join-tease { display:block; }
 
-/* Records: link to the 3D record store, beside Work */
-nav .nav-links a.nav-rec { margin-left:1.7rem !important; }
-@media (max-width:768px){ nav .nav-links a.nav-rec { margin-left:.7rem !important; } }
+/* Dec 28 (Sam): the normal site stays as it is, with a switch to the lounge */
+.view-sw { position:fixed; left:32px; bottom:max(18px, env(safe-area-inset-bottom)); z-index:90; display:flex; padding:3px; border:1.5px solid rgba(255,255,255,.5); border-radius:99px; background:rgba(11,11,11,.86); font:500 15px/1 Archivo, Arial, sans-serif; }
+.view-sw > * { display:grid; place-items:center; min-height:42px; padding:0 17px; border-radius:99px; color:#fff; text-decoration:none; white-space:nowrap; }
+.view-sw [aria-current] { background:#fff; color:#0b0b0b; font-weight:700; }
+@media (max-width:768px){ .view-sw { left:12px; font-size:14px; } .view-sw > * { padding:0 11px; } }
+.view-sw a:hover { background:rgba(255,255,255,.16); }
+.view-sw a:focus-visible { outline:3px solid #fff; outline-offset:2px; }

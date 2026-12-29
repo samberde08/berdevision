@@ -24,4 +24,4 @@ SOFTWARE.
 
 Furniture, plants and surfaces: Poly Haven (https://polyhaven.com), CC0.
 Crowd sound: freesound.org sounds 394290 and 333421, CC0.
-Lounge music, room, booth and lighting: made for Berdevision.
+Lounge music, radio stations, room, booth and lighting: made for Berdevision.
