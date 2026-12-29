@@ -95,7 +95,8 @@
   if (ab && /[?&]ba=1/.test(location.search)) { var anchor = ab.querySelector('.services-grid'); if (anchor) mount(anchor, SETS, 'Before / After'); }
   // (idea preview) the same pairs as one strip on the home page, under the wheel: every example in one place, stepped through with the arrows
   window.__baHome = function(){
-    var work = document.getElementById('work'); if (!work || document.querySelector('.m-ba-home')) return;
+    /* (Dec 29, Sam) the strip moved off the Work page, which got crowded once Album dives arrived: it now sits on About, under Services */
+    var work = document.querySelector('.about-page .about-body .m-cards'); if (!work || document.querySelector('.m-ba-home')) return;
     var all = []; SETS.forEach(function(S){ var proj = S.h.split(' · ')[0]; S.shots.forEach(function(s){ all.push({ id: s.id, title: s.title, note: s.note, ar: S.ar, proj: proj }); }); });
     var order = ['ar2', 'st1', 'sf1', 'lbd', 'st2', 'sf2', 'st3', 'sf3'];
     all.sort(function(a, b){ return order.indexOf(a.id) - order.indexOf(b.id); });

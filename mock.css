@@ -814,3 +814,6 @@ nav .nav-links a.nav-rec { margin-left:1.7rem !important; white-space:nowrap; }
 .m-dives-b:hover { transform:translateX(-50%) scale(1.04); }
 .m-dives-b:focus-visible { outline:3px solid #fff; outline-offset:4px; }
 @media (max-aspect-ratio:1/1){ .m-dives { margin-top:0; } .m-dives-s { width:min(100%,64vh); aspect-ratio:1080/1840; } .m-dives-b { font-size:1rem; padding:.95rem 1.6rem; bottom:3%; } .m-dives-t { margin-top:1.9rem; } }
+
+/* (Dec 29, Sam) Before / After now sits on About under Services: room above it, flush with the cards */
+.about-body .m-ba-sec.m-ba-home { margin: 3.5rem auto 1rem; padding: 0; }
