@@ -66,23 +66,23 @@ const sh=(o,c=true,r=true)=>{o.traverse(q=>{if(q.isMesh){q.castShadow=c;q.receiv
 const cvs=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(8,AN);return t};
 // PIC is the picture on the wall: center x, center y, size. WB is where the wall stands.
 const WB=-1.6,PIC=new T.Vector3(0,1.9,1.5),GEAR=[0,1,2].map(()=>new T.Vector4(0,0,.1,.1)),GH=new T.Vector3(.2,.1,.1),glowT={value:null};
-const PU={pT:{value:vt},pM:{value:null},pB:{value:null},pK:{value:0},pA:{value:new T.Color(0)},pR:{value:PIC},pL:{value:new T.Vector3()},gB:{value:GEAR},gH:{value:GH},gT:glowT};
+const PU={pT:{value:vt},pM:{value:null},pB:{value:null},pK:{value:0},pG:{value:0},pA:{value:new T.Color(0)},pR:{value:PIC},pL:{value:new T.Vector3()},gB:{value:GEAR},gH:{value:GH},gT:glowT};
 const hook=(m,head,body)=>{m.onBeforeCompile=q=>{Object.assign(q.uniforms,PU,EN);q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 wP;').replace('#include <project_vertex>','#include <project_vertex>\nwP=(modelMatrix*vec4(transformed,1.)).xyz;');
- q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 wP;uniform sampler2D pT,pM,pB,gT;uniform float pK;uniform vec3 pR,pL,gH,pA;uniform vec4 gB[3];'+ENG+head).replace('#include <emissivemap_fragment>',body)};return m};
+ q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 wP;uniform sampler2D pT,pM,pB,gT;uniform float pK,pG;uniform vec3 pR,pL,gH,pA;uniform vec4 gB[3];'+ENG+head).replace('#include <emissivemap_fragment>',body)};return m};
 {// plaster: the projector's picture lands on it, so the grain and trowel marks show through
  const m=hook(std({...wallT,color:0x9a9ca0,roughness:.93,envMapIntensity:.8,normalScale:new T.Vector2(.85,.85)}),'',`vec2 q=(wP.xy-pR.xy)/pR.z+.5,e=fwidth(q)*.8+.0016,a=smoothstep(-e,e,q)*smoothstep(-e,e,1.-q);float on=a.x*a.y;
  vec3 L=normalize((viewMatrix*vec4(pL,1.)).xyz+vViewPosition);float g=1.+(dot(normal,L)-dot(nonPerturbedNormal,L))*.75;g*=mix(1.,dot(diffuseColor.rgb,vec3(.333))/.128,.35);
  vec3 pic=pow(texture2D(pT,clamp(q,.001,.999)).rgb,vec3(2.2));vec2 o=max(abs(q-.5)-.5,0.);
  float lo=smoothstep(0.,.1,wP.y-${Y0.toFixed(3)});diffuseColor.rgb*=mix(.35,1.,lo);
- totalEmissiveRadiance+=pK*g*(pic*on*1.02+lo*(mix(1.,.45,on)*texture2D(pB,.5+(clamp(q,0.,1.)-.5)*.86/(1.+length(o)*2.2)).rgb*.17*exp(-length(o)*4.)+pA*.085*exp(-length(o)*1.2)));`);
+ totalEmissiveRadiance+=pK*g*(pic*on*1.02+pG*on*(texture2D(pM,clamp(q,.01,.99)).rgb*.1+texture2D(pB,clamp(q,.03,.97)).rgb*.42)+lo*(mix(1.,.45,on)*texture2D(pB,.5+(clamp(q,0.,1.)-.5)*.86/(1.+length(o)*2.2)).rgb*.17*exp(-length(o)*4.)+pA*.085*exp(-length(o)*1.2)));`);
  const w=add(new T.PlaneGeometry(10,4.4),m,0,Y0+2.2,WB);w.receiveShadow=true;w.name='wall';
  // sealed concrete: it mirrors the picture, softer the further it is from the wall, and catches the light of the cables
- const f=hook(std({...floorT,color:0xe6e6ea,roughness:.85,envMapIntensity:.7,normalScale:new T.Vector2(.7,.7)}),`
+ const f=hook(std({...floorT,color:0xe6e6ea,roughness:.7,envMapIntensity:.7,normalScale:new T.Vector2(.7,.7)}),`
  float bx(vec3 p,vec3 d,vec4 b,float h){vec3 lo=vec3(b.x-b.z,${Y0.toFixed(3)}-.1,b.y-b.w),hi=vec3(b.x+b.z,${Y0.toFixed(3)}+h,b.y+b.w),i=1./d,t0=(lo-p)*i,t1=(hi-p)*i,n=min(t0,t1),f=max(t0,t1);return min(f.x,min(f.y,f.z))-max(0.,max(n.x,max(n.y,n.z)));}`,`
  float ao=1.;for(int i=0;i<3;i++){vec2 d=abs(wP.xz-gB[i].xy)-gB[i].zw;float D=length(max(d,0.))+min(max(d.x,d.y),0.);ao*=1.-.72*exp(-max(D,0.)/.035)*step(-.004,D)-.9*step(D,-.004);}ao*=1.-.5*exp(-(wP.z-(${WB.toFixed(2)}))/.09);diffuseColor.rgb*=ao;
  vec3 nm=texture2D(normalMap,vNormalMapUv).xyz*2.-1.,V=normalize(wP-cameraPosition),N=normalize(vec3(nm.x*.05,1.,-nm.y*.05)),D=reflect(V,N);
  if(D.z<-.02){float s=(${WB.toFixed(2)}-wP.z)/D.z,rr=.03+s*.085*roughnessFactor;vec2 h=((wP+D*s).xy-pR.xy)/pR.z+.5,k=smoothstep(-rr,rr,h)*smoothstep(-rr,rr,1.-h);float oc=0.;for(int i=0;i<3;i++)oc=max(oc,smoothstep(0.,.05,bx(wP,D,gB[i],i==0?gH.x:i==1?gH.y:gH.z)));
-  float F=.05+.95*pow(1.-max(dot(-V,N),0.),5.);totalEmissiveRadiance+=pK*F*(1.35-roughnessFactor)*(1.-oc*.92)*k.x*k.y*mix(texture2D(pM,clamp(h,.01,.99)).rgb,texture2D(pB,clamp(h,.03,.97)).rgb,smoothstep(.04,.22,rr))*1.7;}
+  float F=.05+.95*pow(1.-max(dot(-V,N),0.),5.);totalEmissiveRadiance+=pK*F*(1.35-roughnessFactor)*(1.-oc*.92)*k.x*k.y*mix(texture2D(pM,clamp(h,.01,.99)).rgb,texture2D(pB,clamp(h,.03,.97)).rgb,smoothstep(.04,.22,rr))*2.6;}
  vec4 w=texture2D(gT,vec2((wP.x+1.2)/2.4,(wP.z+.6)/1.8));totalEmissiveRadiance+=diffuseColor.rgb*(c0*w.r*en(w.a,0.)+c1*w.g*en(w.a,.37)+c2*w.b*en(w.a,.71))*1.5;`);
  const fl=add(new T.PlaneGeometry(10,5.6),f,0,Y0,WB+2.8);fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;
  add(new RoundedBoxGeometry(10,.085,.016,2,.003),std({color:0x3a3938,roughness:.6,envMapIntensity:.5}),0,Y0+.0425,WB+.008).receiveShadow=true}
@@ -419,7 +419,7 @@ const BEAM=1.05;let flow=0,topY=-1;function wires(dt,playing){const live=mode===
  EN.eT.value+=dt*(playing?.75+kick*.9:feed?.75:.6)*(paused?0:1);EN.eK.value=paused?0:kick;
  const idleOn=mode==='browse'&&(PU.pT.value===logoT||wall<.02);if(idleOn){if(PU.pT.value!==logoT){PU.pT.value=logoT;PJ.reset()}}else if(PU.pT.value===logoT&&wall<.02){PU.pT.value=vt;PJ.reset()}const onLogo=PU.pT.value===logoT;
  if(onLogo&&$('top')){const q=LG.clone().setZ(WB);q.y-=LG.z*334/664/2+.035;q.project(cam);const y=Math.round((1-q.y)*innerHeight/2);if(y!==topY){topY=y;$('top').style.setProperty('top',y+'px','important')}}
- const arrived=EN.eF.value>=1&&EN.eB.value<1&&v.readyState>1,g=onLogo?(idleOn?LOGO:0):live&&arrived?(paused?.55:1):0;wall+=(g-wall)*(calm?1:1-Math.exp(-dt*(g>wall?5:6)));if(wall<.004&&!g)wall=0;const fk=lamp(dt);PJ.draw(onLogo?logoT:live&&v.readyState>1?vt:null,dt,wall*(1+(fk-1)*.22));bn+=((near?0:1)-bn)*(calm?1:Math.min(1,dt*3));BU.bI.value=wall*wall*bn*fk*BEAM;beam.visible=BU.bI.value>.004;
+ const arrived=EN.eF.value>=1&&EN.eB.value<1&&v.readyState>1,g=onLogo?(idleOn?LOGO:0):live&&arrived?(paused?.55:1):0;wall+=(g-wall)*(calm?1:1-Math.exp(-dt*(g>wall?5:6)));if(wall<.004&&!g)wall=0;const fk=lamp(dt);PU.pG.value=onLogo?1:0;PJ.draw(onLogo?logoT:live&&v.readyState>1?vt:null,dt,wall*(1+(fk-1)*(onLogo?1.7:.22)));bn+=((near?0:1)-bn)*(calm?1:Math.min(1,dt*3));BU.bI.value=wall*wall*bn*fk*BEAM;beam.visible=BU.bI.value>.004;
  const a=onLogo?logoC:avg();glow.color.lerp(a,calm?1:Math.min(1,dt*7));glow.intensity=wall*1.5;PU.pA.value.copy(glow.color);lens.material.color.copy(glow.color).multiplyScalar(wall*6).addScalar(.01+wall*.5);lampLed.material.color.setRGB(flow?.1:.35,flow?1.6:.02,flow?.5:.02)}
 // shadows are redrawn only while something moves
 function render(){if(mode==='pull'||mode==='back'||fold%1)shift=2;R.shadowMap.needsUpdate=mode==='play'?clock-t0<.6:shift>0;shift--;fx.render()}

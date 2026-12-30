@@ -9,5 +9,5 @@ A.forEach((a,i)=>{const b=document.createElement('button'),m=new Image,t=documen
  b.onclick=()=>{early.pick=i;[...$('covers').children].forEach((c,j)=>c.setAttribute('aria-current',i===j))};$('covers').append(b)});
 turnTo(SHELVES.indexOf(A[cur].sh));{const c=$('covers'),b=c.children[cur];if(cur)c.scrollLeft=b.offsetLeft-c.offsetLeft-parseFloat(getComputedStyle(c).paddingLeft)}
 // the picture was taken a quarter taller than the screen, from the same spot as the 3D camera, so the two line up
-const st=$('still');function place(){if(early.gone)return removeEventListener('resize',place);const w=innerWidth,H=innerHeight,a=w/H,p=a<.85,k=!p&&a<1.5?a/1.5:1;st.style.height=H*1.25*k+'px';st.style.top=H/2-$('hud').offsetHeight*(p?.25:.17)+'px'}
+const st=$('still');function place(){if(early.gone)return removeEventListener('resize',place);const w=innerWidth,H=innerHeight,a=w/H,p=a<.85,k=!p&&a<1.5?a/1.5:1;st.style.height=H*1.25*k+'px';const c=H/2-$('hud').offsetHeight*(p?.25:.17),sh=H*1.25*k;st.style.top=c+'px';$('top')?.style.setProperty('top',Math.round(c-sh/2+sh*(p?.332:.385))+'px','important')}
 place();addEventListener('resize',place);document.fonts?.ready.then(place);
