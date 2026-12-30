@@ -323,7 +323,8 @@ function pick(i){used=true;if(mode==='browse'){prime(i);sweep=null;goal=i;queue=
 // ways out. A record that comes out gets its own step in the browser's history, so Back puts it away; Back again leaves the page
 let ours=false;const inRec=()=>!!history.state?.rec;
 function leave(){queue=null;tabTo=null;if(mode==='browse'){sweep=null;home()}else back()}
-function home(){let h=0;try{h=sessionStorage.getItem('dives-home');sessionStorage.setItem('dives-back','1')}catch{}if(h&&history.length>1)history.back();else location.href='../#album-dives'}
+// (Dec 29, Sam) Back leaves the room for the page people came from, where they were on it; with no such page, the Work page
+function home(){const n=inRec()?-2:-1;let ok=false;try{const u=new URL(document.referrer);ok=u.origin===location.origin&&!u.pathname.startsWith('/records')&&history.length>-n}catch{}if(ok)history.go(n);else location.href='../'}
 addEventListener('popstate',()=>{if(ours){ours=false;url(shelf.id);return}if(!inRec()){if(mode!=='browse'){queue=null;back()}else sweep=queue=null}else if(mode==='browse'){const i=ALBUMS.findIndex(a=>a.k===location.hash.slice(1));if(i>=0)pick(i)}});
 function start(i){if(!inRec())try{history.pushState({rec:1},'')}catch{}queue=null;pushed=false;play=i;cur=i;PJ.reset();point(-1);mode='pull';t0=clock;labM.map=covers[i];back2(sleeves[i]);sleeves[i].pull=null;slide();label();done={}}
 function back(){if(mode!=='play'&&mode!=='pull')return;if(mode==='pull'&&clock-t0<3.1)return void(want2=true);mode='back';t0=clock;near=false;v.pause();paused=false;done={};label()}
@@ -438,7 +439,7 @@ const up=e=>{if(!drag)return;const d=drag;drag=null;if(scr){const o=scr.on;scr=n
  const h=d.h;if(!h)return;if(h.card)return tab(h.card);if(h.sleeve!==undefined)mode==='browse'?pick(h.sleeve):h.sleeve===play&&mode==='play'&&(queue=null,back());else if(h.pic)zoom(!near);else if(h.btn||h.disc)mode==='browse'?pick(cur):toggle()};
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('shuf').onclick=$('shuf2').onclick=shuffle;$('pp').onclick=toggle;$('zoom').onclick=()=>zoom(!near);
-$('go').onclick=leave;if($('out'))$('out').onclick=e=>{e.preventDefault();if(mode==='browse')leave();else{queue=null;tabTo=null;try{sessionStorage.setItem('dives-back','1')}catch{}location.href='../#album-dives'}};$('vol').oninput=()=>{v.volume=vol();$('vol').style.setProperty('--v',vol()*100+'%')};
+$('go').onclick=leave;if($('out'))$('out').onclick=e=>{e.preventDefault();queue=null;tabTo=null;sweep=null;home()};$('vol').oninput=()=>{v.volume=vol();$('vol').style.setProperty('--v',vol()*100+'%')};
 let sk=false;$('seek').oninput=()=>{sk=true;stir();if(v.duration){skT=Math.min(v.duration-.1,$('seek').value/1000*v.duration);if(can(skT))v.currentTime=skT}bar()};$('seek').onchange=()=>{if(v.duration&&!can(skT))return jump(skT);sk=false};
 // where the host can't jump inside a video, take the whole file first and jump in that
 let skT=0;const can=t=>v.src.startsWith('blob:')||v.seekable.length>0&&v.seekable.end(v.seekable.length-1)>=t-.2;
