@@ -48,21 +48,21 @@ const all=[
   {k:'sinner',t:'Born Sinner',v:1},
   {k:'kod',t:'KOD',v:1},
   {k:'eyez',t:'4 Your Eyez Only',v:1}]},
- {id:'asap-rocky',name:'A$AP Rocky',a:[{k:'dbd',t:'Don’t Be Dumb'}]},
- {id:'pack-02',name:'Pack 02',a:[
-  {k:'drunk',t:'Drunk',by:'Thundercat'},
-  {k:'cinema',t:'CINEMA',by:'The Marías'},
-  {k:'dsotm',t:'The Dark Side of the Moon',by:'Pink Floyd'},
-  {k:'humanz',t:'Humanz',by:'Gorillaz'},
-  {k:'submar',t:'Submarine',by:'The Marías'},
-  {k:'gpl',t:'Gold Past Life',by:'Fruit Bats'}]},
+ {id:'asap-rocky',name:'A$AP Rocky',a:[{k:'dbd',t:'Don’t Be Dumb',v:1}]},
+ {id:'the-marias',name:'The Marías',a:[
+  {k:'submar',t:'Submarine',v:1},
+  {k:'cinema',t:'CINEMA',v:1}]},
+ {id:'gorillaz',name:'Gorillaz',a:[{k:'humanz',t:'Humanz',v:1}]},
+ {id:'thundercat',name:'Thundercat',a:[{k:'drunk',t:'Drunk',v:1}]},
+ {id:'fruit-bats',name:'Fruit Bats',a:[{k:'gpl',t:'Gold Past Life',v:1}]},
+ {id:'pink-floyd',name:'Pink Floyd',a:[{k:'dsotm',t:'The Dark Side of the Moon',v:1}]},
  {id:'kanye-west',name:'Kanye West',a:[
-  {k:'ye',t:'ye'},
-  {k:'grad',t:'Graduation'},
-  {k:'cdrop',t:'The College Dropout'},
-  {k:'yeezus',t:'Yeezus'},
-  {k:'tlop',t:'The Life of Pablo'},
-  {k:'ksg',t:'KIDS SEE GHOSTS',by:'Kanye West & Kid Cudi'}]}];
+  {k:'ye',t:'ye',v:1},
+  {k:'grad',t:'Graduation',v:1},
+  {k:'cdrop',t:'The College Dropout',v:1},
+  {k:'yeezus',t:'Yeezus',v:1},
+  {k:'tlop',t:'The Life of Pablo',v:1},
+  {k:'ksg',t:'KIDS SEE GHOSTS',by:'Kanye West & Kid Cudi',v:1}]}];
 export const SHELVES=all.filter(s=>s.on!==false).map(s=>({...s,a:s.a.filter(a=>a.v)})).filter(s=>s.a.length);
 export const firstShelf=()=>SHELVES.find(s=>{const h=location.hash.slice(1);return s.id===h||s.a.some(a=>a.k===h)})||SHELVES[0];
 // the line under the album title
