@@ -152,9 +152,13 @@ const cabs=[0,1,2].map(i=>{const m=new T.Mesh(new T.BufferGeometry(),new T.Shade
 const plugs=new T.Group();S.add(plugs);let wired='';
 function wire(){const P=port(),key=P+'';if(key===wired)return;wired=key;plugs.clear();const V=(x,y,z)=>new T.Vector3(x,Y0+y,z),r=.0078,GX=96,GZ=80,G=new Float32Array(GX*GZ*4),A=new Float32Array(GX*GZ);
  cabs.forEach((m,i)=>{const k=i-1,e=new T.Vector3(-.07+i*.034,.046,PD/2+.004).applyMatrix4(prj.matrix);e.y-=Y0;let a,pts;
-  if(P){a=V(tt.position.x+.1+i*.036,.045,tt.position.z-.182);pts=[a,V(a.x,.038,a.z-.022),V(a.x+.004,.012,a.z-.055),V(a.x+.03+i*.008,r,a.z-.12),V(a.x+.012-(i-1)*.03,r+(i===1?.0148:0),a.z-.22),V(a.x+.0-(i-1)*.02,r,a.z-.33),V(e.x+.02,r,e.z+.12-k*.012),V(e.x+.006,.02,e.z+.05),V(e.x,.042,e.z+.022),V(e.x,e.y,e.z)]}
-  // out of the side, a wide loop over the floor, and up into the back of the projector
-  else{a=V(tt.position.x+.232,.043,tt.position.z-.02+i*.042);const R0=.09*i;pts=[a,V(a.x+.028,.037,a.z),V(a.x+.07,.012,a.z+.008),V(a.x+.14,r,a.z+.03+i*.012),V(a.x+.3+R0*.8,r,a.z+.035+i*.03),V(a.x+.44+R0,r,a.z-.04+i*.012),V(a.x+.42+R0*.9,r,a.z-.13-i*.004),V(e.x+.09+i*.05,r,e.z+.13+i*.022),V(e.x+.02+i*.012,r,e.z+.09+i*.008),V(e.x+.004,.02,e.z+.05),V(e.x,.042,e.z+.022),V(e.x,e.y,e.z)]}
+  // (Dec 29, Sam) the three cables run as lanes of one road, side by side the whole way, so they can never pass through each other
+  const tx=tt.position.x,tz=tt.position.z,lanes=(C,us)=>{const c=new T.CatmullRomCurve3(C.map(([x,z])=>new T.Vector3(x,0,z)),false,'centripetal');return us.map(([u,s])=>{const p=c.getPointAt(u),t=c.getTangentAt(u);return V(p.x-k*t.z*s,r,p.z+k*t.x*s)})};
+  if(P){a=V(tx+.1+i*.036,.045,tz-.182);const px=e.x-k*.034,pz=e.z+k*.0025;
+   pts=[a,V(a.x,.038,a.z-.022),V(a.x+.001,.012,a.z-.055),...lanes([[tx+.136,tz-.182],[tx+.138,tz-.25],[tx+.158,tz-.34],[tx+.2,tz-.425],[px+.014,pz+.185],[px+.004,pz+.1],[px,pz]],[[.22,.036],[.36,.036],[.5,.035],[.64,.034],[.76,.034]]),V(e.x+.002,.02,e.z+.05),V(e.x,.042,e.z+.022),V(e.x,e.y,e.z)]}
+  // out of the side, one sweep over the floor, and up into the back of the projector
+  else{a=V(tx+.232,.043,tz-.02+i*.042);const px=e.x-k*.034,pz=e.z+k*.0045;
+   pts=[a,V(a.x+.028,.037,a.z),V(a.x+.07,.012,a.z+.006),...lanes([[tx+.232,tz+.022],[tx+.3,tz+.028],[tx+.4,tz+.058],[tx+.52,tz+.075],[tx+.6,tz+.02],[tx+.585,tz-.075],[px+.045,pz+.14],[px+.008,pz+.07],[px,pz]],[[.2,.042],[.32,.04],[.44,.038],[.55,.036],[.66,.035],[.77,.034]]),V(e.x+.003,.02,e.z+.05),V(e.x,.042,e.z+.022),V(e.x,e.y,e.z)]}
   const c=new T.CatmullRomCurve3(pts,false,'centripetal');m.geometry.dispose();m.geometry=new T.TubeGeometry(c,160,r,14);
   for(const[p,d]of[[pts[0],pts[1]],[pts.at(-1),pts.at(-2)]]){const dir=d.clone().sub(p).normalize();for(const[rr,h,at,mt]of[[.0128,.005,.002,metal],[.0112,.02,.013,blk],[.0118,.003,.0215,metal]]){const q=add(new T.CylinderGeometry(rr,rr,h,28),mt,0,0,0,plugs);q.position.copy(p).addScaledVector(dir,at);q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir)}}
   // how much of each cable's light reaches each spot of the floor
