@@ -73,19 +73,20 @@ const hook=(m,head,body)=>{m.onBeforeCompile=q=>{Object.assign(q.uniforms,PU,EN)
  const m=hook(std({...wallT,color:0x9a9ca0,roughness:.93,envMapIntensity:.8,normalScale:new T.Vector2(.85,.85)}),'',`vec2 q=(wP.xy-pR.xy)/pR.z+.5,e=fwidth(q)*.8+.0016,a=smoothstep(-e,e,q)*smoothstep(-e,e,1.-q);float on=a.x*a.y;
  vec3 L=normalize((viewMatrix*vec4(pL,1.)).xyz+vViewPosition);float g=1.+(dot(normal,L)-dot(nonPerturbedNormal,L))*.75;g*=mix(1.,dot(diffuseColor.rgb,vec3(.333))/.128,.35);
  vec3 pic=pow(texture2D(pT,clamp(q,.001,.999)).rgb,vec3(2.2));vec2 o=max(abs(q-.5)-.5,0.);
- float lo=smoothstep(0.,.1,wP.y-${Y0.toFixed(3)});diffuseColor.rgb*=mix(.35,1.,lo);
+ float lo=smoothstep(0.,.1,wP.y-${Y0.toFixed(3)});diffuseColor.rgb*=mix(.8,1.,lo);
  totalEmissiveRadiance+=pK*g*(pic*on*1.02+pG*on*(texture2D(pM,clamp(q,.01,.99)).rgb*.1+texture2D(pB,clamp(q,.03,.97)).rgb*.42)+lo*(mix(1.,.45,on)*texture2D(pB,.5+(clamp(q,0.,1.)-.5)*.86/(1.+length(o)*2.2)).rgb*.17*exp(-length(o)*4.)+pA*.085*exp(-length(o)*1.2)));`);
  const w=add(new T.PlaneGeometry(10,4.4),m,0,Y0+2.2,WB);w.receiveShadow=true;w.name='wall';
  // sealed concrete: it mirrors the picture, softer the further it is from the wall, and catches the light of the cables
  const f=hook(std({...floorT,color:0xe6e6ea,roughness:.7,envMapIntensity:.7,normalScale:new T.Vector2(.7,.7)}),`
  float bx(vec3 p,vec3 d,vec4 b,float h){vec3 lo=vec3(b.x-b.z,${Y0.toFixed(3)}-.1,b.y-b.w),hi=vec3(b.x+b.z,${Y0.toFixed(3)}+h,b.y+b.w),i=1./d,t0=(lo-p)*i,t1=(hi-p)*i,n=min(t0,t1),f=max(t0,t1);return min(f.x,min(f.y,f.z))-max(0.,max(n.x,max(n.y,n.z)));}`,`
- float ao=1.;for(int i=0;i<3;i++){vec2 d=abs(wP.xz-gB[i].xy)-gB[i].zw;float D=length(max(d,0.))+min(max(d.x,d.y),0.);ao*=1.-.72*exp(-max(D,0.)/.035)*step(-.004,D)-.9*step(D,-.004);}ao*=1.-.5*exp(-(wP.z-(${WB.toFixed(2)}))/.09);diffuseColor.rgb*=ao;
+ float ao=1.;for(int i=0;i<3;i++){vec2 d=abs(wP.xz-gB[i].xy)-gB[i].zw;float D=length(max(d,0.))+min(max(d.x,d.y),0.);ao*=1.-.72*exp(-max(D,0.)/.035)*step(-.004,D)-.9*step(D,-.004);}ao*=1.-.22*exp(-(wP.z-(${WB.toFixed(2)}))/.09);diffuseColor.rgb*=ao;
  vec3 nm=texture2D(normalMap,vNormalMapUv).xyz*2.-1.,V=normalize(wP-cameraPosition),N=normalize(vec3(nm.x*.05,1.,-nm.y*.05)),D=reflect(V,N);
- if(D.z<-.02){float s=(${WB.toFixed(2)}-wP.z)/D.z,rr=.03+s*.085*roughnessFactor;vec2 h=((wP+D*s).xy-pR.xy)/pR.z+.5,k=smoothstep(-rr,rr,h)*smoothstep(-rr,rr,1.-h);float oc=0.;for(int i=0;i<3;i++)oc=max(oc,smoothstep(0.,.05,bx(wP,D,gB[i],i==0?gH.x:i==1?gH.y:gH.z)));
-  float F=.05+.95*pow(1.-max(dot(-V,N),0.),5.);totalEmissiveRadiance+=pK*F*(1.35-roughnessFactor)*(1.-oc*.92)*k.x*k.y*mix(texture2D(pM,clamp(h,.01,.99)).rgb,texture2D(pB,clamp(h,.03,.97)).rgb,smoothstep(.04,.22,rr))*2.6;}
+ if(D.z<-.02){float s=(${WB.toFixed(2)}-wP.z)/D.z,rr=.016+s*.04*roughnessFactor;vec2 h=((wP+D*s).xy-pR.xy)/pR.z+.5,k=smoothstep(-rr,rr,h)*smoothstep(-rr,rr,1.-h);float oc=0.;for(int i=0;i<3;i++)oc=max(oc,smoothstep(0.,.05,bx(wP,D,gB[i],i==0?gH.x:i==1?gH.y:gH.z)));
+  float F=.05+.95*pow(1.-max(dot(-V,N),0.),5.);totalEmissiveRadiance+=pK*F*(1.35-roughnessFactor)*(1.-oc*.92)*k.x*k.y*mix(texture2D(pM,clamp(h,.01,.99)).rgb,texture2D(pB,clamp(h,.03,.97)).rgb,smoothstep(.05,.2,rr))*4.6;}
+ {float gx=(wP.x-pR.x)/pR.z+.5,dz=wP.z-(-1.6);vec3 bc=vec3(0.);for(int i=0;i<5;i++)bc+=texture2D(pB,vec2(clamp(gx,.03,.97),.1+.2*float(i))).rgb;float ex=max(abs(gx-.5)-.5,0.);totalEmissiveRadiance+=diffuseColor.rgb*bc*.2*pK*exp(-dz/.8)*exp(-ex*2.2)*2.4*(1.+pG*5.);}
  vec4 w=texture2D(gT,vec2((wP.x+1.2)/2.4,(wP.z+.6)/1.8));totalEmissiveRadiance+=diffuseColor.rgb*(c0*w.r*en(w.a,0.)+c1*w.g*en(w.a,.37)+c2*w.b*en(w.a,.71))*1.5;`);
  const fl=add(new T.PlaneGeometry(10,5.6),f,0,Y0,WB+2.8);fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;
- add(new RoundedBoxGeometry(10,.085,.016,2,.003),std({color:0x3a3938,roughness:.6,envMapIntensity:.5}),0,Y0+.0425,WB+.008).receiveShadow=true}
+}
 const birdPath=new Path2D(document.querySelector('#bird path').getAttribute('d'));
 const bird=(g,x,y,w,c)=>{g.save();g.translate(x,y);g.scale(w/664,w/664);g.fillStyle=c;g.fill(birdPath,'evenodd');g.restore()};
 // (Dec 29, Sam) with no record playing the projector shows the Berdevision bird on the wall
