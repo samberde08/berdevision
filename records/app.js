@@ -51,7 +51,7 @@ const L1=spot(-.75,2.15,.75,-.42,-.05,0xfff3e6,8.5),L2=spot(.75,2.2,.55,.35,-.05
 RectAreaLightUniformsLib.init();const glow=new T.RectAreaLight(0x000000,1,1,1);S.add(glow);
 // one more lamp runs down the wall, so the plaster shows
 const L3=new T.SpotLight(0xfff6ee,30,8,1.15,1,1.4);L3.position.set(0,3.6,-1.05);L3.target.position.set(0,1.2,-1.7);S.add(L3,L3.target);
-const lamps=[[L1,8.5],[L2,8],[fill,.4],[L3,30]];
+const lamps=[[L1,8.5],[L2,8],[fill,.3],[L3,8]]; // (Dec 29, Sam) the overhead lamp on the wall is low, so what the projector throws stands out
 
 /* ---------- the video, and what is on its way down the cables ---------- */
 const v=document.createElement('video');v.loop=false;v.playsInline=true;v.preload='auto';v.volume=.8;v.crossOrigin='anonymous';
@@ -88,6 +88,10 @@ const hook=(m,head,body)=>{m.onBeforeCompile=q=>{Object.assign(q.uniforms,PU,EN)
  add(new RoundedBoxGeometry(10,.085,.016,2,.003),std({color:0x3a3938,roughness:.6,envMapIntensity:.5}),0,Y0+.0425,WB+.008).receiveShadow=true}
 const birdPath=new Path2D(document.querySelector('#bird path').getAttribute('d'));
 const bird=(g,x,y,w,c)=>{g.save();g.translate(x,y);g.scale(w/664,w/664);g.fillStyle=c;g.fill(birdPath,'evenodd');g.restore()};
+// (Dec 29, Sam) with no record playing the projector shows the Berdevision bird on the wall
+// it sits low on the wall, right above the crate and the record player, where the opening view can see all of it
+const logoT=cvs(1024,1024,()=>{}),logoC=new T.Color(.04,.04,.04),LOGO=.9,LG=new T.Vector3();
+function logoDraw(){const p=port(),w=p?.5:.74,h=w*334/664;LG.set(p?.06:-.03,p?1.36:1.43,w);const g=logoT.image.getContext('2d'),k=1024/PIC.z;g.fillStyle='#000';g.fillRect(0,0,1024,1024);bird(g,((LG.x-w/2-PIC.x)/PIC.z+.5)*1024,(.5-(LG.y+h/2-PIC.y)/PIC.z)*1024,w*k,'#fff');logoT.needsUpdate=true}
 const decal=(w,h,x,y,z,t,p,rx=0,op=1)=>{const o=add(new T.PlaneGeometry(w,h),std({map:t,transparent:true,roughness:.6,opacity:op,polygonOffset:true,polygonOffsetFactor:-2}),x,y,z,p);o.rotation.x=rx;o.receiveShadow=true;return o};
 const birdT=c=>cvs(1024,515,g=>bird(g,0,0,1024,c));
 const crate=new T.Group();crate.position.set(-.5,Y0,-.04);S.add(crate);
@@ -249,7 +253,7 @@ const port=()=>innerWidth/innerHeight<.85;
 let fold=0;
 function layout(){const p=port(),x=p?-.13:-.47;crate.position.x=X0.x=x;
  tt.position.set(p?.012:.0,Y0,p?.445:-.03);prj.position.set(p?.235:.46,Y0,p?-.36:-.4);prj.rotation.y=p?.08:.13;prj.updateMatrix();
- PIC.set(p?0:0,p?Y0+.2+.62:Y0+.2+.77,p?1.24:1.54);PU.pL.value.copy(prj.position).add(new T.Vector3(.04,.06,-.15));
+ PIC.set(p?0:0,p?Y0+.2+.62:Y0+.2+.77,p?1.24:1.54);logoDraw();PU.pL.value.copy(prj.position).add(new T.Vector3(.04,.06,-.15));
  GEAR[0].set(x,-.07,.185,.24);GEAR[1].set(tt.position.x,tt.position.z,.23,.18);GEAR[2].set(prj.position.x,prj.position.z,PW/2,PD/2);GH.set(.2,TOP,PH+.012);
  glow.position.set(PIC.x,PIC.y,WB+.01);glow.width=glow.height=PIC.z;glow.rotation.set(0,Math.PI,0);wire();aim();
  L1.target.position.set(x+.06,.95,p?.05:-.05);L2.target.position.set(p?.05:.2,.95,p?.4:-.05);L2.position.z=p?1.1:.75}
@@ -368,8 +372,8 @@ function step3(dt){DT=dt;clock+=dt;intro+=dt;
  // the lights come on, then give way to the video while a record plays
  const on=calm?1:clamp((intro-.35)*1.1)*(intro<1.25?.55+.45*Math.sign(Math.sin(intro*31)):1),playing=mode==='play'&&!paused,tr=tracks[ALBUMS[Math.max(0,play)].k];
  let e=0;if(playing&&tr.e.length)e=tr.e[Math.floor(v.currentTime*30)%tr.e.length]/99;kick+=(e-kick)*(e>kick?.6:.16);
- fold=clamp(fold+dt*3*(port()&&(mode==='play'||mode==='pull'&&clock-t0>.35||mode==='back'&&clock-t0<.85)?1:-1));dim+=((mode==='play'?.3:mode==='pull'?.7:1)-dim)*Math.min(1,dt*2);
- for(const[l,i]of lamps)l.intensity=i*on*mix(.2,1,(dim-.3)/.7);S.environmentIntensity=.85*on*mix(.34,1,(dim-.3)/.7);cabs.forEach(m=>m.material.uniforms.am.value=on*mix(.45,1,(dim-.3)/.7));
+ fold=clamp(fold+dt*3*(port()&&(mode==='play'||mode==='pull'&&clock-t0>.35||mode==='back'&&clock-t0<.85)?1:-1));dim+=((mode==='play'?.3:mode==='pull'?.5:.6)-dim)*Math.min(1,dt*2);
+ for(const[l,i]of lamps)l.intensity=i*on*mix(.2,1,(dim-.3)/.7);S.environmentIntensity=.6*on*mix(.34,1,(dim-.3)/.7);cabs.forEach(m=>m.material.uniforms.am.value=on*mix(.45,1,(dim-.3)/.7));
  // crate
  if(sweep){const u=(clock-sweep.t)/2.1,n=N-1;goal=pos=u<.3?mix(sweep.a,n,ss(u/.3)):u<.66?mix(n,0,ss((u-.3)/.36)):mix(0,sweep.to,ss((u-.66)/.3));if(u>=1){goal=pos=sweep.to;const i=sweep.to;sweep=null;start(i)}}
  const was=Math.round(pos-.5),was2=pos;if(calm)pos=goal;else if(!sweep)[pos,pv]=damp(pos,pos+clamp(goal-pos,-3,3),pv,16,dt);if(sweep)pv=0;if(Math.abs(goal-pos)<.002&&Math.abs(pv)<.03){pos=goal;pv=0}if(pos!==was2)shift=2;if(Math.round(pos-.5)!==was)flick();
@@ -409,12 +413,14 @@ function step3(dt){DT=dt;clock+=dt;intro+=dt;
 // the needle goes down, light runs to the projector, and the picture comes on
 // how bright the picture is right now comes from a list made ahead of time: reading it off the video stalls the graphics chip and drops frames
 const avgC=new T.Color(0),avg=()=>{const l=play>=0&&light[ALBUMS[play].k];if(l&&v.readyState>1){const n=l.length/3-1,t=clamp(v.currentTime*5-.5,0,n),i=Math.floor(t),j=Math.min(n,i+1),f=t-i,g=q=>mix((l[i*3+q]/99)**2,(l[j*3+q]/99)**2,f);avgC.setRGB(g(0),g(1),g(2))}return avgC};
-const BEAM=1.05;let flow=0;function wires(dt,playing){const live=mode==='play'&&!!ALBUMS[play].v,feed=live||mode==='pull'&&clock-t0>3.05;
+const BEAM=1.05;let flow=0,topY=-1;function wires(dt,playing){const live=mode==='play'&&!!ALBUMS[play].v,feed=live||mode==='pull'&&clock-t0>3.05;
  if(feed&&!flow){flow=1;EN.eF.value=EN.eB.value=0;colors(play).forEach((c,i)=>EN['c'+i].value.copy(c))}if(!feed)flow=0;
  EN.eF.value=calm&&feed?1.2:Math.min(1.2,EN.eF.value+dt*2.1);if(!feed)EN.eB.value=calm?1.3:Math.min(1.3,EN.eB.value+dt*2.4);
  EN.eT.value+=dt*(playing?.75+kick*.9:feed?.75:.6)*(paused?0:1);EN.eK.value=paused?0:kick;
- const arrived=EN.eF.value>=1&&EN.eB.value<1&&v.readyState>1,g=live&&arrived?(paused?.55:1):0;wall+=(g-wall)*(calm?1:1-Math.exp(-dt*(g>wall?5:6)));if(wall<.004&&!g)wall=0;const fk=lamp(dt);PJ.draw(live&&v.readyState>1?vt:null,dt,wall*(1+(fk-1)*.22));bn+=((near?0:1)-bn)*(calm?1:Math.min(1,dt*3));BU.bI.value=wall*wall*bn*fk*BEAM;beam.visible=BU.bI.value>.004;
- const a=avg();glow.color.lerp(a,calm?1:Math.min(1,dt*7));glow.intensity=wall*1.5;PU.pA.value.copy(glow.color);lens.material.color.copy(glow.color).multiplyScalar(wall*6).addScalar(.01+wall*.5);lampLed.material.color.setRGB(flow?.1:.35,flow?1.6:.02,flow?.5:.02)}
+ const idleOn=mode==='browse'&&(PU.pT.value===logoT||wall<.02);if(idleOn){if(PU.pT.value!==logoT){PU.pT.value=logoT;PJ.reset()}}else if(PU.pT.value===logoT&&wall<.02){PU.pT.value=vt;PJ.reset()}const onLogo=PU.pT.value===logoT;
+ if(onLogo&&$('top')){const q=LG.clone().setZ(WB);q.y-=LG.z*334/664/2+.035;q.project(cam);const y=Math.round((1-q.y)*innerHeight/2);if(y!==topY){topY=y;$('top').style.setProperty('top',y+'px','important')}}
+ const arrived=EN.eF.value>=1&&EN.eB.value<1&&v.readyState>1,g=onLogo?(idleOn?LOGO:0):live&&arrived?(paused?.55:1):0;wall+=(g-wall)*(calm?1:1-Math.exp(-dt*(g>wall?5:6)));if(wall<.004&&!g)wall=0;const fk=lamp(dt);PJ.draw(onLogo?logoT:live&&v.readyState>1?vt:null,dt,wall*(1+(fk-1)*.22));bn+=((near?0:1)-bn)*(calm?1:Math.min(1,dt*3));BU.bI.value=wall*wall*bn*fk*BEAM;beam.visible=BU.bI.value>.004;
+ const a=onLogo?logoC:avg();glow.color.lerp(a,calm?1:Math.min(1,dt*7));glow.intensity=wall*1.5;PU.pA.value.copy(glow.color);lens.material.color.copy(glow.color).multiplyScalar(wall*6).addScalar(.01+wall*.5);lampLed.material.color.setRGB(flow?.1:.35,flow?1.6:.02,flow?.5:.02)}
 // shadows are redrawn only while something moves
 function render(){if(mode==='pull'||mode==='back'||fold%1)shift=2;R.shadowMap.needsUpdate=mode==='play'?clock-t0<.6:shift>0;shift--;fx.render()}
 

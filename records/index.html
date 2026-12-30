@@ -64,7 +64,9 @@ h2{font-size:18px;line-height:1.25;font-weight:700;margin:0}#kick{margin:2px 0 0
 @media(max-height:660px){#covers button{flex-basis:84px}.near #covers button{flex-basis:50px}#covers span{-webkit-line-clamp:2;min-height:2.4em}#arts{height:150px}}
 @media(max-height:500px){#hud{padding-top:30px;padding-bottom:8px}#covers button{flex:0 0 60px;min-width:60px}#covers .first:before{height:54px}.near #pick,#pick .tb{display:none}#covers span{display:none}#arts{grid-row:1;height:96px}#now{grid-template-columns:minmax(0,1fr) minmax(0,360px) minmax(0,1fr)}#ctl{grid-area:auto;display:grid}#more label{display:none}}
 @media(prefers-reduced-motion:reduce){.nm:before{animation:none}#hud,header.nv,#covers img,#arts button{transition:none}}
-@media(max-width:380px){.nv nav{gap:12px!important}.nv a{font-size:13px!important}}</style>
+@media(max-width:380px){.nv nav{gap:12px!important}.nv a{font-size:13px!important}}
+/* (Dec 29, Sam) the projected bird is the title now: the heading stays for screen readers, the hint sits under the bird */
+#top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#top p{margin:0;font-size:15px;color:#cfcfcf}#still{filter:brightness(.4)}</style>
 <link rel="preload" as="image" href="still-tall.webp" media="(max-aspect-ratio:85/100)"><link rel="preload" as="image" href="still-wide.webp" media="(min-aspect-ratio:85/100)">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 <link rel="modulepreload" href="early.js"><link rel="modulepreload" href="albums.js"><link rel="modulepreload" href="data.js"><link rel="modulepreload" href="light.js"><link rel="modulepreload" href="lib/three.module.min.js"><link rel="modulepreload" href="lib/three.core.min.js"><link rel="modulepreload" href="lib/addons/postprocessing/EffectComposer.js"><link rel="modulepreload" href="lib/addons/postprocessing/UnrealBloomPass.js"><link rel="modulepreload" href="lib/addons/geometries/RoundedBoxGeometry.js">
@@ -82,5 +84,5 @@ h2{font-size:18px;line-height:1.25;font-weight:700;margin:0}#kick{margin:2px 0 0
 <div id="more"><label><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#fff"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><input id="vol" type="range" min="0" max="1" step=".05" value=".8" style="--v:80%" aria-label="Volume"></label><button id="go" class="i" aria-label="Back to the records" title="Back to the records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div></div>
 <div id="tag" class="nm" hidden aria-hidden="true"><b><span></span></b></div><div id="prog"></div><p id="wait" role="status" hidden></p>
 <script type="module" src="early.js"></script>
-<script type="module" src="app.js?v=9" onerror="location.replace('flat.html')"></script>
+<script type="module" src="app.js?v=10" onerror="location.replace('flat.html')"></script>
 </body></html>
